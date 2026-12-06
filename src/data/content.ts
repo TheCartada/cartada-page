@@ -11,12 +11,43 @@ export type Service = {
 
 export type Step = { title: string; description: string }
 
+export type ValeteCardStatus = 'IDLE' | 'RUNNING' | 'FAILED' | 'COMPLETED'
+
+export type ValeteLogTone = 'text' | 'tool' | 'thinking' | 'mark' | 'error' | 'strong'
+
+export type ValeteLogLine = {
+  text: string
+  tone: ValeteLogTone
+}
+
+export type ValeteCardFrame = {
+  state: ValeteCardStatus
+  liveTokens?: string
+  elapsed: string
+  logs: ValeteLogLine[]
+  model: string
+  effort: string
+  quota: string
+  tokens: string
+  attempts: number
+  recentNote: string
+}
+
+export type ValeteDiffLine = {
+  kind: 'head' | 'hunk' | 'add' | 'del' | 'ctx'
+  text: string
+}
+
 export type ValeteState = {
-  state: string
+  state: 'RUNNING' | 'WAITING' | 'COMPLETED'
+  headerStatus: string
   attempt: number
-  dev: string
-  qa: string
-  active: 'dev' | 'qa' | null
+  totalTime: string
+  active: 'dev' | 'qa'
+  dev: ValeteCardFrame
+  qa: ValeteCardFrame
+  devResultLine: string
+  diff: ValeteDiffLine[]
 }
 
 export type ContactValues = {
@@ -164,8 +195,6 @@ export const projects = {
     ],
     flow: ['IDLE', 'RUNNING', 'WAITING', 'COMPLETED'],
     flowLabel: 'Estados de uma tarefa',
-    githubLabel: 'Ver no GitHub',
-    githubHref: 'https://github.com/janGustavo/valete',
     ctaLabel: 'Quero algo assim',
     ctaTipo: 'Ferramentas e automação com IA',
   },
@@ -180,38 +209,264 @@ export const projects = {
 }
 
 export const terminal = {
-  ariaLabel: 'Exemplo do painel do Valete no terminal, com as cartas Dev e QA',
-  command: [
-    '$ valete run --goal "implementar o parser e os testes" \\',
-    '    --dev claude --qa agy --tui',
-  ],
-  labels: { tarefa: 'tarefa', tentativa: 'tentativa', estado: 'estado' },
-  task: 't-0142',
+  ariaLabel: 'Réplica interativa da interface do Valete no terminal, com cartas Dev e QA e Central do Projeto',
+  task: 'implementar o parser e os testes',
+  taskId: 't-0142',
   attemptTotal: 3,
+  version: 'Valete 1.1.3',
+  tagline: 'orquestra Dev ↔ QA',
+  projectPath: '~/projetos/cartada-core',
   cards: {
-    dev: { name: 'Dev', suit: '♥' },
-    qa: { name: 'QA', suit: '♠' },
+    dev: { name: 'DEV', adapter: 'CLAUDE', suit: '♥' },
+    qa: { name: 'QA', adapter: 'AGY', suit: '♠' },
+  },
+  hub: {
+    title: 'central do projeto',
+    profile: 'desempenho',
+    profilesSaved: '(salvos: economico, desempenho)',
+    qaMemory: '3 entrega(s) na memória do QA',
+    tasks: '12 registrada(s)',
+    devLine: 'claude (claude-sonnet-4-6)',
+    qaLine: 'agy (gemini-4-hydrogen-medium)',
+    actions: [
+      { key: 'n', symbol: '▶', label: 'Iniciar nova tarefa agora', view: 'run' as const, note: '' },
+      {
+        key: 'c',
+        symbol: '≡',
+        label: 'Contextos: Projeto, Dev ♥ e QA ♠',
+        view: null,
+        note: '✦ Projeto (context.md) · ♥ Dev (dev-context.md) · ♠ QA (qa-context.md)',
+      },
+      {
+        key: 'p',
+        symbol: '⇄',
+        label: 'Perfis e modelos',
+        view: null,
+        note: 'Perfil ativo: desempenho · Dev claude-sonnet-4-6 ↔ QA gemini-4-hydrogen-medium',
+      },
+      {
+        key: '?',
+        symbol: '?',
+        label: 'Guia rápido de uso',
+        view: null,
+        note: '1. Dev grava brief.md → 2. QA inspeciona arquivos e testes → 3. Aprova ou devolve report.md',
+      },
+    ],
   },
 }
 
 export const valeteSequence: ValeteState[] = [
   {
     state: 'RUNNING',
+    headerStatus: 'DEV ♥ trabalhando',
     attempt: 1,
-    dev: 'implementando…',
-    qa: 'aguardando brief.md',
+    totalTime: '00:04',
     active: 'dev',
+    dev: {
+      state: 'RUNNING',
+      liveTokens: '1.4k tok',
+      elapsed: '00:04',
+      logs: [
+        { text: '── tentativa 1 ──', tone: 'mark' },
+        { text: '· pensando · ~420', tone: 'thinking' },
+        { text: 'editou parser.go e parser_test.go', tone: 'tool' },
+      ],
+      model: 'claude-sonnet-4-6',
+      effort: 'médio',
+      quota: 'Claude/GPT 5h 88% · 7d 94%',
+      tokens: '1420 (cache 680)',
+      attempts: 1,
+      recentNote: 'escrevendo lexer e casos de teste iniciais',
+    },
+    qa: {
+      state: 'IDLE',
+      elapsed: '00:00',
+      logs: [{ text: 'espera o Dev terminar o turno…', tone: 'mark' }],
+      model: 'gemini-4-hydrogen-medium',
+      effort: 'médio',
+      quota: 'Gemini 5h 94% · 7d 98%',
+      tokens: '0',
+      attempts: 0,
+      recentNote: '—',
+    },
+    devResultLine: 'turno 1 em andamento · escrevendo brief.md…',
+    diff: [{ kind: 'ctx', text: 'Aguardando brief.md para inspecionar o diff do git.' }],
   },
-  { state: 'WAITING', attempt: 1, dev: 'brief.md gravado', qa: 'revisando testes…', active: 'qa' },
+  {
+    state: 'WAITING',
+    headerStatus: 'QA ♠ trabalhando',
+    attempt: 1,
+    totalTime: '00:09',
+    active: 'qa',
+    dev: {
+      state: 'COMPLETED',
+      elapsed: '00:06',
+      logs: [
+        { text: '── tentativa 1 ──', tone: 'mark' },
+        { text: 'Parser implementado com testes unitários.', tone: 'text' },
+        { text: '✓ turno concluído · 1840 tokens', tone: 'mark' },
+      ],
+      model: 'claude-sonnet-4-6',
+      effort: 'médio',
+      quota: 'Claude/GPT 5h 87% · 7d 94%',
+      tokens: '1840 (cache 890)',
+      attempts: 1,
+      recentNote: 'brief.md gravado em .valete/tasks/t-0142',
+    },
+    qa: {
+      state: 'RUNNING',
+      liveTokens: '640 tok',
+      elapsed: '00:03',
+      logs: [
+        { text: '── tentativa 1 ──', tone: 'mark' },
+        { text: '· pensando · ~280', tone: 'thinking' },
+        { text: 'rodou go test ./...', tone: 'tool' },
+      ],
+      model: 'gemini-4-hydrogen-medium',
+      effort: 'médio',
+      quota: 'Gemini 5h 93% · 7d 98%',
+      tokens: '640',
+      attempts: 1,
+      recentNote: 'validando brief.md e cobertura de casos de borda',
+    },
+    devResultLine: 'Parser implementado e registrado em brief.md.',
+    diff: [
+      { kind: 'head', text: '+++ b/parser.go' },
+      { kind: 'hunk', text: '@@ -12,4 +12,8 @@ func ParseTokens(src []byte) ([]Token, error) {' },
+      { kind: 'add', text: '+     return scanStream(bytes.NewReader(src))' },
+    ],
+  },
   {
     state: 'RUNNING',
+    headerStatus: 'DEV ♥ trabalhando',
     attempt: 2,
-    dev: 'corrigindo 2 problemas',
-    qa: 'status: failed',
+    totalTime: '00:13',
     active: 'dev',
+    dev: {
+      state: 'RUNNING',
+      liveTokens: '2.1k tok',
+      elapsed: '00:04',
+      logs: [
+        { text: '── tentativa 2 ──', tone: 'mark' },
+        { text: '· pensando · ~510', tone: 'thinking' },
+        { text: 'corrigindo guarda de EOF em parser.go', tone: 'tool' },
+      ],
+      model: 'claude-sonnet-4-6',
+      effort: 'médio',
+      quota: 'Claude/GPT 5h 85% · 7d 93%',
+      tokens: '2140 (cache 1020)',
+      attempts: 2,
+      recentNote: 'QA reprovou tentativa 1: faltou tratar entrada vazia',
+    },
+    qa: {
+      state: 'FAILED',
+      elapsed: '00:04',
+      logs: [
+        { text: '── tentativa 1 ──', tone: 'mark' },
+        { text: '✗ QA reprovou (2 itens em report.md)', tone: 'error' },
+        { text: 'status: failed · aguardando nova tentativa', tone: 'mark' },
+      ],
+      model: 'gemini-4-hydrogen-medium',
+      effort: 'médio',
+      quota: 'Gemini 5h 92% · 7d 97%',
+      tokens: '780',
+      attempts: 1,
+      recentNote: 'TestParseEmptyInput retornou nil sem erro',
+    },
+    devResultLine: 'QA reprovou a tentativa 1; corrigindo 2 itens de report.md.',
+    diff: [
+      { kind: 'head', text: '--- a/report.md (tentativa 1)' },
+      { kind: 'del', text: '- ParseTokens(nil) retornou nil em vez de ErrEmptyInput' },
+      { kind: 'ctx', text: '  Dev aplicando correção e adicionando teste de regressão' },
+    ],
   },
-  { state: 'WAITING', attempt: 2, dev: 'brief.md gravado', qa: 'revisando testes…', active: 'qa' },
-  { state: 'COMPLETED', attempt: 2, dev: 'entregue', qa: 'status: passed', active: null },
+  {
+    state: 'WAITING',
+    headerStatus: 'QA ♠ trabalhando',
+    attempt: 2,
+    totalTime: '00:19',
+    active: 'qa',
+    dev: {
+      state: 'COMPLETED',
+      elapsed: '00:07',
+      logs: [
+        { text: '── tentativa 2 ──', tone: 'mark' },
+        { text: 'Entrada vazia e EOF tratados com testes.', tone: 'text' },
+        { text: '✓ turno concluído · 2410 tokens', tone: 'mark' },
+      ],
+      model: 'claude-sonnet-4-6',
+      effort: 'médio',
+      quota: 'Claude/GPT 5h 84% · 7d 93%',
+      tokens: '2410 (cache 1120)',
+      attempts: 2,
+      recentNote: 'brief.md atualizado com os novos testes',
+    },
+    qa: {
+      state: 'RUNNING',
+      liveTokens: '920 tok',
+      elapsed: '00:03',
+      logs: [
+        { text: '── tentativa 2 ──', tone: 'mark' },
+        { text: '· pensando · ~190', tone: 'thinking' },
+        { text: 'rodou go test ./... (14/14 ok)', tone: 'tool' },
+      ],
+      model: 'gemini-4-hydrogen-medium',
+      effort: 'médio',
+      quota: 'Gemini 5h 91% · 7d 97%',
+      tokens: '920',
+      attempts: 2,
+      recentNote: 'validando correções da tentativa 2',
+    },
+    devResultLine: 'Guarda de entrada vazia + 3 testes novos gravados em brief.md.',
+    diff: [
+      { kind: 'head', text: '+++ b/parser.go' },
+      { kind: 'hunk', text: '@@ -12,4 +12,7 @@ func ParseTokens(src []byte) ([]Token, error) {' },
+      { kind: 'add', text: '+     if len(src) == 0 { return nil, ErrEmptyInput }' },
+    ],
+  },
+  {
+    state: 'COMPLETED',
+    headerStatus: 'COMPLETED',
+    attempt: 2,
+    totalTime: '00:22',
+    active: 'qa',
+    dev: {
+      state: 'COMPLETED',
+      elapsed: '00:07',
+      logs: [
+        { text: '── tentativa 2 ──', tone: 'mark' },
+        { text: 'Parser e 14 testes unitários entregues.', tone: 'text' },
+        { text: '✓ turno concluído · 2410 tokens', tone: 'mark' },
+      ],
+      model: 'claude-sonnet-4-6',
+      effort: 'médio',
+      quota: 'Claude/GPT 5h 84% · 7d 93%',
+      tokens: '2410 (cache 1120)',
+      attempts: 2,
+      recentNote: 'entregue e aprovado na tentativa 2',
+    },
+    qa: {
+      state: 'COMPLETED',
+      elapsed: '00:05',
+      logs: [
+        { text: '── tentativa 2 ──', tone: 'mark' },
+        { text: 'status: passed · 14/14 testes ok', tone: 'text' },
+        { text: '✓ turno concluído · 920 tokens', tone: 'mark' },
+      ],
+      model: 'gemini-4-hydrogen-medium',
+      effort: 'médio',
+      quota: 'Gemini 5h 91% · 7d 97%',
+      tokens: '920',
+      attempts: 2,
+      recentNote: 'memória do QA atualizada para próximas tarefas',
+    },
+    devResultLine: 'Parser concluído com guarda de EOF e 14/14 testes aprovados.',
+    diff: [
+      { kind: 'head', text: '@@ -12,5 +12,8 @@ func ParseTokens(src []byte) ([]Token, error) {' },
+      { kind: 'add', text: '+     if len(src) == 0 { return nil, ErrEmptyInput }' },
+      { kind: 'del', text: '-     return parseLegacy(src)' },
+    ],
+  },
 ]
 
 export const process = {
@@ -332,6 +587,6 @@ export const footer = {
   linksLabel: 'Links',
   links: [
     { label: 'GitHub', href: 'https://github.com/janGustavo', external: true },
-    { label: 'Valete', href: 'https://github.com/janGustavo/valete', external: true },
+    { label: 'Valete', href: 'https://github.com/TheCartada/valete', external: true },
   ] satisfies FooterLink[],
 }

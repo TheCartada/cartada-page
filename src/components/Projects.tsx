@@ -60,17 +60,6 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
             </div>
 
             <div className="feature-actions">
-              <a className="btn btn-line" href={feature.githubHref}>
-                {feature.githubLabel}
-                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                  <path
-                    d="M5 3H13V11M13 3L3 13"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  />
-                </svg>
-              </a>
               <a
                 className="btn btn-red"
                 href="#contato"
