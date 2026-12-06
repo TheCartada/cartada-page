@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARTADA — Sistemas e Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbria, técnica, segura — uma empresa de engenharia que já sabe quem é.
+   IDEA: a mesa de trabalho de um engenheiro — cartas como módulos de um grid, cada uma uma decisão.
+   PICTURE: o losango de quatro módulos, grande, sobre régua de precisão; o terminal do Valete com as cartas Dev ♥ e QA ♠.
+   COLOUR and TYPE: grafite #17191C, branco quente #F6F4EF, vermelho carta #A3231F (uma vez por bloco); Archivo + IBM Plex Mono.
+   LAYOUT: bandas cheias alternando grafite e claro; conteúdo até 1240px; formulário em uma coluna calma. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F4EF,#121417);--paper:light-dark(#FFFFFF,#1B1E22);--stone:light-dark(#ECE9E2,#1F2226);
+  --ink:light-dark(#17191C,#EEEBE4);--soft:light-dark(#4A4E55,#B4B0A8);--line:light-dark(#D9D6CF,#33373D);
+  --red:light-dark(#A3231F,#E0544B);--graf:#17191C;--onGraf:#F6F4EF;--grafLine:#33373D;--grafSoft:#A9ADB3;--redDark:#D9443A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Archivo',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.label{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;color:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.2vw,48px)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:500 15px/1 'Archivo',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,color .15s}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn-red{background:#A3231F;color:#fff}.btn-red:hover{background:#871B18}
+.btn-line{border-color:currentColor;background:transparent;color:inherit}.btn-line:hover{background:rgba(127,127,127,.12)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-weight:700;font-stretch:110%;letter-spacing:.12em;font-size:17px}
+
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--graf) 94%,transparent);backdrop-filter:blur(8px);color:var(--onGraf);border-bottom:1px solid var(--grafLine)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.nav{display:flex;gap:26px;font-size:15px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:#D6D3CC;padding:10px 0}.nav a:hover{color:#fff}
+
+/* hero */
+.hero{background:var(--graf);color:var(--onGraf)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.0;letter-spacing:-.025em}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:#CFCBC3;max-width:560px;margin-top:24px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--grafSoft);font-size:13px;margin-bottom:26px}
+.board{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:end}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--grafLine);margin-top:clamp(48px,6vw,80px)}
+.areas div{padding:22px 20px 4px 0;font-weight:500;font-size:16px;color:#E6E3DC}
+.areas span{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--grafSoft);font-weight:400;margin-bottom:6px}
+
+/* serviços */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:48px}
+.head p{color:var(--soft);font-size:17px;max-width:560px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc article{background:var(--bg);padding:30px 28px 34px;display:flex;flex-direction:column;gap:12px}
+.svc h3{font-size:21px}
+.svc p{color:var(--soft);font-size:15.5px}
+.svc svg{margin-bottom:8px}
+
+/* projetos */
+.proj{background:var(--stone)}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);background:var(--paper);border:1px solid var(--line);padding:clamp(24px,4vw,48px);position:relative}
+.corner{position:absolute;width:22px;height:22px;border:0 solid var(--ink)}
+.c1{left:14px;top:14px;border-top-width:2px;border-left-width:2px}.c2{right:14px;bottom:14px;border-bottom-width:2px;border-right-width:2px}
+.feature h3{font-size:clamp(32px,4vw,44px);font-stretch:105%}
+.tag{display:inline-flex;gap:8px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid var(--line);padding:5px 10px;color:var(--soft)}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.facts li{display:grid;grid-template-columns:14px 1fr;gap:12px;font-size:15.5px;color:var(--soft)}
+.facts li b{color:var(--ink);font-weight:600}
+.term{background:#111316;color:#D8D5CE;border-radius:6px;font:13px/1.55 'IBM Plex Mono',monospace;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.6);align-self:start}
+.term .bar{display:flex;gap:7px;padding:12px 14px;background:#1C1F23}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3A3E44}
+.term pre{margin:0;padding:18px 18px 8px;overflow-x:auto;white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 18px 20px}
+.card{border:1px solid #3A3E44;border-radius:8px;padding:14px;aspect-ratio:5/6;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,background .3s}
+.card.on{border-color:#D9443A;background:#1A1416}
+.card .suit{font-size:26px;line-height:1}.card .st{font-size:12px;color:#9EA2A8}
+.card .nm{font:600 16px 'Archivo',sans-serif;color:#F6F4EF}
+.flow{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;font:12px 'IBM Plex Mono',monospace;color:var(--soft);margin-top:24px}
+.flow span{padding:4px 8px;border:1px solid var(--line)}.flow i{width:16px;height:1px;background:var(--line)}
+.flow span.end{border-color:var(--red);color:var(--red)}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.slot{border:1px dashed var(--soft);opacity:.75;padding:26px;display:flex;flex-direction:column;gap:8px;min-height:150px;justify-content:center}
+.slot p{color:var(--soft);font-size:15px}
+
+/* processo */
+.ruler{position:relative;margin-top:8px}
+.ruler svg{width:100%;height:40px;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.steps h3{font-size:20px;margin-bottom:8px}.steps p{color:var(--soft);font-size:15.5px}
+
+/* contato */
+.contact{background:var(--graf);color:var(--onGraf)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px)}
+.contact h2{color:#fff}
+.contact .side p{color:#CFCBC3;font-size:17px;margin-top:20px;max-width:460px}
+.contact .side ul{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-direction:column;gap:14px;color:#D6D3CC}
+.contact .side li{display:grid;grid-template-columns:14px 1fr;gap:12px}
+form{display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#D6D3CC}
+label small{color:var(--grafSoft);font-size:13px}
+input,select,textarea{font:16px/1.4 'Archivo',sans-serif;color:#F6F4EF;background:#1F2226;border:1px solid #3A3E44;padding:12px 14px;min-height:48px;border-radius:0}
+textarea{min-height:132px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7D828A}
+.err{color:#F08A82;font-size:13.5px;min-height:1em}
+.done{border:1px solid #3A3E44;background:#1B1E22;padding:26px;display:none;flex-direction:column;gap:14px}
+.done.show{display:flex}
+.done pre{margin:0;white-space:pre-wrap;font:13px/1.6 'IBM Plex Mono',monospace;color:#CFCBC3;background:#121417;padding:16px;max-height:240px;overflow:auto}
+.done .acts{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:13px;color:var(--grafSoft)}
+
+footer{background:#0F1113;color:#A9ADB3;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:900px){
+  .hero .wrap,.feature,.contact .wrap,.head{grid-template-columns:minmax(0,1fr)}
+  .board{justify-self:center;max-width:380px}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+}
+@media(max-width:600px){
+  .svc,.next,.row{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .areas{grid-template-columns:minmax(0,1fr)}
+  .top .btn{padding:0 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="CARTADA, início">
+      <svg viewBox="0 0 80 80" width="26" height="26" aria-hidden="true"><path d="M40 3L57 20L40 37L23 20Z" fill="#F6F4EF"/><path d="M60 23L77 40L60 57L43 40Z" fill="#D9443A"/><path d="M40 43L57 60L40 77L23 60Z" fill="#F6F4EF"/><path d="M20 23L37 40L20 57L3 40Z" fill="#F6F4EF"/></svg>
+      <b>CARTADA</b>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a><a href="#projetos">Cartada Projects</a><a href="#processo">Como trabalhamos</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-red" href="#contato">Pedir consultoria</a>
+  </div>
+</header>
+
+<main>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="kicker mono"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="#D9443A"/></svg>Sistemas e tecnologia</div>
+      <h1>A jogada certa, no momento certo.</h1>
+      <p class="lead">A CARTADA projeta, constrói e mantém software para empresas que dependem de tecnologia para operar: sistemas sob medida, plataformas, automação de processos e infraestrutura. Com engenharia, prazo e responsabilidade.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#contato">Pedir consultoria
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8H13M9 4L13 8L9 12" fill="none" stroke="#fff" stroke-width="1.6"/></svg></a>
+        <a class="btn btn-line" href="#projetos">Ver nossos projetos</a>
+      </div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><pattern id="lat" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M12.5 3L22 12.5L12.5 22L3 12.5Z" fill="none" stroke="#262A2F" stroke-width="1"/></pattern></defs>
+        <rect width="400" height="400" fill="url(#lat)"/>
+        <path d="M200 20L380 200L200 380L20 200Z" fill="none" stroke="#3A3E44" stroke-width="1" stroke-dasharray="4 5"/>
+        <path d="M110 110L290 290M290 110L110 290" stroke="#3A3E44" stroke-width="1" stroke-dasharray="4 5"/>
+        <g transform="translate(200 200) scale(4.1) translate(-40 -40)">
+          <path d="M40 3L57 20L40 37L23 20Z" fill="#F6F4EF"/><path d="M60 23L77 40L60 57L43 40Z" fill="#D9443A"/>
+          <path d="M40 43L57 60L40 77L23 60Z" fill="#F6F4EF"/><path d="M20 23L37 40L20 57L3 40Z" fill="#F6F4EF"/>
+        </g>
+        <path d="M20 392H380" stroke="#5A5F66" stroke-width="1"/><path d="M20 386V398M110 389V395M200 386V398M290 389V395M380 386V398" stroke="#5A5F66" stroke-width="1"/>
+        <path d="M290 372L296 378L290 384L284 378Z" fill="#D9443A"/>
+        <path d="M4 4H22M4 4V22M396 396H378M396 396V378" stroke="#5A5F66" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap areas">
+    <div><span>Sob medida</span>Software para o seu processo</div>
+    <div><span>Empresarial</span>Sistemas de gestão e integração</div>
+    <div><span>Produtos</span>Plataformas e ferramentas próprias</div>
+    <div><span>Base</span>APIs, infraestrutura e baixo nível</div>
+  </div>
+</section>
+
+<section class="band" id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Engenharia de software do diagnóstico à operação.</h2>
+      <p>Atendemos da empresa que precisa organizar o primeiro sistema à equipe de tecnologia que precisa de reforço em arquitetura. Em todos os casos, o mesmo rigor.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band proj" id="projetos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cartada Projects</h2>
+      <p>Produtos que a CARTADA constrói e mantém. Eles nascem dos problemas que resolvemos no dia a dia de engenharia e servem de prova do nosso jeito de construir software.</p>
+    </div>
+
+    <article class="feature">
+      <span class="corner c1" aria-hidden="true"></span><span class="corner c2" aria-hidden="true"></span>
+      <div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px"><span class="tag">Projeto 01</span><span class="tag">Go · CLI</span><span class="tag">v1.1.3</span></div>
+        <h3>Valete</h3>
+        <p style="font-size:18px;margin-top:14px;color:var(--ink)">Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de arquivos até a entrega ser aprovada.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="var(--ink)"/></svg><span><b>Dev implementa, QA revisa.</b> O QA lê o resumo, inspeciona arquivos e testes e aprova ou devolve com os problemas listados.</span></li>
+          <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="var(--ink)"/></svg><span><b>Não chama modelo diretamente.</b> Quem fala com o modelo são adaptadores, hoje para Antigravity (agy) e Claude Code.</span></li>
+          <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="var(--ink)"/></svg><span><b>Memória de QA por projeto.</b> O QA lembra entregas anteriores e cobra regressões; o Dev começa limpo a cada tarefa.</span></li>
+          <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="var(--red)"/></svg><span><b>Painel interativo no terminal,</b> com cartas por papel, telemetria, cota e o diff final da tarefa.</span></li>
+        </ul>
+        <div class="flow" aria-label="Estados de uma tarefa"><span>IDLE</span><i></i><span>RUNNING</span><i></i><span>WAITING</span><i></i><span class="end">COMPLETED</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn btn-line" href="https://github.com/janGustavo/valete">Ver no GitHub
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 3H13V11M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn btn-red" href="#contato" data-tipo="Ferramentas e automação com IA">Quero algo assim</a>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Exemplo do painel do Valete no terminal, com as cartas Dev e QA">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre>$ valete run --goal "implementar o parser e os testes" \
+    --dev claude --qa agy --tui
+
+<span style="color:#9EA2A8">tarefa</span>  t-0142   <span style="color:#9EA2A8">tentativa</span> <span id="att">1</span>/3
+<span style="color:#9EA2A8">estado</span>  <span id="state" style="color:#F6F4EF">RUNNING</span></pre>
+        <div class="cards">
+          <div class="card" id="cdev"><span class="suit" style="color:#D9443A">♥&#xFE0E;</span><div><div class="nm">Dev</div><div class="st" id="sdev">implementando…</div></div></div>
+          <div class="card" id="cqa"><span class="suit" style="color:#F6F4EF">♠&#xFE0E;</span><div><div class="nm">QA</div><div class="st" id="sqa">aguardando brief.md</div></div></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="next">
+      <div class="slot"><span class="label">Projeto 02</span><p>Em desenvolvimento.</p></div>
+      <div class="slot"><span class="label">Seu projeto</span><p>O próximo sistema da lista pode ser o da sua empresa. <a href="#contato">Converse com a gente.</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="processo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Como trabalhamos</h2>
+      <p>Cada projeto passa pelas mesmas quatro etapas, com entregáveis e critérios de aceite definidos antes de qualquer linha de código.</p>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 28H1000" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M1 18V38M250 22V34M500 22V34M750 22V34M999 18V38" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div class="side">
+      <div class="kicker mono"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="#D9443A"/></svg>Pedir consultoria</div>
+      <h2>Precisa de um sistema? Comece por uma conversa.</h2>
+      <p>Conte o que sua empresa precisa resolver. Respondemos com perguntas técnicas, não com um orçamento genérico. A primeira conversa é sem compromisso.</p>
+      <ul>
+        <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="#F6F4EF"/></svg>Retorno em até 2 dias úteis</li>
+        <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="#F6F4EF"/></svg>Diagnóstico inicial antes de qualquer proposta</li>
+        <li><svg viewBox="0 0 10 10" width="10" height="10" style="margin-top:7px" aria-hidden="true"><path d="M5 0L10 5L5 10L0 5Z" fill="#D9443A"/></svg>Proposta com escopo, prazo e critérios de aceite</li>
+      </ul>
+      <p class="fine" style="margin-top:28px">Prefere escrever direto? <span class="mono" id="mailtxt"></span></p>
+    </div>
+
+    <div>
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nome<input id="nome" name="nome" autocomplete="name" required></label>
+          <label>Empresa<input id="empresa" name="empresa" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label>WhatsApp ou telefone <small>opcional</small><input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>O que você precisa
+            <select id="tipo" name="tipo"></select></label>
+          <label>Prazo desejado
+            <select id="prazo" name="prazo"><option>Ainda não sei</option><option>Até 1 mês</option><option>1 a 3 meses</option><option>3 a 6 meses</option><option>Mais de 6 meses</option></select></label>
+        </div>
+        <label>Conte sobre o projeto
+          <textarea id="desc" name="desc" required placeholder="Qual processo ou problema o sistema deve resolver? Quem vai usar? Já existe algum sistema hoje?"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-red" type="submit">Pedir consultoria</button>
+          <span class="fine">Usamos seus dados só para responder a este contato.</span>
+        </div>
+      </form>
+
+      <div class="done" id="done" aria-live="polite">
+        <h3 style="font-size:24px">Pedido pronto para envio.</h3>
+        <p style="color:#CFCBC3">Envie a mensagem abaixo pelo seu e-mail. Se o botão não abrir seu programa de e-mail, copie o texto e mande para <span class="mono" id="mailtxt2"></span>.</p>
+        <pre id="msg"></pre>
+        <div class="acts">
+          <a class="btn btn-red" id="mailbtn" href="#">Enviar por e-mail</a>
+          <button class="btn btn-line" type="button" id="copy">Copiar mensagem</button>
+          <button class="btn btn-line" type="button" id="edit">Editar pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><svg viewBox="0 0 80 80" width="18" height="18" aria-hidden="true"><path d="M40 3L57 20L40 37L23 20Z" fill="#A9ADB3"/><path d="M60 23L77 40L60 57L43 40Z" fill="#D9443A"/><path d="M40 43L57 60L40 77L23 60Z" fill="#A9ADB3"/><path d="M20 23L37 40L20 57L3 40Z" fill="#A9ADB3"/></svg><b style="font-size:13px;color:#D6D3CC">CARTADA</b><span style="margin-left:6px">Sistemas e Tecnologia</span></span>
+    <span>© <span id="yr"></span> CARTADA · Brasil</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Configuração: troque pelo e-mail real de contato da empresa.
+  const CONTACT_EMAIL = 'contato@cartada.com.br';
+
+  const services = [
+    ['Software sob encomenda', 'Sistemas desenhados para o seu processo, não o contrário. Do levantamento de requisitos à entrega em produção.'],
+    ['Sistemas empresariais', 'Gestão, financeiro, estoque, atendimento e integrações com o ERP que você já usa.'],
+    ['Automação de processos', 'Fluxos que eliminam planilhas e retrabalho, com aprovações, registros e auditoria.'],
+    ['Aplicações web, desktop e mobile', 'Interfaces claras para quem opera todos os dias, em qualquer dispositivo.'],
+    ['APIs e infraestrutura', 'Backends, integrações, filas, bancos de dados e ambientes de nuvem preparados para crescer.'],
+    ['Consultoria técnica', 'Arquitetura, revisão de código, ferramentas para desenvolvedores e apoio a equipes internas.']
+  ];
+  const steps = [
+    ['Diagnóstico', 'Entendemos o processo, as pessoas e os sistemas que já existem. O resultado é um escopo escrito.'],
+    ['Arquitetura', 'Definimos a solução, as integrações, o cronograma e os critérios de aceite de cada entrega.'],
+    ['Construção', 'Entregas curtas e revisadas, com acesso ao andamento durante todo o projeto.'],
+    ['Operação', 'Implantação, treinamento e suporte contínuo depois que o sistema entra no ar.']
+  ];
+  const tipos = ['Sistema sob medida', 'Sistema de gestão / ERP', 'Automação de processos', 'Aplicativo web ou mobile', 'APIs e integrações', 'Ferramentas e automação com IA', 'Consultoria técnica', 'Outro'];
+
+  const dia = c => `<svg viewBox="0 0 80 80" width="30" height="30" aria-hidden="true"><path d="M40 3L57 20L40 37L23 20Z" fill="var(--ink)"/><path d="M60 23L77 40L60 57L43 40Z" fill="${c}"/><path d="M40 43L57 60L40 77L23 60Z" fill="var(--ink)"/><path d="M20 23L37 40L20 57L3 40Z" fill="var(--ink)"/></svg>`;
+  document.getElementById('svc').innerHTML = services.map(([t, d], i) =>
+    `<article>${dia(i === 0 ? 'var(--red)' : 'var(--line)')}<h3>${t}</h3><p>${d}</p></article>`).join('');
+  document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  const sel = document.getElementById('tipo');
+  sel.innerHTML = tipos.map(t => `<option>${t}</option>`).join('');
+  document.getElementById('mailtxt').textContent = CONTACT_EMAIL;
+  document.getElementById('mailtxt2').textContent = CONTACT_EMAIL;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // botões que pré-selecionam o tipo de projeto
+  document.querySelectorAll('[data-tipo]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.tipo; }));
+
+  // animação do painel do Valete
+  const seq = [
+    { st: 'RUNNING', a: 1, dev: 'implementando…', qa: 'aguardando brief.md', on: 'cdev' },
+    { st: 'WAITING', a: 1, dev: 'brief.md gravado', qa: 'revisando testes…', on: 'cqa' },
+    { st: 'RUNNING', a: 2, dev: 'corrigindo 2 problemas', qa: 'status: failed', on: 'cdev' },
+    { st: 'WAITING', a: 2, dev: 'brief.md gravado', qa: 'revisando testes…', on: 'cqa' },
+    { st: 'COMPLETED', a: 2, dev: 'entregue', qa: 'status: passed', on: '' }
+  ];
+  const $ = id => document.getElementById(id);
+  let k = 0;
+  const tick = () => {
+    const s = seq[k % seq.length];
+    $('state').textContent = s.st; $('state').style.color = s.st === 'COMPLETED' ? '#D9443A' : '#F6F4EF';
+    $('att').textContent = s.a; $('sdev').textContent = s.dev; $('sqa').textContent = s.qa;
+    $('cdev').classList.toggle('on', s.on === 'cdev'); $('cqa').classList.toggle('on', s.on === 'cqa');
+    k++;
+  };
+  tick();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick, 2200);
+
+  // formulário
+  const f = $('f'), done = $('done'), err = $('err');
+  try { const d = JSON.parse(localStorage.getItem('cartada-pedido') || '{}'); for (const k in d) if (f.elements[k]) f.elements[k].value = d[k]; } catch (e) {}
+  f.addEventListener('input', () => { try { localStorage.setItem('cartada-pedido', JSON.stringify(Object.fromEntries(new FormData(f)))); } catch (e) {} });
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const miss = [];
+    if (!v.nome.trim()) miss.push('nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) miss.push('um e-mail válido');
+    if (v.desc.trim().length < 15) miss.push('uma descrição do projeto');
+    if (miss.length) { err.textContent = 'Preencha ' + miss.join(', ') + '.'; return; }
+    err.textContent = '';
+    const subject = `Pedido de consultoria — ${v.tipo}${v.empresa ? ' — ' + v.empresa : ''}`;
+    const body = [
+      `Nome: ${v.nome}`, `Empresa: ${v.empresa || '—'}`, `E-mail: ${v.email}`, `Telefone: ${v.tel || '—'}`,
+      `Necessidade: ${v.tipo}`, `Prazo: ${v.prazo}`, '', 'Sobre o projeto:', v.desc
+    ].join('\n');
+    $('msg').textContent = `Assunto: ${subject}\n\n${body}`;
+    $('mailbtn').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    f.style.display = 'none'; done.classList.add('show');
+    done.scrollIntoView({ block: 'nearest' });
+  });
+  $('edit').addEventListener('click', () => { done.classList.remove('show'); f.style.display = ''; });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Copiado'; }
+    catch (e) { $('copy').textContent = 'Selecione e copie o texto acima'; }
+    setTimeout(() => { $('copy').textContent = 'Copiar mensagem'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>

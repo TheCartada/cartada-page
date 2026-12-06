@@ -1,0 +1,109 @@
+import { projects } from '../data/content'
+import { DiamondBullet } from './DiamondBullet'
+import { ValeteTerminal } from './ValeteTerminal'
+
+type ProjectsProps = {
+  onRequestTipo: (tipo: string) => void
+}
+
+export function Projects({ onRequestTipo }: ProjectsProps) {
+  const feature = projects.feature
+
+  return (
+    <section className="band proj" id="projetos">
+      <div className="wrap">
+        <div className="section-head">
+          <h2>{projects.title}</h2>
+          <p>{projects.description}</p>
+        </div>
+
+        <article className="feature">
+          <span className="corner c1" aria-hidden="true" />
+          <span className="corner c2" aria-hidden="true" />
+
+          <div>
+            <div className="tags">
+              {feature.tags.map((tag) => (
+                <span key={tag} className="tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <h3>{feature.name}</h3>
+            <p className="feature-summary">{feature.summary}</p>
+
+            <ul className="facts">
+              {feature.facts.map((fact) => (
+                <li key={fact.strong}>
+                  <DiamondBullet
+                    className="fact-bullet"
+                    size={10}
+                    tone={fact.accent ? 'accent' : 'current'}
+                  />
+                  <span>
+                    <b>{fact.strong}</b> {fact.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flow" aria-label={feature.flowLabel}>
+              {feature.flow.map((state, position) => (
+                <span key={state} className="flow-item">
+                  {position > 0 ? <i aria-hidden="true" /> : null}
+                  <span className={state === 'COMPLETED' ? 'flow-state end' : 'flow-state'}>
+                    {state}
+                  </span>
+                </span>
+              ))}
+            </div>
+
+            <div className="feature-actions">
+              <a className="btn btn-line" href={feature.githubHref}>
+                {feature.githubLabel}
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                  <path
+                    d="M5 3H13V11M13 3L3 13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                </svg>
+              </a>
+              <a
+                className="btn btn-red"
+                href="#contato"
+                onClick={(event) => {
+                  event.preventDefault()
+                  onRequestTipo(feature.ctaTipo)
+                }}
+              >
+                {feature.ctaLabel}
+              </a>
+            </div>
+          </div>
+
+          <ValeteTerminal />
+        </article>
+
+        <div className="next">
+          {projects.nextSlots.map((slot) => (
+            <div key={slot.label} className="slot">
+              <span className="label">{slot.label}</span>
+              <p>
+                {slot.text}
+                {slot.linkLabel ? (
+                  <>
+                    {' '}
+                    <a href="#contato">{slot.linkLabel}</a>
+                  </>
+                ) : null}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

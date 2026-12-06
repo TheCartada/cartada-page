@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# ambiente de agentes
+.valete
+.agents
+
+# logs e editores
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
