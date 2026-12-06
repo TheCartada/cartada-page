@@ -66,6 +66,94 @@ export type FooterLink = { label: string; href: string; external?: boolean }
 
 export type ProjectSlot = { label: string; text: string; linkLabel?: string }
 
+export type ProjectFeatureFact = {
+  strong: string
+  text: string
+  accent: boolean
+}
+
+export type ProjectFeature = {
+  id: 'cronflow' | 'valete' | 'rvc'
+  tags: string[]
+  name: string
+  summary: string
+  facts: ProjectFeatureFact[]
+  flow: string[]
+  flowLabel: string
+  endState: string
+  externalLabel?: string
+  externalHref?: string
+  ctaLabel: string
+  ctaTipo: string
+}
+
+export type RvcScreenId = 'idle' | 'analyzing' | 'ready' | 'saved'
+
+export type RvcStageItem = {
+  label: string
+  status: 'done' | 'doing' | 'todo'
+  percent?: string
+}
+
+export type RvcFindingItem = {
+  ok: boolean
+  text: string
+}
+
+export type CronKanbanColumnId = 'scheduled' | 'executing' | 'success' | 'failed'
+
+export type CronJobItem = {
+  id: string
+  name: string
+  method: 'GET' | 'POST' | 'PUT'
+  url: string
+  schedule: string
+  column: CronKanbanColumnId
+  nextRun: string
+  chained?: boolean
+  alertStatus: 'ok' | 'error' | 'none'
+  retryLabel?: string
+  latencyMs?: number
+}
+
+export type CronStreamTone = 'info' | 'worker' | 'dispatch' | 'success' | 'failed'
+
+export type CronStreamStep = {
+  time: string
+  tone: CronStreamTone
+  text: string
+  detail: string
+}
+
+export type CronSequenceFrame = {
+  label: string
+  statusBadge: string
+  activeWorkers: string
+  jobs: CronJobItem[]
+  selectedJobId: string
+  streamElapsed: string
+  streamStatus: string
+  streamSteps: CronStreamStep[]
+  responsePreview: string
+}
+
+export type CronMetricBucket = {
+  time: string
+  volume: number
+  success: number
+  failed: number
+  latencyMs: number
+}
+
+export type CronActivityRow = {
+  job: string
+  url: string
+  status: 'success' | 'failed' | 'executing'
+  when: string
+  duration: string
+  attempt: number
+}
+
 /**
  * TODO: trocar e-mail ao trocar de domínio.
  * O domínio cartada.com.br está registrado desde 17/10/2010, mas não resolve.
@@ -166,40 +254,114 @@ export const projects = {
   title: 'Cartada Projects',
   description:
     'Produtos que a CARTADA constrói e mantém. Eles nascem dos problemas que resolvemos no dia a dia de engenharia e servem de prova do nosso jeito de construir software.',
-  feature: {
-    tags: ['Projeto 01', 'Go · CLI', 'v1.1.3'],
-    name: 'Valete',
-    summary:
-      'Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de arquivos até a entrega ser aprovada.',
-    facts: [
-      {
-        strong: 'Dev implementa, QA revisa.',
-        text: 'O QA lê o resumo, inspeciona arquivos e testes e aprova ou devolve com os problemas listados.',
-        accent: false,
-      },
-      {
-        strong: 'Não chama modelo diretamente.',
-        text: 'Quem fala com o modelo são adaptadores, hoje para Antigravity (agy) e Claude Code.',
-        accent: false,
-      },
-      {
-        strong: 'Memória de QA por projeto.',
-        text: 'O QA lembra entregas anteriores e cobra regressões; o Dev começa limpo a cada tarefa.',
-        accent: false,
-      },
-      {
-        strong: 'Painel interativo no terminal,',
-        text: 'com cartas por papel, telemetria, cota e o diff final da tarefa.',
-        accent: true,
-      },
-    ],
-    flow: ['IDLE', 'RUNNING', 'WAITING', 'COMPLETED'],
-    flowLabel: 'Estados de uma tarefa',
-    ctaLabel: 'Quero algo assim',
-    ctaTipo: 'Ferramentas e automação com IA',
-  },
+  features: [
+    {
+      id: 'cronflow',
+      tags: ['Projeto 01', 'Go · React · SaaS', 'cronflow.app'],
+      name: 'CronFlow',
+      summary:
+        'Plataforma de agendamento, execução e orquestração de tarefas HTTP e webhooks — do cron simples à pipeline encadeada.',
+      facts: [
+        {
+          strong: 'Três processos independentes em Go.',
+          text: 'API REST, Scheduler em ciclos de 30s com lock distribuído no Redis e Workers concorrentes via Asynq.',
+          accent: false,
+        },
+        {
+          strong: 'Retentativas e pipelines encadeadas.',
+          text: 'Backoff exponencial (1m → 5m → 15m) em falhas HTTP e disparo sequencial entre jobs em workflows.',
+          accent: false,
+        },
+        {
+          strong: 'Proteção ativa contra SSRF e validação.',
+          text: 'Bloqueio de IPs privados com checagem em redirects, API keys em SHA-256 e regras de validação da resposta.',
+          accent: false,
+        },
+        {
+          strong: 'Painel web em tempo real,',
+          text: 'com quadro Kanban de tarefas, stream de execução ao vivo e telemetria de latência e falhas.',
+          accent: true,
+        },
+      ],
+      flow: ['DRAFT', 'SCHEDULED', 'EXECUTING', 'SUCCESS'],
+      flowLabel: 'Estados de um job no Kanban do CronFlow',
+      endState: 'SUCCESS',
+      externalLabel: 'Acessar cronflow.app',
+      externalHref: 'https://cronflow.app/',
+      ctaLabel: 'Quero algo assim',
+      ctaTipo: 'Automação de processos',
+    },
+    {
+      id: 'valete',
+      tags: ['Projeto 02', 'Go · CLI', 'v1.1.3'],
+      name: 'Valete',
+      summary:
+        'Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de arquivos até a entrega ser aprovada.',
+      facts: [
+        {
+          strong: 'Dev implementa, QA revisa.',
+          text: 'O QA lê o resumo, inspeciona arquivos e testes e aprova ou devolve com os problemas listados.',
+          accent: false,
+        },
+        {
+          strong: 'Não chama modelo diretamente.',
+          text: 'Quem fala com o modelo são adaptadores, hoje para Antigravity (agy) e Claude Code.',
+          accent: false,
+        },
+        {
+          strong: 'Memória de QA por projeto.',
+          text: 'O QA lembra entregas anteriores e cobra regressões; o Dev começa limpo a cada tarefa.',
+          accent: false,
+        },
+        {
+          strong: 'Painel interativo no terminal,',
+          text: 'com cartas por papel, telemetria, cota e o diff final da tarefa.',
+          accent: true,
+        },
+      ],
+      flow: ['IDLE', 'RUNNING', 'WAITING', 'COMPLETED'],
+      flowLabel: 'Estados de uma tarefa',
+      endState: 'COMPLETED',
+      ctaLabel: 'Quero algo assim',
+      ctaTipo: 'Ferramentas e automação com IA',
+    },
+    {
+      id: 'rvc',
+      tags: ['Projeto 03', 'Zig · CLI · Desktop', 'v0.0.1'],
+      name: 'RVC',
+      summary:
+        'Reparador de vídeos MP4 e MOV corrompidos por gravações interrompidas (moov atom not found), rodando 100% offline no computador.',
+      facts: [
+        {
+          strong: 'Escrito em Zig puro.',
+          text: 'Núcleo BMFF, H.264/HEVC e AAC usando apenas a biblioteca padrão, sem dependências ocultas nem envio para a nuvem.',
+          accent: false,
+        },
+        {
+          strong: 'Recupera com ou sem índice.',
+          text: 'Corrige mdat truncado, fecha gravações fast-start cortadas e reconstrói vídeo e áudio AAC-LC quadro a quadro.',
+          accent: false,
+        },
+        {
+          strong: 'Aproveita pistas da própria gravação.',
+          text: 'Lê caixas hoov e moof de iPhones para preservar orientação e ritmo exato de quadros sem exigir arquivo de referência.',
+          accent: false,
+        },
+        {
+          strong: 'CLI e janela nativa em Raylib + FFmpeg,',
+          text: 'com diagnóstico gratuito, linha do tempo, pré-visualização local e conferência após salvar.',
+          accent: true,
+        },
+      ],
+      flow: ['ARQUIVO', 'ANÁLISE', 'DIAGNÓSTICO', 'REPARADO'],
+      flowLabel: 'Etapas de reparo de um vídeo no RVC',
+      endState: 'REPARADO',
+      ctaLabel: 'Quero algo assim',
+      ctaTipo: 'Sistema sob medida',
+    },
+  ] satisfies ProjectFeature[],
   nextSlots: [
-    { label: 'Projeto 02', text: 'Em desenvolvimento.' },
+    { label: 'Projeto 04', text: 'Em desenvolvimento.' },
     {
       label: 'Seu projeto',
       text: 'O próximo sistema da lista pode ser o da sua empresa.',
@@ -207,6 +369,389 @@ export const projects = {
     },
   ] as ProjectSlot[],
 }
+
+export const rvcPreview = {
+  ariaLabel:
+    'Réplica interativa da janela do RVC, com telas de início, análise, diagnóstico e vídeo salvo',
+  version: '0.0.1',
+  privacyNote: 'Nada é enviado · tudo roda no seu PC',
+  fileName: 'IMG_4821_cortado.mp4',
+  savedPath: '~/Vídeos/IMG_4821_cortado_repaired.mp4',
+  duration: '14:32',
+  chips: ['índice perdido', 'iPhone · HEVC'],
+  idleChips: ['MP4', 'MOV', 'H.264 / H.265 + AAC'],
+  howSteps: [
+    {
+      title: 'Solte o vídeo',
+      body: 'Arraste o arquivo que não abre, ou clique para escolher.',
+    },
+    {
+      title: 'Veja o que volta',
+      body: 'Mostramos quanto dá para recuperar. O original nunca é alterado.',
+    },
+    {
+      title: 'Exporte',
+      body: 'Um vídeo novo é salvo ao lado do original, já conferido.',
+    },
+  ],
+  analyzingStages: [
+    { label: 'Lendo o arquivo', status: 'done' },
+    { label: 'Identificando a câmera', status: 'done' },
+    { label: 'Localizando o vídeo', status: 'doing', percent: '78%' },
+    { label: 'Localizando o áudio', status: 'todo' },
+  ] satisfies RvcStageItem[],
+  findings: [
+    { ok: true, text: 'Vídeo H.265 (HEVC) recuperado quadro a quadro' },
+    { ok: true, text: 'Áudio AAC-LC 48 kHz sincronizado por trecho' },
+    { ok: true, text: 'Configurações lidas das caixas hoov do próprio vídeo' },
+  ] satisfies RvcFindingItem[],
+  statTiles: [
+    { label: 'IMAGENS', value: '26.140' },
+    { label: 'RESOLUÇÃO', value: '1920×1080' },
+    { label: 'SOM', value: 'AAC 48 kHz' },
+    { label: 'ARQUIVO NOVO', value: '184 MB' },
+  ],
+  previewStamps: ['0:24', '4:50', '9:18', '14:12'],
+  screens: [
+    { id: 'idle', label: 'Início', status: 'Pronto', statusTone: 'green' as const },
+    { id: 'analyzing', label: 'Análise', status: 'Trabalhando', statusTone: 'accent' as const },
+    {
+      id: 'ready',
+      label: 'Diagnóstico',
+      status: 'Pronto para reparar',
+      statusTone: 'accent' as const,
+    },
+    { id: 'saved', label: 'Salvo', status: 'Vídeo salvo', statusTone: 'green' as const },
+  ] as const,
+}
+
+export const cronflowPreview = {
+  ariaLabel:
+    'Réplica interativa da interface web do CronFlow, com quadro Kanban de tarefas, telemetria e stream de execução ao vivo',
+  workspace: 'Produção SaaS',
+  planBadge: 'PRO',
+  columns: [
+    { id: 'scheduled', title: 'Scheduled' },
+    { id: 'executing', title: 'Executing' },
+    { id: 'success', title: 'Success' },
+    { id: 'failed', title: 'Failed' },
+  ] as const,
+  kpis: [
+    { label: 'Volume (24h)', value: '1.482', note: '99,1% sucesso', tone: 'indigo' as const },
+    { label: 'Sucessos', value: '1.469', note: 'HTTP < 400', tone: 'emerald' as const },
+    { label: 'Latência Média', value: '118ms', note: 'pico 310ms', tone: 'purple' as const },
+    { label: 'Workers Asynq', value: '50', note: 'lock Redis ativo', tone: 'cyan' as const },
+  ],
+  buckets: [
+    { time: '14:00', volume: 185, success: 184, failed: 1, latencyMs: 112 },
+    { time: '14:30', volume: 210, success: 210, failed: 0, latencyMs: 108 },
+    { time: '15:00', volume: 240, success: 237, failed: 3, latencyMs: 134 },
+    { time: '15:30', volume: 196, success: 192, failed: 4, latencyMs: 148 },
+    { time: '16:00', volume: 224, success: 224, failed: 0, latencyMs: 114 },
+    { time: '16:30', volume: 268, success: 266, failed: 2, latencyMs: 109 },
+  ] satisfies CronMetricBucket[],
+  recentActivity: [
+    {
+      job: 'Sync Cobrança Pix',
+      url: 'POST /v1/billing/reconcile',
+      status: 'success',
+      when: '16:45:12',
+      duration: '118ms',
+      attempt: 1,
+    },
+    {
+      job: 'Relatório Diário ERP',
+      url: 'POST /v1/reports/daily',
+      status: 'success',
+      when: '16:42:00',
+      duration: '164ms',
+      attempt: 1,
+    },
+    {
+      job: 'Webhook Nota Fiscal',
+      url: 'POST /v1/fiscal/emit',
+      status: 'failed',
+      when: '16:40:09',
+      duration: '308ms',
+      attempt: 2,
+    },
+  ] satisfies CronActivityRow[],
+}
+
+export const cronflowSequence: CronSequenceFrame[] = [
+  {
+    label: 'Tick do Scheduler (30s)',
+    statusBadge: 'Scheduler 30s · Lock Redis',
+    activeWorkers: '4/50 goroutines',
+    selectedJobId: 'j-billing',
+    streamElapsed: '00:00.00',
+    streamStatus: 'AGENDADO',
+    jobs: [
+      {
+        id: 'j-billing',
+        name: 'Sync Cobrança Pix',
+        method: 'POST',
+        url: 'https://api.empresa.com.br/v1/billing/reconcile',
+        schedule: 'A cada 5 min',
+        column: 'scheduled',
+        nextRun: 'Próxima: 16:45',
+        chained: true,
+        alertStatus: 'ok',
+      },
+      {
+        id: 'j-erp',
+        name: 'Relatório Diário ERP',
+        method: 'POST',
+        url: 'https://erp.interno.dev/hooks/daily-close',
+        schedule: 'Todo dia às 18:00',
+        column: 'success',
+        nextRun: 'Próxima: 18:00',
+        alertStatus: 'ok',
+        latencyMs: 164,
+      },
+      {
+        id: 'j-cleanup',
+        name: 'Purge Sessões Expiradas',
+        method: 'GET',
+        url: 'https://auth.app.dev/internal/purge',
+        schedule: 'A cada 15 min',
+        column: 'scheduled',
+        nextRun: 'Próxima: 16:50',
+        alertStatus: 'none',
+      },
+      {
+        id: 'j-fiscal',
+        name: 'Webhook Nota Fiscal',
+        method: 'POST',
+        url: 'https://sefaz-gw.parceiro.io/v2/nfe',
+        schedule: 'A cada 10 min',
+        column: 'failed',
+        nextRun: 'Retentativa 2/3',
+        retryLabel: 'Backoff 5min',
+        alertStatus: 'error',
+      },
+    ],
+    streamSteps: [
+      {
+        time: '16:45:00.012',
+        tone: 'info',
+        text: '📡 [Scheduler] Tick 30s • 1 job elegível (next_run_at <= NOW)',
+        detail: 'Lock distribuído Redis adquirido · Enfileirado em asynq:default',
+      },
+    ],
+    responsePreview: 'Aguardando disparo do Worker Asynq…',
+  },
+  {
+    label: 'Execução HTTP ao Vivo',
+    statusBadge: 'Worker executando · SSRF ativo',
+    activeWorkers: '12/50 goroutines',
+    selectedJobId: 'j-billing',
+    streamElapsed: '00:00.084',
+    streamStatus: 'EXECUTANDO',
+    jobs: [
+      {
+        id: 'j-billing',
+        name: 'Sync Cobrança Pix',
+        method: 'POST',
+        url: 'https://api.empresa.com.br/v1/billing/reconcile',
+        schedule: 'A cada 5 min',
+        column: 'executing',
+        nextRun: 'Executando ao vivo...',
+        chained: true,
+        alertStatus: 'ok',
+      },
+      {
+        id: 'j-erp',
+        name: 'Relatório Diário ERP',
+        method: 'POST',
+        url: 'https://erp.interno.dev/hooks/daily-close',
+        schedule: 'Todo dia às 18:00',
+        column: 'success',
+        nextRun: 'Próxima: 18:00',
+        alertStatus: 'ok',
+        latencyMs: 164,
+      },
+      {
+        id: 'j-cleanup',
+        name: 'Purge Sessões Expiradas',
+        method: 'GET',
+        url: 'https://auth.app.dev/internal/purge',
+        schedule: 'A cada 15 min',
+        column: 'scheduled',
+        nextRun: 'Próxima: 16:50',
+        alertStatus: 'none',
+      },
+      {
+        id: 'j-fiscal',
+        name: 'Webhook Nota Fiscal',
+        method: 'POST',
+        url: 'https://sefaz-gw.parceiro.io/v2/nfe',
+        schedule: 'A cada 10 min',
+        column: 'failed',
+        nextRun: 'Retentativa 2/3',
+        retryLabel: 'Backoff 5min',
+        alertStatus: 'error',
+      },
+    ],
+    streamSteps: [
+      {
+        time: '16:45:00.012',
+        tone: 'info',
+        text: '📡 [Scheduler/API] Enfileirando "Sync Cobrança Pix"',
+        detail: 'Queue: asynq:default • Schedule: */5 * * * * • Timezone: America/Sao_Paulo',
+      },
+      {
+        time: '16:45:00.038',
+        tone: 'worker',
+        text: '⚡ [Worker Engine] Goroutine alocada · Lock Redis (ttl: 40s)',
+        detail: 'DNS Lookup verificado · IP público válido (SSRF Filter: ACTIVE)',
+      },
+      {
+        time: '16:45:00.064',
+        tone: 'dispatch',
+        text: '🌐 [HTTP Client] POST https://api.empresa.com.br/v1/billing/reconcile',
+        detail: 'Timeout: 30s · Assinatura HMAC-SHA256 anexada',
+      },
+    ],
+    responsePreview: 'Aguardando resposta HTTP do destino…',
+  },
+  {
+    label: 'Retry Exponencial + Alerta',
+    statusBadge: 'Falha 502 · Backoff 5min',
+    activeWorkers: '8/50 goroutines',
+    selectedJobId: 'j-fiscal',
+    streamElapsed: '00:00.308',
+    streamStatus: 'FALHOU (2/3)',
+    jobs: [
+      {
+        id: 'j-billing',
+        name: 'Sync Cobrança Pix',
+        method: 'POST',
+        url: 'https://api.empresa.com.br/v1/billing/reconcile',
+        schedule: 'A cada 5 min',
+        column: 'success',
+        nextRun: 'Próxima: 16:50',
+        chained: true,
+        alertStatus: 'ok',
+        latencyMs: 118,
+      },
+      {
+        id: 'j-erp',
+        name: 'Relatório Diário ERP',
+        method: 'POST',
+        url: 'https://erp.interno.dev/hooks/daily-close',
+        schedule: 'Todo dia às 18:00',
+        column: 'success',
+        nextRun: 'Próxima: 18:00',
+        alertStatus: 'ok',
+        latencyMs: 164,
+      },
+      {
+        id: 'j-cleanup',
+        name: 'Purge Sessões Expiradas',
+        method: 'GET',
+        url: 'https://auth.app.dev/internal/purge',
+        schedule: 'A cada 15 min',
+        column: 'scheduled',
+        nextRun: 'Próxima: 16:50',
+        alertStatus: 'none',
+      },
+      {
+        id: 'j-fiscal',
+        name: 'Webhook Nota Fiscal',
+        method: 'POST',
+        url: 'https://sefaz-gw.parceiro.io/v2/nfe',
+        schedule: 'A cada 10 min',
+        column: 'failed',
+        nextRun: 'Retentativa 2/3 · 5min',
+        retryLabel: 'Backoff 1m → 5m → 15m',
+        alertStatus: 'error',
+      },
+    ],
+    streamSteps: [
+      {
+        time: '16:45:10.014',
+        tone: 'dispatch',
+        text: '🌐 [HTTP Client] POST https://sefaz-gw.parceiro.io/v2/nfe',
+        detail: 'Tentativa 2/3 · Timeout: 30s · SSRF Filter: ACTIVE',
+      },
+      {
+        time: '16:45:10.322',
+        tone: 'failed',
+        text: '⚠️ [HTTP Erro] Status 502 Bad Gateway em 308ms',
+        detail: 'Backoff agendado para +5min · Próximo job da pipeline bloqueado',
+      },
+    ],
+    responsePreview: 'HTTP 502 · {"error":"upstream_timeout"} · Retentativa automática em 5m',
+  },
+  {
+    label: '200 OK · Pipeline Encadeada',
+    statusBadge: '200 OK · Próximo job disparado',
+    activeWorkers: '6/50 goroutines',
+    selectedJobId: 'j-billing',
+    streamElapsed: '00:00.118',
+    streamStatus: 'SUCESSO',
+    jobs: [
+      {
+        id: 'j-billing',
+        name: 'Sync Cobrança Pix',
+        method: 'POST',
+        url: 'https://api.empresa.com.br/v1/billing/reconcile',
+        schedule: 'A cada 5 min',
+        column: 'success',
+        nextRun: 'Próxima: 16:50',
+        chained: true,
+        alertStatus: 'ok',
+        latencyMs: 118,
+      },
+      {
+        id: 'j-erp',
+        name: 'Relatório Diário ERP',
+        method: 'POST',
+        url: 'https://erp.interno.dev/hooks/daily-close',
+        schedule: 'Todo dia às 18:00',
+        column: 'executing',
+        nextRun: 'Encadeado via next_job_id',
+        alertStatus: 'ok',
+      },
+      {
+        id: 'j-cleanup',
+        name: 'Purge Sessões Expiradas',
+        method: 'GET',
+        url: 'https://auth.app.dev/internal/purge',
+        schedule: 'A cada 15 min',
+        column: 'scheduled',
+        nextRun: 'Próxima: 16:50',
+        alertStatus: 'none',
+      },
+      {
+        id: 'j-fiscal',
+        name: 'Webhook Nota Fiscal',
+        method: 'POST',
+        url: 'https://sefaz-gw.parceiro.io/v2/nfe',
+        schedule: 'A cada 10 min',
+        column: 'failed',
+        nextRun: 'Alerta enviado (Discord)',
+        alertStatus: 'error',
+      },
+    ],
+    streamSteps: [
+      {
+        time: '16:45:00.064',
+        tone: 'dispatch',
+        text: '🌐 [HTTP Client] POST https://api.empresa.com.br/v1/billing/reconcile',
+        detail: 'DNS verificado · SSRF Filter: ACTIVE',
+      },
+      {
+        time: '16:45:00.182',
+        tone: 'success',
+        text: '🎉 [HTTP Resposta] Status 200 OK recebido em 118ms',
+        detail: 'Validação $.ok == true aprovada · Próximo job (Relatório Diário ERP) enfileirado',
+      },
+    ],
+    responsePreview: 'HTTP 200 OK · {"ok":true,"reconciled":42} · Chained → Relatório Diário ERP',
+  },
+]
 
 export const terminal = {
   ariaLabel: 'Réplica interativa da interface do Valete no terminal, com cartas Dev e QA e Central do Projeto',
@@ -587,6 +1132,7 @@ export const footer = {
   linksLabel: 'Links',
   links: [
     { label: 'GitHub', href: 'https://github.com/janGustavo', external: true },
+    { label: 'CronFlow', href: 'https://cronflow.app/', external: true },
     { label: 'Valete', href: 'https://github.com/TheCartada/valete', external: true },
   ] satisfies FooterLink[],
 }

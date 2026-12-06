@@ -1,5 +1,7 @@
 import { projects } from '../data/content'
+import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
+import { RvcPreview } from './RvcPreview'
 import { ValeteTerminal } from './ValeteTerminal'
 
 type ProjectsProps = {
@@ -7,8 +9,6 @@ type ProjectsProps = {
 }
 
 export function Projects({ onRequestTipo }: ProjectsProps) {
-  const feature = projects.feature
-
   return (
     <section className="band proj" id="projetos">
       <div className="wrap">
@@ -17,64 +17,97 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
           <p>{projects.description}</p>
         </div>
 
-        <article className="feature">
-          <span className="corner c1" aria-hidden="true" />
-          <span className="corner c2" aria-hidden="true" />
+        <div className="features-list">
+          {projects.features.map((feature) => (
+            <article key={feature.id} className="feature">
+              <span className="corner c1" aria-hidden="true" />
+              <span className="corner c2" aria-hidden="true" />
 
-          <div>
-            <div className="tags">
-              {feature.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
+              <div>
+                <div className="tags">
+                  {feature.tags.map((tag) => (
+                    <span key={tag} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
 
-            <h3>{feature.name}</h3>
-            <p className="feature-summary">{feature.summary}</p>
+                <h3>{feature.name}</h3>
+                <p className="feature-summary">{feature.summary}</p>
 
-            <ul className="facts">
-              {feature.facts.map((fact) => (
-                <li key={fact.strong}>
-                  <DiamondBullet
-                    className="fact-bullet"
-                    size={10}
-                    tone={fact.accent ? 'accent' : 'current'}
-                  />
-                  <span>
-                    <b>{fact.strong}</b> {fact.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                <ul className="facts">
+                  {feature.facts.map((fact) => (
+                    <li key={fact.strong}>
+                      <DiamondBullet
+                        className="fact-bullet"
+                        size={10}
+                        tone={fact.accent ? 'accent' : 'current'}
+                      />
+                      <span>
+                        <b>{fact.strong}</b> {fact.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-            <div className="flow" aria-label={feature.flowLabel}>
-              {feature.flow.map((state, position) => (
-                <span key={state} className="flow-item">
-                  {position > 0 ? <i aria-hidden="true" /> : null}
-                  <span className={state === 'COMPLETED' ? 'flow-state end' : 'flow-state'}>
-                    {state}
-                  </span>
-                </span>
-              ))}
-            </div>
+                <div className="flow" aria-label={feature.flowLabel}>
+                  {feature.flow.map((state, position) => (
+                    <span key={state} className="flow-item">
+                      {position > 0 ? <i aria-hidden="true" /> : null}
+                      <span
+                        className={
+                          state === feature.endState ? 'flow-state end' : 'flow-state'
+                        }
+                      >
+                        {state}
+                      </span>
+                    </span>
+                  ))}
+                </div>
 
-            <div className="feature-actions">
-              <a
-                className="btn btn-red"
-                href="#contato"
-                onClick={(event) => {
-                  event.preventDefault()
-                  onRequestTipo(feature.ctaTipo)
-                }}
-              >
-                {feature.ctaLabel}
-              </a>
-            </div>
-          </div>
+                <div className="feature-actions">
+                  {feature.externalHref && feature.externalLabel ? (
+                    <a
+                      className="btn btn-line"
+                      href={feature.externalHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {feature.externalLabel}
+                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                        <path
+                          d="M5 3H13V11M13 3L3 13"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        />
+                      </svg>
+                    </a>
+                  ) : null}
 
-          <ValeteTerminal />
-        </article>
+                  <a
+                    className="btn btn-red"
+                    href="#contato"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onRequestTipo(feature.ctaTipo)
+                    }}
+                  >
+                    {feature.ctaLabel}
+                  </a>
+                </div>
+              </div>
+
+              {feature.id === 'cronflow' ? (
+                <CronFlowPreview />
+              ) : feature.id === 'valete' ? (
+                <ValeteTerminal />
+              ) : (
+                <RvcPreview />
+              )}
+            </article>
+          ))}
+        </div>
 
         <div className="next">
           {projects.nextSlots.map((slot) => (
