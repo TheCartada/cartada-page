@@ -14,7 +14,7 @@ Node 20+, npm, Vite + React + TypeScript (react-ts). Antes de escrever código, 
 
 ## DOMÍNIO / E-MAIL — DECISÃO DO USUÁRIO (06/12/2026)
 
-Manter por ora o `CONTACT_EMAIL` como está: `contato@cartada.com.br`. É provisório, até mudarmos de domínio. Não trocar por outro e-mail por conta própria e não bloquear a migração por isso. Centralizar o e-mail em um único lugar (`src/data/content.ts`, lendo `VITE_CONTACT_EMAIL` quando existir) para a troca futura ser em um só ponto, e deixar um comentário `TODO: trocar e-mail ao trocar de domínio` no código. Aviso registrado: cartada.com.br está registrado desde 17/10/2010 e não resolve, então esse e-mail não pode ser o final no lançamento — só mantido nesta versão.
+Manter por ora o `CONTACT_EMAIL` como está: `contato@thecartada.com.br`. É provisório, até mudarmos de domínio. Não trocar por outro e-mail por conta própria e não bloquear a migração por isso. Centralizar o e-mail em um único lugar (`src/data/content.ts`, lendo `VITE_CONTACT_EMAIL` quando existir) para a troca futura ser em um só ponto, e deixar um comentário `TODO: trocar e-mail ao trocar de domínio` no código. Aviso registrado: cartada.com.br está registrado desde 17/10/2010 e não resolve, então esse e-mail não pode ser o final no lançamento — só mantido nesta versão.
 
 ## REGRAS ESTRICTAS DE ESCOPO
 

@@ -161,7 +161,7 @@ export type CronActivityRow = {
  * Pode ser sobrescrito por VITE_CONTACT_EMAIL sem mexer no código.
  */
 export const CONTACT_EMAIL =
-  (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'contato@cartada.com.br'
+  (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'contato@thecartada.com.br'
 
 export const nav: NavItem[] = [
   { href: '#servicos', label: 'Serviços' },
