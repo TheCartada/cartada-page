@@ -66,12 +66,24 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                 </div>
 
                 <div className="feature-actions">
+                  <a
+                    className="btn btn-red"
+                    href="#contato"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onRequestTipo(feature.ctaTipo)
+                    }}
+                  >
+                    {feature.ctaLabel}
+                  </a>
+
                   {feature.externalHref && feature.externalLabel ? (
                     <a
                       className="btn btn-line"
                       href={feature.externalHref}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${feature.externalLabel} (abre em nova aba)`}
                     >
                       {feature.externalLabel}
                       <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -84,17 +96,6 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                       </svg>
                     </a>
                   ) : null}
-
-                  <a
-                    className="btn btn-red"
-                    href="#contato"
-                    onClick={(event) => {
-                      event.preventDefault()
-                      onRequestTipo(feature.ctaTipo)
-                    }}
-                  >
-                    {feature.ctaLabel}
-                  </a>
                 </div>
               </div>
 
