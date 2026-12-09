@@ -257,7 +257,7 @@ export const projects = {
   features: [
     {
       id: 'cronflow',
-      tags: ['Projeto 01', 'Go · React · SaaS', 'cronflow.app'],
+      tags: ['Projeto 01', 'Go · React · SaaS', 'cronflow.thecartada.com.br'],
       name: 'CronFlow',
       summary:
         'Plataforma de agendamento, execução e orquestração de tarefas HTTP e webhooks — do cron simples à pipeline encadeada.',
@@ -287,7 +287,7 @@ export const projects = {
       flowLabel: 'Estados de um job no Kanban do CronFlow',
       endState: 'SUCCESS',
       externalLabel: 'Testar o CronFlow',
-      externalHref: 'https://cronflow.app/',
+      externalHref: 'https://cronflow.thecartada.com.br/',
       ctaLabel: 'Quero algo assim',
       ctaTipo: 'Automação de processos',
     },
@@ -1137,7 +1137,7 @@ export const footer = {
   linksLabel: 'Links',
   links: [
     { label: 'GitHub', href: 'https://github.com/janGustavo', external: true },
-    { label: 'CronFlow', href: 'https://cronflow.app/', external: true },
+    { label: 'CronFlow', href: 'https://cronflow.thecartada.com.br/', external: true },
     { label: 'Valete', href: 'https://github.com/TheCartada/valete', external: true },
   ] satisfies FooterLink[],
 }
