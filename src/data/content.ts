@@ -1138,6 +1138,7 @@ export const footer = {
   links: [
     { label: 'GitHub', href: 'https://github.com/janGustavo', external: true },
     { label: 'CronFlow', href: 'https://cronflow.thecartada.com.br/', external: true },
-    { label: 'Valete', href: 'https://github.com/TheCartada/valete', external: true },
+    { label: 'Valete', href: 'https://valete.thecartada.com.br/', external: true },
+    { label: 'RVC', href: 'https://rvc.thecartada.com.br/', external: true },
   ] satisfies FooterLink[],
 }
