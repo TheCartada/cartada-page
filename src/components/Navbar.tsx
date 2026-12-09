@@ -63,7 +63,7 @@ export function Navbar() {
         </nav>
 
         <div className="top-actions">
-          <a className="btn btn-red header-cta" href="#contato">
+          <a className="btn btn-line header-cta" href="#contato">
             {hero.ctaPrimary}
           </a>
           <button

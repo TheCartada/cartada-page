@@ -6,7 +6,6 @@ export type NavItem = { href: string; label: string }
 export type Service = {
   title: string
   description: string
-  mark: { variant: MarkVariant; accent: DiamondPosition; rotated?: boolean }
 }
 
 export type Step = { title: string; description: string }
@@ -69,12 +68,12 @@ export type ProjectSlot = { label: string; text: string; linkLabel?: string }
 export type ProjectFeatureFact = {
   strong: string
   text: string
-  accent: boolean
 }
 
 export type ProjectFeature = {
   id: 'cronflow' | 'valete' | 'rvc'
-  tags: string[]
+  stack: string
+  reference: string
   name: string
   summary: string
   facts: ProjectFeatureFact[]
@@ -217,36 +216,30 @@ export const services: Service[] = [
     title: 'Software sob encomenda',
     description:
       'Sistemas desenhados para o seu processo, não o contrário. Do levantamento de requisitos à entrega em produção.',
-    mark: { variant: 'brand', accent: 'right' },
   },
   {
     title: 'Sistemas empresariais',
     description:
       'Gestão, financeiro, estoque, atendimento e integrações com o ERP que você já usa.',
-    mark: { variant: 'mono', accent: 'right' },
   },
   {
     title: 'Automação de processos',
     description:
       'Fluxos que eliminam planilhas e retrabalho, com aprovações, registros e auditoria.',
-    mark: { variant: 'accent', accent: 'top' },
   },
   {
     title: 'Aplicações web, desktop e mobile',
     description: 'Interfaces claras para quem opera todos os dias, em qualquer dispositivo.',
-    mark: { variant: 'outline', accent: 'right', rotated: true },
   },
   {
     title: 'APIs e infraestrutura',
     description:
       'Backends, integrações, filas, bancos de dados e ambientes de nuvem preparados para crescer.',
-    mark: { variant: 'mono', accent: 'bottom' },
   },
   {
     title: 'Consultoria técnica',
     description:
       'Arquitetura, revisão de código, ferramentas para desenvolvedores e apoio a equipes internas.',
-    mark: { variant: 'accent', accent: 'left', rotated: true },
   },
 ]
 
@@ -257,7 +250,8 @@ export const projects = {
   features: [
     {
       id: 'cronflow',
-      tags: ['Projeto 01', 'Go · React · SaaS', 'cronflow.thecartada.com.br'],
+      stack: 'Go, React e SaaS',
+      reference: 'cronflow.thecartada.com.br',
       name: 'CronFlow',
       summary:
         'Plataforma de agendamento, execução e orquestração de tarefas HTTP e webhooks — do cron simples à pipeline encadeada.',
@@ -265,22 +259,18 @@ export const projects = {
         {
           strong: 'Três processos independentes em Go.',
           text: 'API REST, Scheduler em ciclos de 30s com lock distribuído no Redis e Workers concorrentes via Asynq.',
-          accent: false,
         },
         {
           strong: 'Retentativas e pipelines encadeadas.',
-          text: 'Backoff exponencial (1m → 5m → 15m) em falhas HTTP e disparo sequencial entre jobs em workflows.',
-          accent: false,
+          text: 'Até 3 retentativas com espera crescente (15s → 30s → 60s) em falhas HTTP e disparo sequencial entre jobs em workflows.',
         },
         {
           strong: 'Proteção ativa contra SSRF e validação.',
           text: 'Bloqueio de IPs privados com checagem em redirects, API keys em SHA-256 e regras de validação da resposta.',
-          accent: false,
         },
         {
           strong: 'Painel web em tempo real,',
           text: 'com quadro Kanban de tarefas, stream de execução ao vivo e telemetria de latência e falhas.',
-          accent: true,
         },
       ],
       flow: ['DRAFT', 'SCHEDULED', 'EXECUTING', 'SUCCESS'],
@@ -293,7 +283,8 @@ export const projects = {
     },
     {
       id: 'valete',
-      tags: ['Projeto 02', 'Go · CLI', 'v1.1.3'],
+      stack: 'Go e CLI',
+      reference: 'v1.1.3',
       name: 'Valete',
       summary:
         'Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de arquivos até a entrega ser aprovada.',
@@ -301,22 +292,18 @@ export const projects = {
         {
           strong: 'Dev implementa, QA revisa.',
           text: 'O QA lê o resumo, inspeciona arquivos e testes e aprova ou devolve com os problemas listados.',
-          accent: false,
         },
         {
           strong: 'Não chama modelo diretamente.',
           text: 'Quem fala com o modelo são adaptadores, hoje para Antigravity (agy) e Claude Code.',
-          accent: false,
         },
         {
           strong: 'Memória de QA por projeto.',
           text: 'O QA lembra entregas anteriores e cobra regressões; o Dev começa limpo a cada tarefa.',
-          accent: false,
         },
         {
           strong: 'Painel interativo no terminal,',
           text: 'com cartas por papel, telemetria, cota e o diff final da tarefa.',
-          accent: true,
         },
       ],
       flow: ['IDLE', 'RUNNING', 'WAITING', 'COMPLETED'],
@@ -330,7 +317,8 @@ export const projects = {
     },
     {
       id: 'rvc',
-      tags: ['Projeto 03', 'Zig · CLI · Desktop', 'v0.0.1'],
+      stack: 'Zig, CLI e desktop',
+      reference: 'v0.0.1',
       name: 'RVC',
       summary:
         'Reparador de vídeos MP4 e MOV corrompidos por gravações interrompidas (moov atom not found), rodando 100% offline no computador.',
@@ -338,22 +326,18 @@ export const projects = {
         {
           strong: 'Escrito em Zig puro.',
           text: 'Núcleo BMFF, H.264/HEVC e AAC usando apenas a biblioteca padrão, sem dependências ocultas nem envio para a nuvem.',
-          accent: false,
         },
         {
           strong: 'Recupera com ou sem índice.',
           text: 'Corrige mdat truncado, fecha gravações fast-start cortadas e reconstrói vídeo e áudio AAC-LC quadro a quadro.',
-          accent: false,
         },
         {
           strong: 'Aproveita pistas da própria gravação.',
           text: 'Lê caixas hoov e moof de iPhones para preservar orientação e ritmo exato de quadros sem exigir arquivo de referência.',
-          accent: false,
         },
         {
           strong: 'CLI e janela nativa em Raylib + FFmpeg,',
           text: 'com diagnóstico gratuito, linha do tempo, pré-visualização local e conferência após salvar.',
-          accent: true,
         },
       ],
       flow: ['ARQUIVO', 'ANÁLISE', 'DIAGNÓSTICO', 'REPARADO'],
@@ -366,7 +350,7 @@ export const projects = {
     },
   ] satisfies ProjectFeature[],
   nextSlots: [
-    { label: 'Projeto 04', text: 'Em desenvolvimento.' },
+    { label: 'Próximo produto', text: 'Em desenvolvimento.' },
     {
       label: 'Seu projeto',
       text: 'O próximo sistema da lista pode ser o da sua empresa.',
@@ -532,7 +516,7 @@ export const cronflowSequence: CronSequenceFrame[] = [
         schedule: 'A cada 10 min',
         column: 'failed',
         nextRun: 'Retentativa 2/3',
-        retryLabel: 'Backoff 5min',
+        retryLabel: 'Backoff 30s',
         alertStatus: 'error',
       },
     ],
@@ -594,7 +578,7 @@ export const cronflowSequence: CronSequenceFrame[] = [
         schedule: 'A cada 10 min',
         column: 'failed',
         nextRun: 'Retentativa 2/3',
-        retryLabel: 'Backoff 5min',
+        retryLabel: 'Backoff 30s',
         alertStatus: 'error',
       },
     ],
@@ -622,7 +606,7 @@ export const cronflowSequence: CronSequenceFrame[] = [
   },
   {
     label: 'Retry Exponencial + Alerta',
-    statusBadge: 'Falha 502 · Backoff 5min',
+    statusBadge: 'Falha 502 · Backoff 30s',
     activeWorkers: '8/50 goroutines',
     selectedJobId: 'j-fiscal',
     streamElapsed: '00:00.308',
@@ -668,8 +652,8 @@ export const cronflowSequence: CronSequenceFrame[] = [
         url: 'https://sefaz-gw.parceiro.io/v2/nfe',
         schedule: 'A cada 10 min',
         column: 'failed',
-        nextRun: 'Retentativa 2/3 · 5min',
-        retryLabel: 'Backoff 1m → 5m → 15m',
+        nextRun: 'Retentativa 2/3 · 30s',
+        retryLabel: 'Backoff 15s → 30s → 60s',
         alertStatus: 'error',
       },
     ],
@@ -684,10 +668,10 @@ export const cronflowSequence: CronSequenceFrame[] = [
         time: '16:45:10.322',
         tone: 'failed',
         text: '⚠️ [HTTP Erro] Status 502 Bad Gateway em 308ms',
-        detail: 'Backoff agendado para +5min · Próximo job da pipeline bloqueado',
+        detail: 'Backoff agendado para +30s · Próximo job da pipeline bloqueado',
       },
     ],
-    responsePreview: 'HTTP 502 · {"error":"upstream_timeout"} · Retentativa automática em 5m',
+    responsePreview: 'HTTP 502 · {"error":"upstream_timeout"} · Retentativa automática em 30s',
   },
   {
     label: '200 OK · Pipeline Encadeada',
@@ -1132,7 +1116,8 @@ export const footer = {
    * Placeholders estruturados: publicar apenas dados reais.
    * TODO: preencher CNPJ, e-mail definitivo e links oficiais antes do lançamento.
    */
-  cnpj: 'CNPJ: a publicar',
+  /** Vazio = linha oculta no rodapé. Preencher com o CNPJ real quando existir. */
+  cnpj: '',
   emailLabel: 'E-mail',
   linksLabel: 'Links',
   links: [

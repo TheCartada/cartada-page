@@ -172,19 +172,19 @@ export function ContactForm({ request }: ContactFormProps) {
       <div className="wrap contact-wrap">
         <div className="contact-side">
           <div className="kicker mono">
-            <DiamondBullet size={9} tone="accent" />
+            <DiamondBullet size={8} tone="current" />
             {contact.kicker}
           </div>
           <h2>{contact.title}</h2>
           <p className="contact-description">{contact.description}</p>
 
           <ul className="contact-points">
-            {contact.points.map((point, index) => (
+            {contact.points.map((point) => (
               <li key={point}>
                 <DiamondBullet
                   className="point-bullet"
                   size={10}
-                  tone={index === contact.points.length - 1 ? 'accent' : 'paper'}
+                  tone="paper"
                 />
                 {point}
               </li>

@@ -1,7 +1,6 @@
 import { motion } from 'motion/react'
 import { services, servicesIntro } from '../data/content'
-import { EASE, fadeUp, stagger } from '../lib/motion'
-import { CartadaMark } from './CartadaMark'
+import { fadeUp, stagger } from '../lib/motion'
 
 export function Services() {
   return (
@@ -20,18 +19,7 @@ export function Services() {
           viewport={{ once: true, amount: 0.2 }}
         >
           {services.map((service) => (
-            <motion.article
-              key={service.title}
-              className="svc-card"
-              variants={fadeUp}
-              whileHover={{ y: -2, transition: { duration: 0.2, ease: EASE } }}
-            >
-              <CartadaMark
-                size={30}
-                variant={service.mark.variant}
-                accent={service.mark.accent}
-                rotated={service.mark.rotated}
-              />
+            <motion.article key={service.title} className="svc-card" variants={fadeUp}>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </motion.article>

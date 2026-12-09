@@ -24,13 +24,10 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
               <span className="corner c2" aria-hidden="true" />
 
               <div>
-                <div className="tags">
-                  {feature.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="feature-meta">
+                  <span>{feature.stack}</span>
+                  <span className="mono">{feature.reference}</span>
+                </p>
 
                 <h3>{feature.name}</h3>
                 <p className="feature-summary">{feature.summary}</p>
@@ -38,11 +35,7 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                 <ul className="facts">
                   {feature.facts.map((fact) => (
                     <li key={fact.strong}>
-                      <DiamondBullet
-                        className="fact-bullet"
-                        size={10}
-                        tone={fact.accent ? 'accent' : 'current'}
-                      />
+                      <DiamondBullet className="fact-bullet" size={8} tone="current" />
                       <span>
                         <b>{fact.strong}</b> {fact.text}
                       </span>
@@ -67,7 +60,7 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
 
                 <div className="feature-actions">
                   <a
-                    className="btn btn-red"
+                    className="btn btn-ink"
                     href="#contato"
                     onClick={(event) => {
                       event.preventDefault()
@@ -99,13 +92,15 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                 </div>
               </div>
 
-              {feature.id === 'cronflow' ? (
-                <CronFlowPreview />
-              ) : feature.id === 'valete' ? (
-                <ValeteTerminal />
-              ) : (
-                <RvcPreview />
-              )}
+              <div className="feature-preview">
+                {feature.id === 'cronflow' ? (
+                  <CronFlowPreview />
+                ) : feature.id === 'valete' ? (
+                  <ValeteTerminal />
+                ) : (
+                  <RvcPreview />
+                )}
+              </div>
             </article>
           ))}
         </div>

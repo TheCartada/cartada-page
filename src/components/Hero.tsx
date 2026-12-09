@@ -16,7 +16,7 @@ export function Hero() {
       <div className="wrap hero-wrap">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.div className="kicker mono" variants={fadeUp}>
-            <DiamondBullet size={9} tone="accent" />
+            <DiamondBullet size={8} tone="current" />
             {hero.kicker}
           </motion.div>
 
@@ -145,7 +145,7 @@ export function Hero() {
 
             <motion.path
               d="M290 372L296 378L290 384L284 378Z"
-              fill="#D9443A"
+              fill="#A9ADB3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, ease: EASE, delay: 0.44 }}

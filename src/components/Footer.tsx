@@ -11,7 +11,7 @@ export function Footer() {
             <b>{brand.name}</b>
             <span>{footer.tagline}</span>
           </a>
-          <span className="footer-cnpj">{footer.cnpj}</span>
+          {footer.cnpj ? <span className="footer-cnpj">{footer.cnpj}</span> : null}
         </div>
 
         <div className="footer-col">
@@ -33,7 +33,6 @@ export function Footer() {
 
       <div className="wrap footer-base">
         <span>{footer.copyright(new Date().getFullYear())}</span>
-        <span className="mono">{brand.tagline}</span>
       </div>
     </footer>
   )

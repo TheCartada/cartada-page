@@ -18,7 +18,6 @@ export function Process() {
               fill="none"
               stroke="currentColor"
               strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
               initial={{ pathLength: 0 }}
               whileInView={{ pathLength: 1 }}
               viewport={{ once: true, amount: 0.4 }}
@@ -29,7 +28,6 @@ export function Process() {
               fill="none"
               stroke="currentColor"
               strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
               initial={{ pathLength: 0 }}
               whileInView={{ pathLength: 1 }}
               viewport={{ once: true, amount: 0.4 }}

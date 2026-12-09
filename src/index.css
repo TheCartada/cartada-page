@@ -23,6 +23,10 @@
   --btn-red-ink: #ffffff;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Grid da página: o cabeçalho, as faixas e o rodapé usam os mesmos valores */
+  --wrap: 1240px;
+  --gutter: max(5vw, 16px);
 }
 
 :root[data-theme='light'] {
@@ -69,6 +73,12 @@ h3 {
   letter-spacing: -0.015em;
 }
 
+h1,
+h2 {
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
 h2 {
   font-size: clamp(32px, 4.2vw, 48px);
 }
@@ -98,12 +108,16 @@ svg {
 
 .wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--wrap);
   margin: 0 auto;
 }
 
 .band {
-  padding: clamp(56px, 8vw, 112px) max(5vw, 16px);
+  padding: clamp(56px, 8vw, 112px) var(--gutter);
+}
+
+.band + .band {
+  border-top: 1px solid light-dark(transparent, #2a2d31);
 }
 
 .mono {
@@ -202,6 +216,15 @@ svg {
   background: var(--btn-red-hover);
 }
 
+.btn-ink {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-ink:hover {
+  background: color-mix(in srgb, var(--ink) 84%, var(--bg));
+}
+
 .btn-line {
   border-color: currentColor;
   background: transparent;
@@ -232,9 +255,10 @@ svg {
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  max-width: 1240px;
+  /* O padding fica por dentro: soma-se ao max-width para o logo alinhar com o conteúdo */
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 12px max(5vw, 16px);
+  padding: 12px var(--gutter);
   position: relative;
 }
 
@@ -403,6 +427,8 @@ svg {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: end;
+  /* A última linha do texto de apoio senta na linha de base do título */
+  align-items: last baseline;
   margin-bottom: 48px;
 }
 
@@ -433,16 +459,7 @@ svg {
 }
 
 .svc-card:hover {
-  border-color: var(--red);
-}
-
-.svc-card .mark {
-  margin-bottom: 8px;
-}
-
-.svc-card .mark--brand {
-  --mark-base: var(--ink);
-  --mark-accent: var(--red);
+  border-color: var(--ink);
 }
 
 .svc-card h3 {
@@ -502,22 +519,28 @@ svg {
   font-stretch: 105%;
 }
 
-.tags {
+.feature-meta {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--soft);
 }
 
-.tag {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12.5px;
-  border: 1px solid var(--line);
-  padding: 5px 10px;
-  color: var(--soft);
+.feature-meta .mono {
+  font-size: 13px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+@media (min-width: 901px) {
+  .feature-preview {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
 }
 
 .feature-summary {
@@ -549,7 +572,7 @@ svg {
 }
 
 .fact-bullet {
-  margin-top: 7px;
+  margin-top: 8px;
 }
 
 .flow {
@@ -3067,7 +3090,7 @@ svg {
 .footer {
   background: #0f1113;
   color: #a9adb3;
-  padding: 36px max(5vw, 16px);
+  padding: 36px var(--gutter);
   font-size: 14px;
 }
 
@@ -3151,7 +3174,7 @@ svg {
     display: none;
     flex-direction: column;
     gap: 0;
-    padding: 8px max(5vw, 16px) 18px;
+    padding: 8px var(--gutter) 18px;
     background: var(--graf);
     border-bottom: 1px solid var(--graf-line);
   }
@@ -3210,6 +3233,21 @@ svg {
   .areas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Com as etapas em 2 × 2 a régua de 4 marcas deixa de corresponder aos itens:
+     cada etapa ganha o próprio filete */
+  .ruler {
+    display: none;
+  }
+
+  .steps {
+    row-gap: 32px;
+  }
+
+  .steps > * {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -3230,7 +3268,40 @@ svg {
   }
 
   .feature {
-    padding: 24px 20px;
+    padding: 44px 20px 28px;
+  }
+
+  .feature-meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .feature-meta .mono {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .flow {
+    gap: 6px;
+  }
+
+  .flow-item i {
+    display: none;
+  }
+
+  .cfui .cfui-kanban {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(240px, 82%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 6px;
+  }
+
+  .cfui .cfui-kanban > * {
+    scroll-snap-align: start;
   }
 
   .vtui-cards,
