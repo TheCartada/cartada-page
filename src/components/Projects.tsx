@@ -109,6 +109,21 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                       </svg>
                     </a>
                   ) : null}
+
+                  {feature.downloadHref && feature.downloadLabel ? (
+                    <a
+                      className="btn btn-line"
+                      href={feature.downloadHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${feature.downloadLabel} (abre em nova aba)`}
+                    >
+                      {feature.downloadLabel}
+                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                        <path d="M8 2V11M4 7.5L8 11.5L12 7.5M3 14H13" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                      </svg>
+                    </a>
+                  ) : null}
                 </div>
               </div>
 

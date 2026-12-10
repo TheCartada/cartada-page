@@ -90,6 +90,9 @@ export type ProjectFeature = {
   endState: string
   externalLabel?: string
   externalHref?: string
+  /** A second link, to download the program. */
+  downloadLabel?: string
+  downloadHref?: string
   ctaLabel: string
   ctaTipo: string
 }
@@ -434,12 +437,18 @@ export const projects = {
           strong: 'CLI e janela nativa em Raylib + FFmpeg,',
           text: 'com diagnóstico gratuito, linha do tempo, pré-visualização local e conferência após salvar.',
         },
+        {
+          strong: 'Instalador próprio, também em Zig.',
+          text: 'Reconhece o computador (x86_64 ou ARM64) e instala como qualquer programa no Windows e no Linux: menu, pesquisa e "Abrir com" para MP4 e MOV.',
+        },
       ],
       flow: ['ARQUIVO', 'ANÁLISE', 'DIAGNÓSTICO', 'REPARADO'],
       flowLabel: 'Etapas de reparo de um vídeo no RVC',
       endState: 'REPARADO',
       externalLabel: 'Testar o RVC',
       externalHref: 'https://rvc.thecartada.com.br/',
+      downloadLabel: 'Baixar o instalador',
+      downloadHref: 'https://rvc.thecartada.com.br/#downloads',
       ctaLabel: 'Quero algo assim',
       ctaTipo: 'Sistema sob medida',
     },
