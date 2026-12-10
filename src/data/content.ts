@@ -409,7 +409,7 @@ export const projects = {
     {
       id: 'rvc',
       stack: 'Zig, CLI e desktop',
-      reference: 'v0.0.1',
+      reference: 'v1.0.0',
       name: 'RVC',
       simulationLabel: 'Demonstração simulada',
       problem:
@@ -424,7 +424,7 @@ export const projects = {
         },
         {
           strong: 'Recupera com ou sem índice.',
-          text: 'Corrige mdat truncado, fecha gravações fast-start cortadas e reconstrói vídeo e áudio AAC-LC quadro a quadro.',
+          text: 'Corrige mdat truncado, fecha gravações cortadas até no meio do índice e reconstrói vídeo (inclusive só de quadros-chave) e áudio AAC-LC quadro a quadro.',
         },
         {
           strong: 'Aproveita pistas da própria gravação.',
@@ -460,7 +460,7 @@ export const projects = {
 export const rvcPreview = {
   ariaLabel:
     'Réplica interativa da janela do RVC, com telas de início, análise, diagnóstico e vídeo salvo',
-  version: '0.0.1',
+  version: '1.0.0',
   privacyNote: 'Nada é enviado · tudo roda no seu PC',
   fileName: 'IMG_4821_cortado.mp4',
   savedPath: '~/Vídeos/IMG_4821_cortado_repaired.mp4',
