@@ -1,8 +1,10 @@
-import { motion } from 'motion/react'
 import { services, servicesIntro } from '../data/content'
-import { fadeUp, stagger } from '../lib/motion'
 
-export function Services() {
+type ServicesProps = {
+  onRequestTipo: (tipo: string) => void
+}
+
+export function Services({ onRequestTipo }: ServicesProps) {
   return (
     <section className="band" id="servicos">
       <div className="wrap">
@@ -11,20 +13,48 @@ export function Services() {
           <p>{servicesIntro.description}</p>
         </div>
 
-        <motion.div
-          className="svc-grid"
-          initial="hidden"
-          whileInView="visible"
-          variants={stagger}
-          viewport={{ once: true, amount: 0.2 }}
-        >
+        <div className="svc-grid">
           {services.map((service) => (
-            <motion.article key={service.title} className="svc-card" variants={fadeUp}>
+            <article key={service.title} className="svc-card">
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </motion.article>
+
+              <p className="svc-problem">{service.problem}</p>
+
+              <p className="svc-audience">
+                <span className="svc-audience-label mono">Para quem</span>
+                {service.audience}
+              </p>
+
+              <details className="svc-details">
+                <summary className="mono">{service.technicalSummary}</summary>
+                <ul>
+                  {service.technicalItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
+
+              <a
+                className="svc-action"
+                href="#contato"
+                onClick={(event) => {
+                  event.preventDefault()
+                  onRequestTipo(service.ctaTipo)
+                }}
+              >
+                {service.actionLabel}
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                  <path
+                    d="M2 8H13M9 4L13 8L9 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                </svg>
+              </a>
+            </article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

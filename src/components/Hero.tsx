@@ -8,15 +8,13 @@ import { DiamondBullet } from './DiamondBullet'
 export function Hero() {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const latticeId = `${uid}-lattice`
-  const diamondMask = `${uid}-diamond`
-  const crossMask = `${uid}-cross`
 
   return (
     <section className="hero band" id="inicio">
       <div className="wrap hero-wrap">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.div className="kicker mono" variants={fadeUp}>
-            <DiamondBullet size={8} tone="current" />
+            <DiamondBullet size={8} tone="accent" />
             {hero.kicker}
           </motion.div>
 
@@ -41,126 +39,78 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className="board"
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: EASE }}
+        <motion.aside
+          className="hero-board"
+          aria-label={hero.flowBoard.label}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EASE, delay: 0.08 }}
         >
-          <svg viewBox="0 0 400 400">
+          <svg className="hero-board-grid" aria-hidden="true">
             <defs>
-              <pattern
-                id={latticeId}
-                width="25"
-                height="25"
-                patternUnits="userSpaceOnUse"
-              >
+              <pattern id={latticeId} width="24" height="24" patternUnits="userSpaceOnUse">
                 <path
-                  d="M12.5 3L22 12.5L12.5 22L3 12.5Z"
+                  d="M12 3L21 12L12 21L3 12Z"
                   fill="none"
                   stroke="#262A2F"
                   strokeWidth="1"
                 />
               </pattern>
-
-              <mask id={diamondMask} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
-                <motion.path
-                  d="M200 20L380 200L200 380L20 200Z"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="3"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.55, ease: EASE, delay: 0.1 }}
-                />
-              </mask>
-
-              <mask id={crossMask} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
-                <motion.path
-                  d="M110 110L290 290M290 110L110 290"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="3"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.55, ease: EASE, delay: 0.18 }}
-                />
-              </mask>
             </defs>
-
-            <motion.rect
-              width="400"
-              height="400"
-              fill={`url(#${latticeId})`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, ease: EASE }}
-            />
-
-            <path
-              d="M200 20L380 200L200 380L20 200Z"
-              fill="none"
-              stroke="#3A3E44"
-              strokeWidth="1"
-              strokeDasharray="4 5"
-              mask={`url(#${diamondMask})`}
-            />
-            <path
-              d="M110 110L290 290M290 110L110 290"
-              stroke="#3A3E44"
-              strokeWidth="1"
-              strokeDasharray="4 5"
-              mask={`url(#${crossMask})`}
-            />
-
-            <g transform="translate(200 200) scale(4.1) translate(-40 -40)">
-              <motion.g
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, ease: EASE, delay: 0.22 }}
-              >
-                <CartadaMark size={80} variant="brand" accent="right" />
-              </motion.g>
-            </g>
-
-            <motion.path
-              d="M20 392H380"
-              fill="none"
-              stroke="#5A5F66"
-              strokeWidth="1"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
-            />
-            <motion.path
-              d="M20 386V398M110 389V395M200 386V398M290 389V395M380 386V398"
-              fill="none"
-              stroke="#5A5F66"
-              strokeWidth="1"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.4, ease: EASE, delay: 0.36 }}
-            />
-
-            <motion.path
-              d="M290 372L296 378L290 384L284 378Z"
-              fill="#A9ADB3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, ease: EASE, delay: 0.44 }}
-            />
-            <motion.path
-              d="M4 4H22M4 4V22M396 396H378M396 396V378"
-              fill="none"
-              stroke="#5A5F66"
-              strokeWidth="1.5"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-            />
+            <rect width="100%" height="100%" fill={`url(#${latticeId})`} />
           </svg>
-        </motion.div>
+
+          <span className="hero-board-corner c1" aria-hidden="true" />
+          <span className="hero-board-corner c2" aria-hidden="true" />
+
+          <div className="hero-board-head">
+            <div className="hero-board-brand">
+              <CartadaMark size={28} variant="brand" accent="right" />
+              <div>
+                <span className="hero-board-kicker mono">{hero.flowBoard.label}</span>
+                <p className="hero-board-caption">{hero.flowBoard.caption}</p>
+              </div>
+            </div>
+          </div>
+
+          <ol className="hero-flow-list">
+            {hero.flowBoard.steps.map((step, idx) => {
+              const isFinal = idx === hero.flowBoard.steps.length - 1
+              return (
+                <li
+                  key={step.stage}
+                  className={isFinal ? 'hero-flow-step is-final' : 'hero-flow-step'}
+                >
+                  <div className="hero-flow-rail" aria-hidden="true">
+                    <DiamondBullet size={9} tone={isFinal ? 'accent' : 'paper'} />
+                    {!isFinal ? <span className="hero-flow-line" /> : null}
+                  </div>
+                  <div className="hero-flow-card">
+                    <span className="hero-flow-stage mono">{step.stage}</span>
+                    <p className="hero-flow-title">{step.title}</p>
+                    <p>{step.detail}</p>
+                    <span className="hero-flow-output mono">{step.output}</span>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          <div className="hero-board-foot">
+            <span className="hero-board-ruler" aria-hidden="true" />
+            <a className="hero-board-link mono" href="#processo">
+              {hero.flowBoard.linkLabel}
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M2 8H13M9 4L13 8L9 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              </svg>
+            </a>
+          </div>
+        </motion.aside>
       </div>
 
       <div className="wrap areas">

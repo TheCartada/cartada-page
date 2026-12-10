@@ -19,6 +19,7 @@ export type ContactRequest = { tipo: string; nonce: number }
 
 type ContactFormProps = {
   request?: ContactRequest
+  onOpenPrivacy: () => void
 }
 
 type CopyState = 'idle' | 'copied' | 'error'
@@ -45,13 +46,15 @@ function describedBy(...ids: Array<string | false | undefined>): string | undefi
   return value || undefined
 }
 
-export function ContactForm({ request }: ContactFormProps) {
+export function ContactForm({ request, onOpenPrivacy }: ContactFormProps) {
   const { values, setField, clearStorage } = useLocalStorageForm<ContactValues>(
     formLimits.storageKey,
     initialContactValues,
     formLimits.debounceMs,
   )
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({})
+  const [consent, setConsent] = useState(false)
+  const [consentError, setConsentError] = useState<string | undefined>()
   const [summaryError, setSummaryError] = useState(false)
   const [submitted, setSubmitted] = useState<ContactValues | null>(null)
   const [copyState, setCopyState] = useState<CopyState>('idle')
@@ -134,10 +137,13 @@ export function ContactForm({ request }: ContactFormProps) {
 
     setErrors(nextErrors)
 
+    const nextConsentError = consent ? undefined : contact.form.consentError
+    setConsentError(nextConsentError)
+
     const firstInvalid = requiredFields.find((field) => nextErrors[field])
-    if (firstInvalid) {
+    if (firstInvalid || nextConsentError) {
       setSummaryError(true)
-      document.getElementById(firstInvalid)?.focus()
+      document.getElementById(firstInvalid ?? 'privacidade')?.focus()
       return
     }
 
@@ -416,6 +422,42 @@ export function ContactForm({ request }: ContactFormProps) {
                   {errors.desc ? (
                     <span className="field-error" id="desc-error">
                       {errors.desc}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="field field-consent">
+                  <label className="consent-label" htmlFor="privacidade">
+                    <input
+                      id="privacidade"
+                      name="privacidade"
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(event) => {
+                        const checked = event.target.checked
+                        setConsent(checked)
+                        if (checked) setConsentError(undefined)
+                      }}
+                      aria-invalid={consentError ? true : undefined}
+                      aria-describedby={describedBy(consentError && 'privacidade-error')}
+                    />
+                    <span>
+                      {contact.form.consentPrefix}{' '}
+                      <button
+                        type="button"
+                        className="privacy-inline-btn"
+                        onClick={onOpenPrivacy}
+                      >
+                        {contact.form.consentLink}
+                      </button>{' '}
+                      {contact.form.consentSuffix}
+                      <span className="field-required">*</span>
+                    </span>
+                  </label>
+                  {consentError ? (
+                    <span className="field-error" id="privacidade-error">
+                      {consentError}
                     </span>
                   ) : null}
                 </div>

@@ -1,7 +1,11 @@
 import { brand, CONTACT_EMAIL, footer } from '../data/content'
 import { CartadaMark } from './CartadaMark'
 
-export function Footer() {
+type FooterProps = {
+  onOpenPrivacy: () => void
+}
+
+export function Footer({ onOpenPrivacy }: FooterProps) {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
@@ -24,7 +28,12 @@ export function Footer() {
         <div className="footer-col">
           <span className="footer-label">{footer.linksLabel}</span>
           {footer.links.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a
+              key={link.href}
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+            >
               {link.label}
             </a>
           ))}
@@ -33,6 +42,9 @@ export function Footer() {
 
       <div className="wrap footer-base">
         <span>{footer.copyright(new Date().getFullYear())}</span>
+        <button type="button" className="footer-privacy-btn" onClick={onOpenPrivacy}>
+          {footer.privacyLabel}
+        </button>
       </div>
     </footer>
   )

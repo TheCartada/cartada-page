@@ -107,7 +107,7 @@ export function RvcPreview() {
         <div className="rvcui-top-actions">
           <span className="rvcui-license-pill">
             <i aria-hidden="true" />
-            Licença ativa
+            Modo demonstração
           </span>
           <span className="rvcui-ghost-pill">Ajustes</span>
         </div>

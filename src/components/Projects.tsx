@@ -24,39 +24,59 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
               <span className="corner c2" aria-hidden="true" />
 
               <div>
-                <p className="feature-meta">
-                  <span>{feature.stack}</span>
-                  <span className="mono">{feature.reference}</span>
-                </p>
+                <div className="feature-title-row">
+                  <h3>{feature.name}</h3>
+                  <span className="sim-badge mono">{feature.simulationLabel}</span>
+                </div>
 
-                <h3>{feature.name}</h3>
                 <p className="feature-summary">{feature.summary}</p>
 
-                <ul className="facts">
-                  {feature.facts.map((fact) => (
-                    <li key={fact.strong}>
-                      <DiamondBullet className="fact-bullet" size={8} tone="current" />
-                      <span>
-                        <b>{fact.strong}</b> {fact.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <dl className="feature-brief">
+                  <div>
+                    <dt className="mono">Problema</dt>
+                    <dd>{feature.problem}</dd>
+                  </div>
+                  <div>
+                    <dt className="mono">Para quem</dt>
+                    <dd>{feature.audience}</dd>
+                  </div>
+                </dl>
 
-                <div className="flow" aria-label={feature.flowLabel}>
-                  {feature.flow.map((state, position) => (
-                    <span key={state} className="flow-item">
-                      {position > 0 ? <i aria-hidden="true" /> : null}
-                      <span
-                        className={
-                          state === feature.endState ? 'flow-state end' : 'flow-state'
-                        }
-                      >
-                        {state}
-                      </span>
-                    </span>
-                  ))}
-                </div>
+                <details className="feature-specs">
+                  <summary className="mono">{projects.specsSummary}</summary>
+                  <div className="feature-specs-body">
+                    <p className="feature-meta">
+                      <span>{feature.stack}</span>
+                      <span className="mono">{feature.reference}</span>
+                    </p>
+
+                    <ul className="facts">
+                      {feature.facts.map((fact) => (
+                        <li key={fact.strong}>
+                          <DiamondBullet className="fact-bullet" size={8} tone="current" />
+                          <span>
+                            <b>{fact.strong}</b> {fact.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flow" aria-label={feature.flowLabel}>
+                      {feature.flow.map((state, position) => (
+                        <span key={state} className="flow-item">
+                          {position > 0 ? <i aria-hidden="true" /> : null}
+                          <span
+                            className={
+                              state === feature.endState ? 'flow-state end' : 'flow-state'
+                            }
+                          >
+                            {state}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </details>
 
                 <div className="feature-actions">
                   <a

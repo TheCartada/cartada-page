@@ -5,7 +5,12 @@ export type NavItem = { href: string; label: string }
 
 export type Service = {
   title: string
-  description: string
+  problem: string
+  audience: string
+  actionLabel: string
+  ctaTipo: string
+  technicalSummary: string
+  technicalItems: string[]
 }
 
 export type Step = { title: string; description: string }
@@ -75,6 +80,9 @@ export type ProjectFeature = {
   stack: string
   reference: string
   name: string
+  simulationLabel: string
+  problem: string
+  audience: string
   summary: string
   facts: ProjectFeatureFact[]
   flow: string[]
@@ -197,6 +205,31 @@ export const hero = {
   lead: 'A CARTADA projeta, constrói e mantém software para empresas que dependem de tecnologia para operar: sistemas sob medida, plataformas, automação de processos e infraestrutura. Com engenharia, prazo e responsabilidade.',
   ctaPrimary: 'Pedir consultoria',
   ctaSecondary: 'Ver nossos projetos',
+  flowBoard: {
+    label: 'Fluxo de entrega',
+    caption: 'Do primeiro diagnóstico ao sistema em produção',
+    linkLabel: 'Ver etapas detalhadas',
+    steps: [
+      {
+        stage: '01 · Diagnóstico',
+        title: 'Escopo antes do código',
+        detail: 'Mapeamos o processo, gargalos e integrações com sistemas que você já usa.',
+        output: 'Entregável: escopo escrito, prazo e critérios de aceite',
+      },
+      {
+        stage: '02 · Construção',
+        title: 'Entregas curtas e revisadas',
+        detail: 'Desenvolvimento em marcos verificáveis, com testes e acesso ao andamento.',
+        output: 'Entregável: software versionado e validado por etapa',
+      },
+      {
+        stage: '03 · Operação',
+        title: 'Implantação e continuidade',
+        detail: 'Entrada em produção assistida, treinamento da equipe e sustentação.',
+        output: 'Entregável: sistema estável operando no dia a dia',
+      },
+    ],
+  },
   areas: [
     { label: 'Sob medida', text: 'Software para o seu processo' },
     { label: 'Empresarial', text: 'Sistemas de gestão e integração' },
@@ -214,47 +247,101 @@ export const servicesIntro = {
 export const services: Service[] = [
   {
     title: 'Software sob encomenda',
-    description:
-      'Sistemas desenhados para o seu processo, não o contrário. Do levantamento de requisitos à entrega em produção.',
+    problem:
+      'Quando ferramentas prontas obrigam sua equipe a adaptar a operação em vez de apoiar o processo real.',
+    audience: 'Empresas com regras próprias de negócio, atendimento ou operação crítica.',
+    actionLabel: 'Discutir sistema sob medida',
+    ctaTipo: 'Sistema sob medida',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Levantamento de requisitos, escopo escrito e critérios de aceite.',
+      'Arquitetura sob medida, testes automatizados e entrega em produção.',
+    ],
   },
   {
     title: 'Sistemas empresariais',
-    description:
-      'Gestão, financeiro, estoque, atendimento e integrações com o ERP que você já usa.',
+    problem:
+      'Dados espalhados entre financeiro, estoque, atendimento e ERP gerando retrabalho e divergência.',
+    audience: 'Empresas que precisam unificar rotinas internas ou estender o ERP atual.',
+    actionLabel: 'Conversar sobre gestão e ERP',
+    ctaTipo: 'Sistema de gestão / ERP',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Módulos de gestão, financeiro, estoque, compras e atendimento.',
+      'Integrações bidirecionais com o ERP e bancos de dados já em uso.',
+    ],
   },
   {
     title: 'Automação de processos',
-    description:
-      'Fluxos que eliminam planilhas e retrabalho, com aprovações, registros e auditoria.',
+    problem:
+      'Planilhas manuais, aprovações por mensagem e tarefas repetitivas sem rastro de quem fez o quê.',
+    audience: 'Equipes operacionais e administrativas que perdem horas em conferência manual.',
+    actionLabel: 'Mapear automação',
+    ctaTipo: 'Automação de processos',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Fluxos com aprovações, alertas, retentativas e histórico auditável.',
+      'Orquestração de tarefas agendadas, webhooks e integrações entre sistemas.',
+    ],
   },
   {
     title: 'Aplicações web, desktop e mobile',
-    description: 'Interfaces claras para quem opera todos os dias, em qualquer dispositivo.',
+    problem:
+      'Sistemas internos lentos ou confusos que atrasam quem opera todos os dias no escritório ou em campo.',
+    audience: 'Operações que precisam de interface clara no navegador, desktop ou celular.',
+    actionLabel: 'Planejar aplicação',
+    ctaTipo: 'Aplicativo web ou mobile',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Interfaces responsivas em React/TypeScript, apps mobile e utilitários desktop.',
+      'Foco em velocidade de uso diário, acessibilidade e estabilidade.',
+    ],
   },
   {
     title: 'APIs e infraestrutura',
-    description:
-      'Backends, integrações, filas, bancos de dados e ambientes de nuvem preparados para crescer.',
+    problem:
+      'Integrações frágeis, lentidão em horários de pico ou ambientes difíceis de manter e escalar.',
+    audience: 'Empresas e times de produto que precisam de base técnica confiável para crescer.',
+    actionLabel: 'Avaliar arquitetura e APIs',
+    ctaTipo: 'APIs e integrações',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Backends em Go/TypeScript, filas assíncronas, bancos relacionais e cache.',
+      'Observabilidade, deploy previsível e ambientes em nuvem organizados.',
+    ],
   },
   {
     title: 'Consultoria técnica',
-    description:
-      'Arquitetura, revisão de código, ferramentas para desenvolvedores e apoio a equipes internas.',
+    problem:
+      'Decisões de arquitetura travadas, gargalos em código legado ou falta de padrão no time interno.',
+    audience: 'Equipes de tecnologia que precisam de diagnóstico independente e reforço técnico.',
+    actionLabel: 'Agendar diagnóstico técnico',
+    ctaTipo: 'Consultoria técnica',
+    technicalSummary: 'Detalhes técnicos e entregáveis',
+    technicalItems: [
+      'Revisão de arquitetura, código, desempenho e segurança operacional.',
+      'Ferramentas internas para desenvolvedores e acompanhamento de entregas.',
+    ],
   },
 ]
 
 export const projects = {
   title: 'Cartada Projects',
   description:
-    'Produtos que a CARTADA constrói e mantém. Eles nascem dos problemas que resolvemos no dia a dia de engenharia e servem de prova do nosso jeito de construir software.',
+    'Produtos próprios que a CARTADA constrói e mantém para resolver problemas reais de engenharia. Os painéis ao lado são demonstrações simuladas com dados fictícios — ainda não publicamos estudos de caso de clientes aqui.',
+  specsSummary: 'Especificações técnicas e arquitetura',
   features: [
     {
       id: 'cronflow',
       stack: 'Go, React e SaaS',
       reference: 'cronflow.thecartada.com.br',
       name: 'CronFlow',
+      simulationLabel: 'Demonstração simulada',
+      problem:
+        'Rotinas agendadas e webhooks que falham em silêncio, sem histórico claro nem retentativa automática.',
+      audience: 'Equipes de engenharia e operações que dependem de jobs HTTP e integrações recorrentes.',
       summary:
-        'Plataforma de agendamento, execução e orquestração de tarefas HTTP e webhooks — do cron simples à pipeline encadeada.',
+        'Agenda, executa e encadeia tarefas HTTP e webhooks com acompanhamento visual, retentativas automáticas e alertas de falha.',
       facts: [
         {
           strong: 'Três processos independentes em Go.',
@@ -286,8 +373,12 @@ export const projects = {
       stack: 'Go e CLI',
       reference: 'v1.1.3',
       name: 'Valete',
+      simulationLabel: 'Demonstração simulada',
+      problem:
+        'Agentes de IA que alteram código sem revisão independente, deixando regressões para o time descobrir depois.',
+      audience: 'Times de desenvolvimento que usam agentes de código e querem revisão automatizada antes do aceite.',
       summary:
-        'Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de arquivos até a entrega ser aprovada.',
+        'Coordena dois agentes com papéis separados — um implementa e o outro revisa arquivos e testes — até a entrega passar nos critérios.',
       facts: [
         {
           strong: 'Dev implementa, QA revisa.',
@@ -320,8 +411,12 @@ export const projects = {
       stack: 'Zig, CLI e desktop',
       reference: 'v0.0.1',
       name: 'RVC',
+      simulationLabel: 'Demonstração simulada',
+      problem:
+        'Gravações de vídeo MP4/MOV interrompidas por queda de energia ou bateria que não abrem em nenhum player.',
+      audience: 'Produtoras, criadores e equipes que precisam recuperar vídeos corrompidos sem enviar arquivos para a nuvem.',
       summary:
-        'Reparador de vídeos MP4 e MOV corrompidos por gravações interrompidas (moov atom not found), rodando 100% offline no computador.',
+        'Diagnostica e reconstrói arquivos MP4 e MOV corrompidos diretamente no computador, preservando o arquivo original intacto.',
       facts: [
         {
           strong: 'Escrito em Zig puro.',
@@ -350,10 +445,13 @@ export const projects = {
     },
   ] satisfies ProjectFeature[],
   nextSlots: [
-    { label: 'Próximo produto', text: 'Em desenvolvimento.' },
+    {
+      label: 'Estudos de caso',
+      text: 'Espaço reservado para o primeiro estudo de caso real de cliente — publicaremos aqui somente entregas verificáveis e autorizadas.',
+    },
     {
       label: 'Seu projeto',
-      text: 'O próximo sistema da lista pode ser o da sua empresa.',
+      text: 'O próximo sistema construído sob medida pode ser o da sua empresa.',
       linkLabel: 'Converse com a gente.',
     },
   ] as ProjectSlot[],
@@ -1059,6 +1157,10 @@ export const contact = {
     },
     submit: 'Pedir consultoria',
     privacy: 'Usamos seus dados só para responder a este contato.',
+    consentPrefix: 'Li e concordo com a',
+    consentLink: 'Política de Privacidade',
+    consentSuffix: 'para que a CARTADA responda a este contato.',
+    consentError: 'Confirme o consentimento com a Política de Privacidade para continuar.',
     summaryError: 'Preencha os campos destacados para continuar.',
   },
   done: {
@@ -1120,10 +1222,36 @@ export const footer = {
   cnpj: '',
   emailLabel: 'E-mail',
   linksLabel: 'Links',
+  privacyLabel: 'Política de Privacidade',
   links: [
-    { label: 'GitHub', href: 'https://github.com/janGustavo', external: true },
+    { label: 'GitHub', href: 'https://github.com/TheCartada', external: true },
     { label: 'CronFlow', href: 'https://cronflow.thecartada.com.br/', external: true },
     { label: 'Valete', href: 'https://valete.thecartada.com.br/', external: true },
     { label: 'RVC', href: 'https://rvc.thecartada.com.br/', external: true },
   ] satisfies FooterLink[],
+}
+
+export const privacyPolicy = {
+  kicker: 'CARTADA · Privacidade',
+  title: 'Política de Privacidade',
+  closeLabel: 'Fechar política de privacidade',
+  sections: [
+    {
+      heading: 'Dados informados no formulário',
+      body: 'Coletamos apenas os dados que você preenche voluntariamente no pedido de consultoria: nome, empresa (opcional), e-mail, WhatsApp ou telefone (opcional), tipo de projeto, prazo desejado e descrição do projeto.',
+    },
+    {
+      heading: 'Como o rascunho funciona',
+      body: 'Enquanto você escreve, um rascunho temporário fica salvo somente no navegador (localStorage) para evitar perda do texto. O site não envia seus dados automaticamente a servidores de terceiros nem a listas de marketing.',
+    },
+    {
+      heading: 'Finalidade exclusiva',
+      body: 'Quando você confirma e envia a mensagem por e-mail, usamos essas informações exclusivamente para analisar sua demanda, responder com perguntas técnicas e elaborar diagnóstico ou proposta.',
+    },
+    {
+      heading: 'Seus direitos (LGPD)',
+      body: 'Você pode solicitar confirmação de tratamento, correção ou exclusão das mensagens trocadas conosco a qualquer momento pelo canal oficial de e-mail.',
+    },
+  ],
+  contactPrefix: 'Dúvidas ou solicitações sobre seus dados:',
 }
