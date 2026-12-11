@@ -888,21 +888,8 @@ svg {
   }
 }
 
-/* Alameda: prévia ao vivo expansível, em moldura de celular no meio do card */
-.feature-live {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-
-.alameda-live-panel {
-  width: 100%;
-  margin-top: 20px;
-}
-
+/* Alameda: loja ao vivo padrão na prévia do card, em moldura de celular;
+   screenshot estático como pôster enquanto carrega e como fallback se falhar */
 .alameda-phone {
   position: relative;
   width: min(100%, 420px);
@@ -923,33 +910,40 @@ svg {
   background: var(--paper);
 }
 
-.alameda-phone-loading {
+.alameda-phone-poster {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  background: var(--paper);
+}
+
+.alameda-phone-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.alameda-phone-poster p {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
   margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--paper);
   color: var(--soft);
-  font-size: 14px;
-  pointer-events: none;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
-.alameda-phone-fallback {
+.alameda-live-fallback-actions {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  height: 100%;
-  padding: 24px;
-  text-align: center;
-}
-
-.alameda-phone-fallback p {
-  margin: 0;
-  color: var(--soft);
-  font-size: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
 }
 
 @media (max-width: 600px) {
