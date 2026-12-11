@@ -76,7 +76,7 @@ export type ProjectFeatureFact = {
 }
 
 export type ProjectFeature = {
-  id: 'cronflow' | 'valete' | 'rvc'
+  id: 'cronflow' | 'valete' | 'rvc' | 'alameda'
   stack: string
   reference: string
   name: string
@@ -451,6 +451,44 @@ export const projects = {
       downloadHref: 'https://rvc.thecartada.com.br/#downloads',
       ctaLabel: 'Quero algo assim',
       ctaTipo: 'Sistema sob medida',
+    },
+    {
+      id: 'alameda',
+      stack: 'HTML, CSS e JavaScript puro',
+      reference: 'thecartada.github.io/loja-roupas-masculina',
+      name: 'Alameda — Loja de Roupas Masculinas',
+      simulationLabel: 'Demonstração — dados fictícios',
+      problem:
+        'Loja pequena que vende pelo Instagram e perde pedido em conversa solta no direct, sem preço e tamanho à vista.',
+      audience:
+        'Lojas de roupa e pequenos comércios que vendem pelo Instagram e fecham o pedido no WhatsApp.',
+      summary:
+        'Loja de roupas masculinas que vende pelo Instagram: link na bio, catálogo com foto e pedido direto no WhatsApp, sem carrinho e sem checkout.',
+      facts: [
+        {
+          strong: 'Pedido já vem montado.',
+          text: 'O botão de cada peça monta a mensagem com a peça, o tamanho escolhido e campos para nome e endereço. Nesta demonstração, o botão mostra essa mensagem em vez de abrir o WhatsApp, porque os dados são fictícios.',
+        },
+        {
+          strong: 'Preço, tamanho e medidas em texto,',
+          text: 'com tabela de medidas em centímetros, nunca escondidos em imagem ou PDF.',
+        },
+        {
+          strong: 'Funciona sem JavaScript.',
+          text: 'Sem JS a página continua completa: fotos, preços, tamanhos e contato.',
+        },
+        {
+          strong: 'Template reutilizável.',
+          text: 'Os dados da loja ficam num único arquivo: trocar nome, produtos e contato não exige mexer no layout.',
+        },
+      ],
+      flow: ['INSTAGRAM', 'CATÁLOGO', 'TAMANHO', 'WHATSAPP'],
+      flowLabel: 'Caminho do cliente na loja',
+      endState: 'WHATSAPP',
+      externalLabel: 'Ver demonstração',
+      externalHref: 'https://thecartada.github.io/loja-roupas-masculina/',
+      ctaLabel: 'Quero uma loja assim',
+      ctaTipo: 'Aplicativo web ou mobile',
     },
   ] satisfies ProjectFeature[],
   nextSlots: [

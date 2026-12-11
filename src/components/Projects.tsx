@@ -1,4 +1,6 @@
-import { projects } from '../data/content'
+import type { ComponentType } from 'react'
+import { projects, type ProjectFeature } from '../data/content'
+import { AlamedaPreview } from './AlamedaPreview'
 import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
 import { RvcPreview } from './RvcPreview'
@@ -6,6 +8,18 @@ import { ValeteTerminal } from './ValeteTerminal'
 
 type ProjectsProps = {
   onRequestTipo: (tipo: string) => void
+}
+
+const previews: Record<ProjectFeature['id'], ComponentType> = {
+  cronflow: CronFlowPreview,
+  valete: ValeteTerminal,
+  rvc: RvcPreview,
+  alameda: AlamedaPreview,
+}
+
+function FeaturePreview({ id }: { id: ProjectFeature['id'] }) {
+  const Preview = previews[id]
+  return <Preview />
 }
 
 export function Projects({ onRequestTipo }: ProjectsProps) {
@@ -128,13 +142,7 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
               </div>
 
               <div className="feature-preview">
-                {feature.id === 'cronflow' ? (
-                  <CronFlowPreview />
-                ) : feature.id === 'valete' ? (
-                  <ValeteTerminal />
-                ) : (
-                  <RvcPreview />
-                )}
+                <FeaturePreview id={feature.id} />
               </div>
             </article>
           ))}
