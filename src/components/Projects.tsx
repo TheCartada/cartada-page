@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { projects, type ProjectFeature } from '../data/content'
+import { AlamedaLivePreview } from './AlamedaLivePreview'
 import { AlamedaPreview } from './AlamedaPreview'
 import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
@@ -144,6 +145,13 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
               <div className="feature-preview">
                 <FeaturePreview id={feature.id} />
               </div>
+
+              {feature.id === 'alameda' ? (
+                <AlamedaLivePreview
+                  fallbackHref={feature.externalHref}
+                  fallbackLabel={feature.externalLabel}
+                />
+              ) : null}
             </article>
           ))}
         </div>
