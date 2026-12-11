@@ -31,14 +31,28 @@ function AlamedaShots() {
   )
 }
 
+type HintPhase = 'show' | 'hide' | 'gone'
+
 export function AlamedaPreview() {
   const [loadState, setLoadState] = useState<LoadState>('loading')
   const [attempt, setAttempt] = useState(0)
+  const [hintPhase, setHintPhase] = useState<HintPhase>('show')
 
   useEffect(() => {
     if (loadState !== 'loading') return
     const timer = window.setTimeout(() => setLoadState('error'), LOAD_TIMEOUT_MS)
     return () => window.clearTimeout(timer)
+  }, [loadState, attempt])
+
+  useEffect(() => {
+    if (loadState !== 'loaded') return
+    setHintPhase('show')
+    const hideTimer = window.setTimeout(() => setHintPhase('hide'), 4000)
+    const goneTimer = window.setTimeout(() => setHintPhase('gone'), 4400)
+    return () => {
+      window.clearTimeout(hideTimer)
+      window.clearTimeout(goneTimer)
+    }
   }, [loadState, attempt])
 
   const retry = () => {
@@ -79,6 +93,33 @@ export function AlamedaPreview() {
         onLoad={() => setLoadState('loaded')}
         onError={() => setLoadState('error')}
       />
+      {loadState === 'loaded' && hintPhase !== 'gone' ? (
+        <p
+          className={
+            hintPhase === 'hide'
+              ? 'alameda-scroll-hint is-leaving'
+              : 'alameda-scroll-hint'
+          }
+          aria-hidden="true"
+        >
+          <svg
+            className="alameda-scroll-hint-icon"
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+          >
+            <path
+              d="M3 5.5 8 10.5 13 5.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Role para explorar a loja
+        </p>
+      ) : null}
       {loadState === 'loading' ? (
         <div className="alameda-phone-poster">
           <img

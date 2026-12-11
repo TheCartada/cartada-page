@@ -939,6 +939,47 @@ svg {
   white-space: nowrap;
 }
 
+.alameda-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.alameda-scroll-hint.is-leaving {
+  opacity: 0;
+}
+
+.alameda-scroll-hint-icon {
+  flex: none;
+  animation: alameda-scroll-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes alameda-scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 .alameda-live-fallback-actions {
   display: flex;
   flex-wrap: wrap;
