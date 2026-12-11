@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { rvcPreview } from '../data/content'
 import { EASE } from '../lib/motion'
+import { useRvcVersion } from '../lib/useRvcVersion'
 
 const TICK_MS = 3400
 
@@ -21,6 +22,7 @@ function RvcLogo({ size = 20 }: { size?: number }) {
 }
 
 export function RvcPreview() {
+  const version = useRvcVersion().replace(/^v/, '')
   const reducedMotion = useReducedMotion()
   const [index, setIndex] = useState(() => (reducedMotion ? 2 : 0))
   const [paused, setPaused] = useState(() => Boolean(reducedMotion))
@@ -101,7 +103,7 @@ export function RvcPreview() {
         <div className="rvcui-brand">
           <RvcLogo size={20} />
           <span className="rvcui-brand-name">RVC</span>
-          <span className="rvcui-ver">{rvcPreview.version}</span>
+          <span className="rvcui-ver">{version}</span>
         </div>
 
         <div className="rvcui-top-actions">

@@ -1,3 +1,5 @@
+import { RVC_RELEASE_FALLBACK } from '../lib/rvcRelease'
+
 export type DiamondPosition = 'top' | 'right' | 'bottom' | 'left' | 'none'
 export type MarkVariant = 'brand' | 'mono' | 'accent' | 'outline'
 
@@ -412,7 +414,7 @@ export const projects = {
     {
       id: 'rvc',
       stack: 'Zig, CLI e desktop',
-      reference: 'v1.0.0',
+      reference: RVC_RELEASE_FALLBACK,
       name: 'RVC',
       simulationLabel: 'Demonstração simulada',
       problem:
@@ -507,7 +509,7 @@ export const projects = {
 export const rvcPreview = {
   ariaLabel:
     'Réplica interativa da janela do RVC, com telas de início, análise, diagnóstico e vídeo salvo',
-  version: '1.0.0',
+  version: RVC_RELEASE_FALLBACK.replace(/^v/, ''),
   privacyNote: 'Nada é enviado · tudo roda no seu PC',
   fileName: 'IMG_4821_cortado.mp4',
   savedPath: '~/Vídeos/IMG_4821_cortado_repaired.mp4',

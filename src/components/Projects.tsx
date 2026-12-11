@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { projects, type ProjectFeature } from '../data/content'
+import { useRvcVersion } from '../lib/useRvcVersion'
 import { AlamedaPreview } from './AlamedaPreview'
 import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
@@ -23,6 +24,8 @@ function FeaturePreview({ id }: { id: ProjectFeature['id'] }) {
 }
 
 export function Projects({ onRequestTipo }: ProjectsProps) {
+  const rvcVersion = useRvcVersion()
+
   return (
     <section className="band proj" id="projetos">
       <div className="wrap">
@@ -61,7 +64,9 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                   <div className="feature-specs-body">
                     <p className="feature-meta">
                       <span>{feature.stack}</span>
-                      <span className="mono">{feature.reference}</span>
+                      <span className="mono">
+                        {feature.id === 'rvc' ? rvcVersion : feature.reference}
+                      </span>
                     </p>
 
                     <ul className="facts">
