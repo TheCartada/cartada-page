@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.thecartada.com.br/sitemap.xml
+Sitemap: https://valete.thecartada.com.br/sitemap.xml
+Sitemap: https://rvc.thecartada.com.br/sitemap.xml

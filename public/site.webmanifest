@@ -1,0 +1,22 @@
+{
+  "name": "CARTADA — Sistemas e Tecnologia",
+  "short_name": "CARTADA",
+  "lang": "pt-BR",
+  "start_url": "https://www.thecartada.com.br/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#17191C",
+  "theme_color": "#17191C",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
