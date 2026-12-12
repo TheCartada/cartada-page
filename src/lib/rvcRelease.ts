@@ -12,7 +12,7 @@ export const RVC_RELEASES_URL = `${RVC_ASSETS_URL}/releases`
 /// O GitHub resolve este caminho sempre para a release mais recente, então os
 /// downloads não ficam presos a uma tag antiga quando uma nova versão sai.
 export const RVC_LATEST_DOWNLOAD_URL = `${RVC_ASSETS_URL}/releases/latest/download`
-export const RVC_RELEASE_FALLBACK = 'v1.0.5'
+export const RVC_RELEASE_FALLBACK = 'v1.1.0'
 
 const RELEASE_API = `https://api.github.com/repos/${RVC_ASSETS_REPO}/releases/latest`
 const CACHE_KEY = 'rvc:latest-release'
