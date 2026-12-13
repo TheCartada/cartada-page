@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excluir conta e dados — Mete Marcha</title>
+<!--
+  Página pública de exclusão de conta/dados do Mete Marcha (formulário da Play).
+  URL pública: https://thecartada.com.br/mete-marcha/excluir-conta
+  Identidade CARTADA sincronizada com a Política de Privacidade.
+-->
+<style>
+  :root {
+    --grafite: #17191c;
+    --branco-quente: #f6f4ef;
+    --superficie: #ece9e2;
+    --vermelho: #a3231f;
+    --texto-suave: #5c5a54;
+    --divisoria: #d9d2c3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--branco-quente);
+    color: var(--grafite);
+    font-family: Archivo, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .marca {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; letter-spacing: 1.6px; color: var(--vermelho);
+    text-transform: uppercase; font-weight: 600;
+  }
+  h1 { font-size: 32px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -0.3px; }
+  .sub { color: var(--texto-suave); font-size: 15px; margin: 0 0 28px; }
+  h2 {
+    font-size: 18px; font-weight: 700; margin: 32px 0 8px;
+    padding-top: 20px; border-top: 1px solid var(--divisoria);
+  }
+  p { margin: 0 0 12px; font-size: 15px; }
+  ol, ul { margin: 0 0 12px; padding-left: 22px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+  }
+  .caixa {
+    background: var(--superficie); border: 1px solid var(--divisoria);
+    border-radius: 8px; padding: 14px 16px; font-size: 14px; margin-bottom: 12px;
+  }
+  footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--divisoria);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: var(--texto-suave);
+  }
+  a { color: var(--vermelho); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="marca">Mete Marcha · CARTADA</p>
+  <h1>Excluir conta e dados</h1>
+  <p class="sub">Como apagar sua conta do Mete Marcha e todos os dados
+  associados a ela no servidor — pelo app ou sem o app.</p>
+
+  <h2>Pelo aplicativo (recomendado)</h2>
+  <ol>
+    <li>Abra o Mete Marcha e entre na sua conta.</li>
+    <li>Vá para <strong>Perfil → Conta</strong>.</li>
+    <li>Toque em <strong>Excluir conta</strong> e confirme.</li>
+  </ol>
+  <p>A exclusão pelo aplicativo é <strong>imediata</strong>: você sai em todos
+  os aparelhos e os dados abaixo são apagados do servidor
+  (<code>https://api.thecartada.com.br</code>).</p>
+
+  <h2>Sem o aplicativo</h2>
+  <p>Se você não tem mais o app instalado, peça a exclusão pelo e-mail
+  <strong><a href="mailto:contato@thecartada.com.br">contato@thecartada.com.br</a></strong>
+  informando o e-mail da conta. Responderemos e executaremos a exclusão em
+  <strong>até 15 dias</strong>.</p>
+
+  <h2>O que é apagado</h2>
+  <ul>
+    <li>Sua conta e o login em todos os aparelhos;</li>
+    <li>O registro do seu plano/assinatura (<code>entitlement</code>) e histórico de cota de IA vinculados à conta;</li>
+    <li>Suas participações em squads (se você criou um squad e há outros
+    membros, a roda é transferida ao membro mais antigo);</li>
+    <li>Seus stories (que também expiram automaticamente após 3 dias no Free ou 7 dias no Pro/Vitalício) e as mídias publicadas (fotos, vídeos e áudios);</li>
+    <li>Suas conquistas na nuvem e demais dados vinculados à conta.</li>
+  </ul>
+  <p>Registros técnicos de auditoria de concessões administrativas (quando
+  existirem) têm o identificador da sua conta anonimizado para
+  <code>deleted</code> na exclusão, deixando de apontar para seu nome ou
+  e-mail, e permanecem retidos de forma anonimizada por até 2 anos para
+  rastreabilidade administrativa. Backups do servidor expiram em até 30 dias e
+  logs técnicos em até 90 dias.</p>
+
+  <h2>O que fica só no aparelho</h2>
+  <p>Treinos e histórico salvos apenas neste aparelho não são sincronizados
+  e não são apagados pela exclusão da conta. Para removê-los, exporte um
+  backup se quiser guardá-los e desinstale o app ou apague os dados do app
+  nas configurações do Android.</p>
+
+  <h2>Depois de excluir</h2>
+  <p>O e-mail da conta excluída fica livre para um novo cadastro. A exclusão
+  é definitiva e não pode ser desfeita.</p>
+
+  <div class="caixa">
+    <strong>Relacionado:</strong>
+    <a href="https://thecartada.com.br/mete-marcha/privacidade">Política de Privacidade do Mete Marcha</a>
+    (retenção, controlador, segurança e seus direitos pela LGPD).
+  </div>
+
+  <footer>Mete Marcha · CARTADA — Exclusão de conta · Vigência: 13/12/2026 · contato@thecartada.com.br</footer>
+</main>
+</body>
+</html>

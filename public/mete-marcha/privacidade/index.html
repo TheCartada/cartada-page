@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — Mete Marcha</title>
+<!--
+  Página pública da Política de Privacidade do Mete Marcha.
+  URL pública: https://thecartada.com.br/mete-marcha/privacidade
+  Conteúdo sincronizado com docs/privacidade/politica-de-privacidade.md
+  e com a versão embutida no app (lib/core/legal/privacy_policy.dart).
+  Identidade CARTADA: grafite #17191C, branco quente #F6F4EF,
+  vermelho profundo #A3231F; Archivo (UI) + IBM Plex Mono (metadados).
+-->
+<style>
+  :root {
+    --grafite: #17191c;
+    --branco-quente: #f6f4ef;
+    --superficie: #ece9e2;
+    --vermelho: #a3231f;
+    --texto-suave: #5c5a54;
+    --divisoria: #d9d2c3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--branco-quente);
+    color: var(--grafite);
+    font-family: Archivo, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .marca {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; letter-spacing: 1.6px; color: var(--vermelho);
+    text-transform: uppercase; font-weight: 600;
+  }
+  h1 { font-size: 32px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -0.3px; }
+  .vigencia {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; color: var(--texto-suave); margin: 0 0 28px;
+  }
+  h2 {
+    font-size: 18px; font-weight: 700; margin: 32px 0 8px;
+    padding-top: 20px; border-top: 1px solid var(--divisoria);
+  }
+  p { margin: 0 0 12px; font-size: 15px; }
+  ul { margin: 0 0 12px; padding-left: 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--vermelho); }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+  }
+  .caixa {
+    background: var(--superficie); border: 1px solid var(--divisoria);
+    border-radius: 8px; padding: 14px 16px; font-size: 14px; margin-top: 24px;
+  }
+  footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--divisoria);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: var(--texto-suave);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="marca">Mete Marcha · CARTADA</p>
+  <h1>Política de Privacidade</h1>
+  <p class="vigencia">Vigência: 13/12/2026</p>
+
+  <h2>Quem controla os seus dados</h2>
+  <p>O Mete Marcha é operado por <strong>Janderson Gustavo</strong>, pessoa
+  física responsável pelo aplicativo (ainda sem CNPJ formalizado; quando a
+  empresa for constituída, esta política será atualizada com os novos dados
+  societários). É esse responsável quem decide o tratamento dos dados descrito
+  aqui. Canal de contato e encarregado de dados:
+  <strong><a href="mailto:contato@thecartada.com.br">contato@thecartada.com.br</a></strong>.</p>
+
+  <h2>Conta (opcional)</h2>
+  <p>O app funciona sem conta. Se você optar por criar uma, guardamos e-mail,
+  nome de exibição e um identificador interno no servidor do serviço
+  (<code>https://api.thecartada.com.br</code>; durante a transição técnica, o
+  endereço anterior <code>api.metemarcha.jangustavo.me</code> permanece ativo
+  em paralelo para compatibilidade com versões já instaladas). A senha nunca é
+  guardada em texto claro: fica apenas um hash seguro no servidor, e a sessão
+  usa token com prazo de validade.</p>
+
+  <h2>Plano, assinatura e gestão administrativa</h2>
+  <p>Para contas autenticadas, guardamos no servidor o estado do plano
+  (<code>free</code>, <code>pro</code> ou <code>lifetime</code>), a origem da
+  concessão (<code>manual</code> e, no futuro, loja), datas de início e
+  expiração, quem concedeu e um motivo opcional. O aplicativo sincroniza esse
+  estado com o servidor e mantém um cache local com prazo de graça offline de
+  até 7 dias (respeitando sempre a data de expiração conhecida).</p>
+  <p>Para suporte e gestão de planos, os sócios responsáveis têm acesso a um
+  painel administrativo separado das contas comuns (protegido por credencial
+  administrativa própria), onde podem consultar dados básicos de conta (nome,
+  e-mail, plano atual e validade) e conceder, estender ou revogar planos. Cada
+  concessão, extensão ou revogação fica registrada em log de auditoria
+  administrativa (operador, ação, identificador técnico da conta, plano,
+  validade, motivo opcional e data/hora) para segurança e rastreabilidade.</p>
+
+  <h2>Dados que ficam no seu aparelho</h2>
+  <p>Treinos, séries, medidas corporais, peso e perfil ficam no banco local
+  (SQLite) do aparelho. O backup automático é local (cópias datadas no
+  próprio aparelho; mantemos as 3 mais recentes) e a exportação/importação
+  de backup só acontece quando você inicia, enviando o arquivo para onde
+  você escolher.</p>
+
+  <h2>Squads, stories e conquistas na nuvem</h2>
+  <p>São recursos opcionais, usados só com conta, nos servidores do Mete Marcha
+  (<code>https://api.thecartada.com.br</code>):</p>
+  <ul>
+    <li><strong>Squads:</strong> nome do squad, avatar enviado por você, lista de membros e papéis de cada um.</li>
+    <li><strong>Stories:</strong> foto ou vídeo, legenda, áudio/música anexada, relatório de treino que você publica e as reações dos membros.</li>
+    <li><strong>Conquistas na nuvem (opt-in):</strong> o resumo de conquistas que você escolhe enviar para a sua conta.</li>
+  </ul>
+
+  <h2>Health Connect</h2>
+  <p>Opcional e desativado por padrão. Quando você ativa, o app pede
+  autorização no Health Connect para <strong>escrever</strong> peso, gordura
+  corporal, IMC (quando calculado localmente), treinos e calorias ativas
+  das sessões registradas no app; e para <strong>ler</strong> peso e gordura
+  corporal já registrados no Health Connect, completando o histórico local
+  (sincronização dos últimos 12 meses). Nenhum outro dado de saúde é lido
+  ou escrito, e nada de outras fontes ou outros apps é acessado. Desativar
+  nas configurações interrompe novas trocas; o que já foi escrito é
+  gerenciado pelo próprio Health Connect.</p>
+
+  <h2>Inteligência artificial externa</h2>
+  <p>Se você usar <strong>gerar treino por IA</strong> ou <strong>formatar uma importação
+  com IA</strong>, o texto necessário (suas respostas/preferências e o texto que
+  você colou) é enviado ao backend do Mete Marcha
+  (<code>https://api.thecartada.com.br</code>) e de lá a um provedor externo de
+  IA (<strong>Groq, nos Estados Unidos</strong>) — portanto há
+  <strong>transferência internacional</strong> desses textos. Não inclua dados
+  pessoais desnecessários em textos livres (por exemplo, nomes de outras pessoas).</p>
+
+  <h2>Notificações, overlay e serviço em primeiro plano</h2>
+  <p>Lembretes locais, o painel flutuante do descanso e o serviço em primeiro
+  plano da sessão de treino rodam no aparelho e nos serviços do Android.
+  Eles não enviam o conteúdo a terceiros.</p>
+
+  <h2>O que não fazemos</h2>
+  <p>Hoje: <strong>sem analytics, sem SDK de anúncio, sem localização, sem acesso a
+  contatos e sem identificador de publicidade.</strong> Não vendemos dados
+  pessoais. Se qualquer uma dessas práticas mudar, esta política será
+  atualizada antes de a mudança valer para você.</p>
+
+  <h2>Compartilhamento iniciado por você</h2>
+  <p>Ao compartilhar o card do treino, um texto ou um arquivo de backup, os
+  dados vão para o aplicativo/destino que você escolhe na folha de
+  compartilhamento do sistema. A partir daí, o tratamento é do destino
+  escolhido, não do Mete Marcha.</p>
+
+  <h2>Retenção</h2>
+  <ul>
+    <li><strong>Stories no servidor:</strong> mantidos por <strong>3 dias (72 horas)</strong> no plano Free e por <strong>7 dias (168 horas)</strong> nos planos Pro e Vitalício, valendo o prazo do plano vigente no momento da publicação. Ao fim do prazo, são removidos automaticamente do feed e do servidor.</li>
+    <li><strong>Sessões expiradas:</strong> limpas periodicamente no servidor.</li>
+    <li><strong>Estado do plano (entitlement):</strong> mantido enquanto a conta existir e apagado junto na exclusão da conta.</li>
+    <li><strong>Log de auditoria administrativa:</strong> mantido por <strong>até 2 anos</strong> para segurança e rastreabilidade; na exclusão da conta, o identificador do usuário no log é anonimizado (<code>deleted</code>), sem vínculo a nome ou e-mail.</li>
+    <li><strong>Backups do servidor:</strong> mantidos por <strong>até 30 dias</strong>.</li>
+    <li><strong>Logs técnicos do servidor:</strong> mantidos por <strong>até 90 dias</strong>.</li>
+    <li><strong>Cópias automáticas locais:</strong> as 3 mais recentes no aparelho.</li>
+    <li><strong>Dados da conta:</strong> apagados na exclusão da conta/dados (abaixo).</li>
+  </ul>
+
+  <h2>Segurança</h2>
+  <p>Senhas e tokens de sessão ficam apenas como hash no servidor, as
+  comunicações com o servidor usam HTTPS, e o banco local é validado antes
+  de qualquer restauração de backup (arquivo inválido não substitui seus
+  dados). Nenhum sistema é invulnerável; se houver incidente relevante,
+  comunicaremos conforme a lei.</p>
+
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode pedir, a qualquer momento, <strong>acesso, correção, exportação e
+  exclusão</strong> dos seus dados pessoais:</p>
+  <ul>
+    <li><strong>Exclusão da conta e dos dados na nuvem:</strong> imediata pelo
+      aplicativo (<strong>Perfil → Conta → Excluir conta</strong>), ou conforme
+      instruções em
+      <a href="https://thecartada.com.br/mete-marcha/excluir-conta">thecartada.com.br/mete-marcha/excluir-conta</a>
+      e pelo e-mail <a href="mailto:contato@thecartada.com.br">contato@thecartada.com.br</a>
+      (pedidos por e-mail são respondidos e executados em <strong>até 15 dias</strong>).
+      A exclusão apaga conta, registro de plano/assinatura
+      (<code>entitlement</code>), participações em squads, stories, conquistas
+      na nuvem e mídias associadas, desloga todos os dispositivos e anonimiza a
+      referência da conta no log de auditoria administrativa
+      (<code>deleted</code>).</li>
+    <li><strong>Dados locais:</strong> podem ser exportados (backup pelo app) ou
+      apagados ao desinstalar o app.</li>
+    <li>Demais solicitações são respondidas em <strong>até 15 dias</strong>, nos prazos legais.</li>
+  </ul>
+
+  <h2>Mudanças nesta política</h2>
+  <p>Se esta política mudar, a nova versão será publicada no mesmo endereço
+  (<code>https://thecartada.com.br/mete-marcha/privacidade</code>) antes de
+  entrar em vigor, com a data de vigência atualizada no topo.</p>
+
+  <div class="caixa">
+    <strong>Relacionado:</strong>
+    <a href="https://thecartada.com.br/mete-marcha/excluir-conta">Como excluir sua conta e dados no Mete Marcha</a>.
+  </div>
+
+  <footer>Mete Marcha · CARTADA — Política de Privacidade · Vigência: 13/12/2026</footer>
+</main>
+</body>
+</html>

@@ -105,7 +105,23 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/mete-marcha/privacidade",
+      "destination": "/mete-marcha/privacidade/index.html"
+    },
+    {
+      "source": "/mete-marcha/privacidade/",
+      "destination": "/mete-marcha/privacidade/index.html"
+    },
+    {
+      "source": "/mete-marcha/excluir-conta",
+      "destination": "/mete-marcha/excluir-conta/index.html"
+    },
+    {
+      "source": "/mete-marcha/excluir-conta/",
+      "destination": "/mete-marcha/excluir-conta/index.html"
+    },
+    {
+      "source": "/((?!mete-marcha/).*)",
       "destination": "/index.html"
     }
   ]
