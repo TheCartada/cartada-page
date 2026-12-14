@@ -3313,6 +3313,44 @@ svg {
 
 /* Interface do Mete Marcha (réplica do app Android) */
 
+.mmui-phone {
+  position: relative;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  padding: 10px;
+  border: 1px solid #3a3e44;
+  border-radius: 44px;
+  background: linear-gradient(155deg, #26292d 0%, #0b0c0e 58%, #1b1e22 100%);
+  box-shadow:
+    0 40px 72px -44px rgb(0 0 0 / 0.7),
+    0 2px 0 rgb(255 255 255 / 0.06) inset;
+}
+
+.mmui-phone::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #050607;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+  z-index: 2;
+}
+
+.mmui-phone::after {
+  content: '';
+  position: absolute;
+  top: 148px;
+  right: -3px;
+  width: 3px;
+  height: 58px;
+  border-radius: 0 2px 2px 0;
+  background: #2c3035;
+}
+
 .mmui {
   --m-page: #0f1113;
   --m-panel: #1b1e22;
@@ -3328,20 +3366,40 @@ svg {
 
   background: var(--m-page);
   color: var(--m-text);
-  border: 1px solid var(--m-line);
-  border-radius: 6px;
+  border: 1px solid #000;
+  border-radius: 34px;
   font: 13px/1.45 'Archivo', system-ui, sans-serif;
   overflow: hidden;
-  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.55);
-  align-self: start;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 620px;
 }
 
 .mmui:focus-visible {
   outline: 2px solid var(--m-accent-bright);
   outline-offset: 2px;
+}
+
+.mmui-osbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 2px;
+  background: var(--m-panel);
+  color: var(--m-text);
+  font: 600 11px/1 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.mmui-osicons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--m-text);
+}
+
+.mmui-osicons svg {
+  display: block;
 }
 
 .mmui-topbar,
@@ -3405,8 +3463,11 @@ svg {
 }
 
 .mmui-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 14px;
-  min-height: 300px;
+  min-height: 0;
 }
 
 .mmui-stage,
@@ -3415,6 +3476,19 @@ svg {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+}
+
+.mmui-stage {
+  flex: 1;
+}
+
+.mmui-panel {
+  flex: 1;
+}
+
+.mmui-panel > .mmui-btn-primary:last-child,
+.mmui-panel > .mmui-row:last-child {
+  margin-top: auto;
 }
 
 .mmui-head {
@@ -3510,7 +3584,16 @@ svg {
 
 .mmui-rest {
   align-items: center;
+  justify-content: center;
   text-align: center;
+}
+
+.mmui-rest > .mmui-row {
+  margin-top: 8px;
+}
+
+.mmui-panel.mmui-rest > .mmui-row:last-child {
+  margin-top: 8px;
 }
 
 .mmui-rest-clock {
@@ -3540,9 +3623,14 @@ svg {
   gap: 8px;
 }
 
+.mmui-row > .mmui-btn-primary,
+.mmui-row > .mmui-btn-outline {
+  flex: 1 1 100%;
+}
+
 .mmui-tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -3588,6 +3676,8 @@ svg {
 }
 
 .mmui-story {
+  flex: 1;
+  justify-content: center;
   background: var(--m-panel);
   border: 1px solid var(--m-line);
   border-left: 3px solid var(--m-accent-bright);
@@ -3606,10 +3696,10 @@ svg {
 .mmui-btn-primary,
 .mmui-btn-outline {
   appearance: none;
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: 4px;
-  font: 600 12px/1.2 'Archivo', system-ui, sans-serif;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: 600 13px/1.2 'Archivo', system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -3640,6 +3730,7 @@ svg {
 }
 
 .mmui-footer {
+  flex-wrap: nowrap;
   padding-top: 7px;
   padding-bottom: 7px;
   background: var(--m-tile);
@@ -3647,8 +3738,9 @@ svg {
 }
 
 .mmui-tabs {
+  flex: 1 1 auto;
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
 }
 
@@ -3656,15 +3748,16 @@ svg {
 .mmui-step {
   appearance: none;
   border-radius: 4px;
-  font: 500 10.5px/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  font: 500 10px/1.2 'IBM Plex Mono', ui-monospace, monospace;
   color: var(--m-muted);
   cursor: pointer;
 }
 
 .mmui-tab {
+  flex: none;
   background: transparent;
   border: 1px solid transparent;
-  padding: 4px 9px;
+  padding: 4px 7px;
 }
 
 .mmui-tab:hover,
@@ -3679,6 +3772,7 @@ svg {
 }
 
 .mmui-step {
+  flex: none;
   min-width: 26px;
   height: 26px;
   padding: 0 6px;
@@ -3696,16 +3790,17 @@ svg {
 }
 
 @media (max-width: 600px) {
-  .mmui-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .mmui-topbar,
   .mmui-statusbar,
   .mmui-footer,
   .mmui-body {
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .mmui-osbar {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }
 
