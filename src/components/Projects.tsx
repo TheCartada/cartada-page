@@ -4,6 +4,7 @@ import { useRvcVersion } from '../lib/useRvcVersion'
 import { AlamedaPreview } from './AlamedaPreview'
 import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
+import { MeteMarchaPreview } from './MeteMarchaPreview'
 import { RvcPreview } from './RvcPreview'
 import { ValeteTerminal } from './ValeteTerminal'
 
@@ -16,6 +17,7 @@ const previews: Record<ProjectFeature['id'], ComponentType> = {
   valete: ValeteTerminal,
   rvc: RvcPreview,
   alameda: AlamedaPreview,
+  metemarcha: MeteMarchaPreview,
 }
 
 function FeaturePreview({ id }: { id: ProjectFeature['id'] }) {

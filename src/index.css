@@ -3311,6 +3311,404 @@ svg {
   outline-offset: 1px;
 }
 
+/* Interface do Mete Marcha (réplica do app Android) */
+
+.mmui {
+  --m-page: #0f1113;
+  --m-panel: #1b1e22;
+  --m-tile: #17191c;
+  --m-line: #2e3238;
+  --m-line-strong: #3a3e44;
+  --m-text: #f6f4ef;
+  --m-body: #cfcbc3;
+  --m-muted: #a9adb3;
+  --m-accent: #b72a25;
+  --m-accent-bright: #d9443a;
+  --m-green: #38b76c;
+
+  background: var(--m-page);
+  color: var(--m-text);
+  border: 1px solid var(--m-line);
+  border-radius: 6px;
+  font: 13px/1.45 'Archivo', system-ui, sans-serif;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.55);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mmui:focus-visible {
+  outline: 2px solid var(--m-accent-bright);
+  outline-offset: 2px;
+}
+
+.mmui-topbar,
+.mmui-statusbar,
+.mmui-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+}
+
+.mmui-topbar {
+  background: var(--m-panel);
+  border-bottom: 1px solid var(--m-line);
+}
+
+.mmui-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mmui-logo {
+  width: 12px;
+  height: 12px;
+  background: var(--m-accent-bright);
+  transform: rotate(45deg);
+}
+
+.mmui-brand-name {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.mmui-demo-pill,
+.mmui-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--m-muted);
+}
+
+.mmui-demo-pill i,
+.mmui-status-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--m-muted);
+}
+
+.mmui-status-label.is-accent i {
+  background: var(--m-accent-bright);
+}
+
+.mmui-status-label.is-green i {
+  background: var(--m-green);
+}
+
+.mmui-body {
+  padding: 14px;
+  min-height: 300px;
+}
+
+.mmui-stage,
+.mmui-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mmui-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mmui-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mmui-mono,
+.mmui-note {
+  font: 11px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--m-muted);
+}
+
+.mmui-cap {
+  font: 500 10.5px/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  color: var(--m-muted);
+}
+
+.mmui-exercises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmui-exercise {
+  background: var(--m-panel);
+  border: 1px solid var(--m-line);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmui-exercise-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--m-body);
+}
+
+.mmui-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mmui-set {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  background: var(--m-tile);
+  border: 1px solid var(--m-line-strong);
+  border-radius: 4px;
+  font: 11px/1 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--m-body);
+  cursor: pointer;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mmui-set:hover {
+  border-color: var(--m-muted);
+}
+
+.mmui-set-num {
+  color: var(--m-muted);
+}
+
+.mmui-set.is-done {
+  border-color: var(--m-green);
+  color: var(--m-text);
+}
+
+.mmui-set.is-done .mmui-set-num {
+  color: var(--m-green);
+}
+
+.mmui-rest {
+  align-items: center;
+  text-align: center;
+}
+
+.mmui-rest-clock {
+  font: 600 44px/1 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: -0.02em;
+}
+
+.mmui-track {
+  width: 100%;
+  height: 4px;
+  background: var(--m-line);
+}
+
+.mmui-track-fill {
+  height: 100%;
+  background: var(--m-accent-bright);
+}
+
+.mmui-rest-next {
+  color: var(--m-body);
+}
+
+.mmui-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mmui-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mmui-tile {
+  background: var(--m-panel);
+  border: 1px solid var(--m-line);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mmui-tile-val {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mmui-achievement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m-body);
+}
+
+.mmui-check {
+  color: var(--m-green);
+}
+
+.mmui-pill,
+.mmui-chip {
+  font: 500 10.5px/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  padding: 3px 8px;
+  border: 1px solid var(--m-line-strong);
+  border-radius: 4px;
+  color: var(--m-body);
+}
+
+.mmui-pill.is-green {
+  border-color: var(--m-green);
+  color: var(--m-green);
+}
+
+.mmui-story {
+  background: var(--m-panel);
+  border: 1px solid var(--m-line);
+  border-left: 3px solid var(--m-accent-bright);
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mmui-story-caption {
+  margin: 0;
+  font-size: 14px;
+}
+
+.mmui-btn-primary,
+.mmui-btn-outline {
+  appearance: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font: 600 12px/1.2 'Archivo', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mmui-btn-primary {
+  background: var(--m-accent);
+  border: 1px solid var(--m-accent);
+  color: #ffffff;
+}
+
+.mmui-btn-primary:hover {
+  background: var(--m-accent-bright);
+}
+
+.mmui-btn-outline {
+  background: transparent;
+  border: 1px solid var(--m-line-strong);
+  color: var(--m-text);
+}
+
+.mmui-btn-outline:hover {
+  border-color: var(--m-muted);
+}
+
+.mmui-statusbar {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-top: 1px solid var(--m-line);
+}
+
+.mmui-footer {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  background: var(--m-tile);
+  border-top: 1px solid var(--m-line);
+}
+
+.mmui-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mmui-tab,
+.mmui-step {
+  appearance: none;
+  border-radius: 4px;
+  font: 500 10.5px/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  color: var(--m-muted);
+  cursor: pointer;
+}
+
+.mmui-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 9px;
+}
+
+.mmui-tab:hover,
+.mmui-step:hover {
+  color: var(--m-text);
+}
+
+.mmui-tab.is-active {
+  color: var(--m-text);
+  background: var(--m-panel);
+  border-color: var(--m-line-strong);
+}
+
+.mmui-step {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  background: var(--m-page);
+  border: 1px solid var(--m-line);
+}
+
+.mmui-set:focus-visible,
+.mmui-tab:focus-visible,
+.mmui-step:focus-visible,
+.mmui-btn-primary:focus-visible,
+.mmui-btn-outline:focus-visible {
+  outline: 1.5px solid var(--m-accent-bright);
+  outline-offset: 1px;
+}
+
+@media (max-width: 600px) {
+  .mmui-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mmui-topbar,
+  .mmui-statusbar,
+  .mmui-footer,
+  .mmui-body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
 /* Processo */
 
 .ruler {

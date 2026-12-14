@@ -78,7 +78,7 @@ export type ProjectFeatureFact = {
 }
 
 export type ProjectFeature = {
-  id: 'cronflow' | 'valete' | 'rvc' | 'alameda'
+  id: 'cronflow' | 'valete' | 'rvc' | 'alameda' | 'metemarcha'
   stack: string
   reference: string
   name: string
@@ -110,6 +110,14 @@ export type RvcStageItem = {
 export type RvcFindingItem = {
   ok: boolean
   text: string
+}
+
+export type MeteMarchaScreenId = 'treino' | 'descanso' | 'resumo' | 'squad'
+
+export type MeteMarchaExercise = {
+  name: string
+  target: string
+  sets: string[]
 }
 
 export type CronKanbanColumnId = 'scheduled' | 'executing' | 'success' | 'failed'
@@ -492,6 +500,44 @@ export const projects = {
       ctaLabel: 'Quero uma loja assim',
       ctaTipo: 'Aplicativo web ou mobile',
     },
+    {
+      id: 'metemarcha',
+      stack: 'Flutter, Android e API própria',
+      reference: 'thecartada.com.br/mete-marcha',
+      name: 'Mete Marcha',
+      simulationLabel: 'Demonstração simulada',
+      problem:
+        'Treino anotado em caderno ou planilha, descanso cronometrado no olho e evolução de carga que se perde entre uma semana e outra.',
+      audience:
+        'Quem treina musculação e quer registrar séries, descanso e evolução no celular, com ou sem grupo de treino.',
+      summary:
+        'App Android de treino que registra séries, cronometra o descanso e mostra a evolução, funcionando sem conta e com os dados no próprio aparelho.',
+      facts: [
+        {
+          strong: 'Funciona sem conta.',
+          text: 'Treinos, séries, medidas e peso ficam no SQLite do aparelho, com backup local automático (as 3 cópias mais recentes) e exportação só quando o usuário pede.',
+        },
+        {
+          strong: 'Descanso que não some da tela.',
+          text: 'Painel flutuante do descanso, lembretes locais e serviço em primeiro plano mantêm a sessão viva mesmo com o app em segundo plano.',
+        },
+        {
+          strong: 'Squads e stories opcionais,',
+          text: 'com conta: o relatório do treino vira story visível ao squad por 24 horas e a vitrine de conquistas só aparece quando o usuário ativa.',
+        },
+        {
+          strong: 'Integrações sob controle do usuário.',
+          text: 'Health Connect desligado por padrão e treino gerado por IA só quando solicitado; sem analytics, sem SDK de anúncio e sem localização.',
+        },
+      ],
+      flow: ['TREINO', 'SÉRIE', 'DESCANSO', 'CONCLUÍDO'],
+      flowLabel: 'Ciclo de uma sessão de treino no Mete Marcha',
+      endState: 'CONCLUÍDO',
+      externalLabel: 'Ler a política de privacidade',
+      externalHref: '/mete-marcha/privacidade',
+      ctaLabel: 'Quero um app assim',
+      ctaTipo: 'Aplicativo web ou mobile',
+    },
   ] satisfies ProjectFeature[],
   nextSlots: [
     {
@@ -559,6 +605,42 @@ export const rvcPreview = {
     },
     { id: 'saved', label: 'Salvo', status: 'Vídeo salvo', statusTone: 'green' as const },
   ] as const,
+}
+
+export const meteMarchaPreview = {
+  ariaLabel:
+    'Réplica interativa do app Mete Marcha, com telas de treino, descanso, resumo da sessão e squad, usando dados fictícios',
+  demoNote: 'Dados fictícios · modo demonstração',
+  workoutName: 'Treino A · Peito e tríceps',
+  exercises: [
+    { name: 'Supino reto', target: '4 × 10', sets: ['60 kg', '60 kg', '62,5 kg', '62,5 kg'] },
+    { name: 'Crucifixo inclinado', target: '3 × 12', sets: ['14 kg', '14 kg', '16 kg'] },
+    { name: 'Tríceps na polia', target: '3 × 12', sets: ['25 kg', '25 kg', '27,5 kg'] },
+  ] satisfies MeteMarchaExercise[],
+  rest: {
+    total: '1:30',
+    remaining: '0:58',
+    percent: 36,
+    next: 'Próxima: Supino reto · série 3 · 62,5 kg',
+  },
+  summaryTiles: [
+    { label: 'DURAÇÃO', value: '52 min' },
+    { label: 'SÉRIES', value: '10' },
+    { label: 'VOLUME', value: '4.180 kg' },
+    { label: 'RECORDE', value: '62,5 kg' },
+  ],
+  achievement: 'Conquista: 4 semanas seguidas',
+  squadName: 'Squad Madrugada',
+  storyAuthor: 'Você',
+  storyCaption: 'Treino A fechado, carga nova no supino.',
+  storyReactions: ['💪 3', '🔥 2'],
+  storyNote: 'Visível ao squad por 24 h',
+  screens: [
+    { id: 'treino', label: 'Treino', status: 'Sessão em andamento', statusTone: 'accent' as const },
+    { id: 'descanso', label: 'Descanso', status: 'Descansando', statusTone: 'accent' as const },
+    { id: 'resumo', label: 'Resumo', status: 'Treino concluído', statusTone: 'green' as const },
+    { id: 'squad', label: 'Squad', status: 'Story publicado', statusTone: 'green' as const },
+  ] satisfies { id: MeteMarchaScreenId; label: string; status: string; statusTone: 'accent' | 'green' }[],
 }
 
 export const cronflowPreview = {
