@@ -141,9 +141,35 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                     >
                       {feature.downloadLabel}
                       <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                        <path d="M8 2V11M4 7.5L8 11.5L12 7.5M3 14H13" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                        <path
+                          d="M8 2V11M4 7.5L8 11.5L12 7.5M3 14H13"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        />
                       </svg>
                     </a>
+                  ) : feature.downloadPendingLabel ? (
+                    <button
+                      type="button"
+                      className="btn btn-line btn-download-pending"
+                      disabled
+                      aria-disabled="true"
+                      title="Download público em preparação"
+                    >
+                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                        <path
+                          d="M8 2V11M4 7.5L8 11.5L12 7.5M3 14H13"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        />
+                      </svg>
+                      <span>{feature.downloadPendingLabel}</span>
+                      {feature.downloadPendingNote ? (
+                        <span className="btn-soon mono">{feature.downloadPendingNote}</span>
+                      ) : null}
+                    </button>
                   ) : null}
                 </div>
               </div>

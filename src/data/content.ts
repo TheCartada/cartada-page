@@ -1,4 +1,11 @@
 import { RVC_RELEASE_FALLBACK } from '../lib/rvcRelease'
+import {
+  METE_MARCHA_DOWNLOAD_LABEL,
+  METE_MARCHA_DOWNLOAD_PENDING_LABEL,
+  METE_MARCHA_DOWNLOAD_PENDING_NOTE,
+  METE_MARCHA_DOWNLOAD_URL,
+  METE_MARCHA_VERSION,
+} from '../lib/meteMarchaRelease'
 
 export type DiamondPosition = 'top' | 'right' | 'bottom' | 'left' | 'none'
 export type MarkVariant = 'brand' | 'mono' | 'accent' | 'outline'
@@ -95,6 +102,9 @@ export type ProjectFeature = {
   /** A second link, to download the program. */
   downloadLabel?: string
   downloadHref?: string
+  /** Shown as a prepared disabled download button while downloadHref is not published yet. */
+  downloadPendingLabel?: string
+  downloadPendingNote?: string
   ctaLabel: string
   ctaTipo: string
 }
@@ -112,12 +122,47 @@ export type RvcFindingItem = {
   text: string
 }
 
-export type MeteMarchaScreenId = 'treino' | 'descanso' | 'resumo' | 'squad'
+export type MeteMarchaScreenId = 'treino' | 'concluido' | 'conquistas' | 'squad'
+
+export type MeteMarchaSetEntry = {
+  serie: number
+  weight: number
+  reps: number
+}
 
 export type MeteMarchaExercise = {
+  id: string
   name: string
-  target: string
-  sets: string[]
+  muscle: string
+  equipment: string
+  restSeconds: number
+  targetSets: number
+  defaultWeight: number
+  defaultReps: number
+  weightStep: number
+  initialSets: MeteMarchaSetEntry[]
+  previousSets: MeteMarchaSetEntry[]
+  previousMax1RM: number
+}
+
+export type MeteMarchaAchievement = {
+  id: string
+  title: string
+  description: string
+  category: 'Força' | 'Consistência'
+  tier: 'PRATA' | 'BRONZE' | 'BLOQUEADA'
+  progressLabel: string
+  nextLabel: string
+  percent: number
+  unlockedDate?: string
+  icon: 'barbell' | 'calendar' | 'checklist'
+}
+
+export type MeteMarchaShowcaseCategory = {
+  label: string
+  you: number
+  member: number
+  max: number
 }
 
 export type CronKanbanColumnId = 'scheduled' | 'executing' | 'success' | 'failed'
@@ -502,8 +547,8 @@ export const projects = {
     },
     {
       id: 'metemarcha',
-      stack: 'Flutter, Android e API própria',
-      reference: 'thecartada.com.br/mete-marcha',
+      stack: 'Flutter, Android e API em Go',
+      reference: `${METE_MARCHA_VERSION} · Android`,
       name: 'Mete Marcha',
       simulationLabel: 'Demonstração simulada',
       problem:
@@ -515,15 +560,15 @@ export const projects = {
       facts: [
         {
           strong: 'Funciona sem conta.',
-          text: 'Treinos, séries, medidas e peso ficam no SQLite do aparelho, com backup local automático (as 3 cópias mais recentes) e exportação só quando o usuário pede.',
+          text: 'Treinos, séries, medidas e peso ficam no SQLite do aparelho (Drift), com backup local automático (as 3 cópias mais recentes) e exportação só quando o usuário pede.',
         },
         {
           strong: 'Descanso que não some da tela.',
-          text: 'Painel flutuante do descanso, lembretes locais e serviço em primeiro plano mantêm a sessão viva mesmo com o app em segundo plano.',
+          text: 'Banner integrado com ajustes rápidos (-30s/-15s/+15s/+30s), painel flutuante no Android, lembretes locais e serviço em primeiro plano mantendo a sessão viva.',
         },
         {
-          strong: 'Squads e stories opcionais,',
-          text: 'com conta: o relatório do treino vira story visível ao squad por 24 horas e a vitrine de conquistas só aparece quando o usuário ativa.',
+          strong: 'Squads, stories e vitrine opcionais,',
+          text: 'com conta: o relatório do treino vira story visível ao squad por 24 horas e a vitrine de conquistas (com comparação local e apenas mês/ano) só aparece quando o usuário ativa.',
         },
         {
           strong: 'Integrações sob controle do usuário.',
@@ -535,6 +580,10 @@ export const projects = {
       endState: 'CONCLUÍDO',
       externalLabel: 'Ler a política de privacidade',
       externalHref: '/mete-marcha/privacidade',
+      downloadLabel: METE_MARCHA_DOWNLOAD_LABEL,
+      downloadHref: METE_MARCHA_DOWNLOAD_URL || undefined,
+      downloadPendingLabel: METE_MARCHA_DOWNLOAD_PENDING_LABEL,
+      downloadPendingNote: METE_MARCHA_DOWNLOAD_PENDING_NOTE,
       ctaLabel: 'Quero um app assim',
       ctaTipo: 'Aplicativo web ou mobile',
     },
@@ -609,38 +658,160 @@ export const rvcPreview = {
 
 export const meteMarchaPreview = {
   ariaLabel:
-    'Réplica interativa do app Mete Marcha, com telas de treino, descanso, resumo da sessão e squad, usando dados fictícios',
-  demoNote: 'Dados fictícios · modo demonstração',
-  workoutName: 'Treino A · Peito e tríceps',
+    'Réplica interativa do app Mete Marcha com sessão de treino, cronômetro de descanso ativo, resumo concluído, conquistas e squad usando dados fictícios',
+  demoNote: 'Dados fictícios',
+  workoutName: 'Treino A · Peito e Tríceps',
+  initialSessionSeconds: 42 * 60 + 18,
+  initialRestSeconds: 85,
+  previousSessionVolume: 1850,
   exercises: [
-    { name: 'Supino reto', target: '4 × 10', sets: ['60 kg', '60 kg', '62,5 kg', '62,5 kg'] },
-    { name: 'Crucifixo inclinado', target: '3 × 12', sets: ['14 kg', '14 kg', '16 kg'] },
-    { name: 'Tríceps na polia', target: '3 × 12', sets: ['25 kg', '25 kg', '27,5 kg'] },
+    {
+      id: 'supino-inclinado',
+      name: 'Supino inclinado com halteres',
+      muscle: 'PEITO',
+      equipment: 'Halteres',
+      restSeconds: 90,
+      targetSets: 4,
+      defaultWeight: 32,
+      defaultReps: 10,
+      weightStep: 2,
+      initialSets: [{ serie: 1, weight: 30, reps: 10 }],
+      previousSets: [
+        { serie: 1, weight: 30, reps: 10 },
+        { serie: 2, weight: 30, reps: 9 },
+      ],
+      previousMax1RM: 40.0,
+    },
+    {
+      id: 'supino-reto',
+      name: 'Supino reto com barra',
+      muscle: 'PEITO',
+      equipment: 'Barra',
+      restSeconds: 90,
+      targetSets: 4,
+      defaultWeight: 70,
+      defaultReps: 8,
+      weightStep: 2.5,
+      initialSets: [
+        { serie: 1, weight: 65, reps: 10 },
+        { serie: 2, weight: 70, reps: 8 },
+      ],
+      previousSets: [
+        { serie: 1, weight: 65, reps: 10 },
+        { serie: 2, weight: 67.5, reps: 8 },
+      ],
+      previousMax1RM: 86.7,
+    },
+    {
+      id: 'triceps-polia',
+      name: 'Tríceps na polia',
+      muscle: 'TRÍCEPS',
+      equipment: 'Polia',
+      restSeconds: 60,
+      targetSets: 3,
+      defaultWeight: 25,
+      defaultReps: 12,
+      weightStep: 2.5,
+      initialSets: [],
+      previousSets: [
+        { serie: 1, weight: 22.5, reps: 12 },
+        { serie: 2, weight: 25, reps: 11 },
+      ],
+      previousMax1RM: 34.2,
+    },
   ] satisfies MeteMarchaExercise[],
-  rest: {
-    total: '1:30',
-    remaining: '0:58',
-    percent: 36,
-    next: 'Próxima: Supino reto · série 3 · 62,5 kg',
+  achievementsSummary: {
+    unlocked: 3,
+    total: 13,
+    streak: '4 sem',
+    bestStreak: '6 sem',
+    days: '18',
   },
-  summaryTiles: [
-    { label: 'DURAÇÃO', value: '52 min' },
-    { label: 'SÉRIES', value: '10' },
-    { label: 'VOLUME', value: '4.180 kg' },
-    { label: 'RECORDE', value: '62,5 kg' },
-  ],
-  achievement: 'Conquista: 4 semanas seguidas',
-  squadName: 'Squad Madrugada',
-  storyAuthor: 'Você',
-  storyCaption: 'Treino A fechado, carga nova no supino.',
-  storyReactions: ['💪 3', '🔥 2'],
-  storyNote: 'Visível ao squad por 24 h',
+  achievements: [
+    {
+      id: 'supino',
+      title: 'Monstro do Supino',
+      description: 'Força máxima estimada no supino',
+      category: 'Força',
+      tier: 'PRATA',
+      progressLabel: '105 de 140 kg',
+      nextLabel: 'PRÓX. OURO',
+      percent: 75,
+      unlockedDate: '10/12/2026',
+      icon: 'barbell',
+    },
+    {
+      id: 'ritmo',
+      title: 'Ritmo constante',
+      description: 'Semana ativa com ao menos um treino concluído',
+      category: 'Consistência',
+      tier: 'PRATA',
+      progressLabel: '6 de 12 semanas',
+      nextLabel: 'PRÓX. OURO',
+      percent: 50,
+      unlockedDate: '07/12/2026',
+      icon: 'calendar',
+    },
+    {
+      id: 'consistencia',
+      title: 'Consistência de Aço',
+      description: 'Complete sessões de treino',
+      category: 'Consistência',
+      tier: 'BLOQUEADA',
+      progressLabel: '7 de 10 treinos',
+      nextLabel: 'PRÓX. BRONZE',
+      percent: 70,
+      icon: 'checklist',
+    },
+  ] satisfies MeteMarchaAchievement[],
+  squad: {
+    name: 'Squad Madrugada',
+    retentionNote: 'Feed 24h',
+    memberName: 'Lucas Silva',
+    memberBadge: '4/13',
+    memberStreak: '5 sem',
+    memberBest: '9 sem',
+    storyCaption: 'Treino A concluído · carga nova no supino inclinado.',
+    categories: [
+      { label: 'Total', you: 3, member: 4, max: 13 },
+      { label: 'Força e Core', you: 1, member: 2, max: 5 },
+      { label: 'Consistência e Volume', you: 1, member: 1, max: 5 },
+    ] satisfies MeteMarchaShowcaseCategory[],
+    memberHighlight: {
+      title: 'Monstro do Supino',
+      description: 'Força máxima estimada no supino',
+      tier: 'PRATA',
+      monthYear: '12/2026',
+      sharedWithYou: true,
+    },
+    memberSecond: {
+      title: 'Consistência de Aço',
+      description: 'Complete sessões de treino',
+      tier: 'BRONZE',
+      monthYear: '11/2026',
+    },
+  },
   screens: [
     { id: 'treino', label: 'Treino', status: 'Sessão em andamento', statusTone: 'accent' as const },
-    { id: 'descanso', label: 'Descanso', status: 'Descansando', statusTone: 'accent' as const },
-    { id: 'resumo', label: 'Resumo', status: 'Treino concluído', statusTone: 'green' as const },
-    { id: 'squad', label: 'Squad', status: 'Story publicado', statusTone: 'green' as const },
-  ] satisfies { id: MeteMarchaScreenId; label: string; status: string; statusTone: 'accent' | 'green' }[],
+    {
+      id: 'concluido',
+      label: 'Concluído',
+      status: 'Salvo no aparelho',
+      statusTone: 'green' as const,
+    },
+    {
+      id: 'conquistas',
+      label: 'Conquistas',
+      status: '3 de 13 desbloqueadas',
+      statusTone: 'accent' as const,
+    },
+    { id: 'squad', label: 'Squad', status: 'Vitrine opt-in · 24h', statusTone: 'green' as const },
+  ] satisfies {
+    id: MeteMarchaScreenId
+    label: string
+    status: string
+    statusTone: 'accent' | 'green'
+  }[],
 }
 
 export const cronflowPreview = {
