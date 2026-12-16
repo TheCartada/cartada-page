@@ -38,17 +38,48 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
 
         <div className="features-list">
           {projects.features.map((feature) => (
-            <article key={feature.id} className="feature">
+            <article
+              key={feature.id}
+              className={feature.id === 'metemarcha' ? 'feature feature--mete' : 'feature'}
+              id={feature.anchorId}
+            >
               <span className="corner c1" aria-hidden="true" />
               <span className="corner c2" aria-hidden="true" />
 
               <div>
                 <div className="feature-title-row">
+                  {feature.iconSrc ? (
+                    <img
+                      className="feature-icon"
+                      src={feature.iconSrc}
+                      alt={feature.iconAlt ?? ''}
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
                   <h3>{feature.name}</h3>
+                  {feature.proLabel ? (
+                    <span className="feature-pro-badge mono">
+                      <i aria-hidden="true" />
+                      {feature.proLabel}
+                    </span>
+                  ) : null}
                   <span className="sim-badge mono">{feature.simulationLabel}</span>
                 </div>
 
                 <p className="feature-summary">{feature.summary}</p>
+
+                {feature.highlights ? (
+                  <ul className="feature-highlights" aria-label={`Recursos do ${feature.name}`}>
+                    {feature.highlights.map((highlight) => (
+                      <li key={highlight} className="mono">
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
                 <dl className="feature-brief">
                   <div>
@@ -111,7 +142,7 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                     {feature.ctaLabel}
                   </a>
 
-                  {feature.externalHref && feature.externalLabel ? (
+                  {feature.externalHref && feature.externalLabel && !feature.externalQuiet ? (
                     <a
                       className="btn btn-line"
                       href={feature.externalHref}
@@ -172,6 +203,22 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
                     </button>
                   ) : null}
                 </div>
+
+                {feature.externalHref && feature.externalLabel && feature.externalQuiet ? (
+                  <p className="feature-quiet-row">
+                    <a
+                      href={feature.externalHref}
+                      target={feature.externalHref.startsWith('http') ? '_blank' : undefined}
+                      rel={
+                        feature.externalHref.startsWith('http')
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
+                    >
+                      {feature.externalLabel}
+                    </a>
+                  </p>
+                ) : null}
               </div>
 
               <div className="feature-preview">

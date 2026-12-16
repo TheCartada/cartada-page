@@ -105,6 +105,17 @@ export type ProjectFeature = {
   /** Shown as a prepared disabled download button while downloadHref is not published yet. */
   downloadPendingLabel?: string
   downloadPendingNote?: string
+  /** Âncora própria e compartilhável do card (ex.: #mete-marcha). */
+  anchorId?: string
+  /** Ícone oficial do produto, exibido ao lado do título. */
+  iconSrc?: string
+  iconAlt?: string
+  /** Selo discreto do plano pago do produto (ex.: Pro dourado do Mete Marcha). */
+  proLabel?: string
+  /** Link externo secundário em texto discreto, fora dos botões principais. */
+  externalQuiet?: boolean
+  /** Chips visíveis de recursos, logo abaixo do resumo. */
+  highlights?: string[]
   ctaLabel: string
   ctaTipo: string
 }
@@ -122,7 +133,17 @@ export type RvcFindingItem = {
   text: string
 }
 
-export type MeteMarchaScreenId = 'treino' | 'concluido' | 'conquistas' | 'squad'
+export type MeteMarchaScreenId =
+  | 'treino'
+  | 'conquista'
+  | 'grafico'
+  | 'ia'
+  | 'squad'
+  | 'concluido'
+
+export type MeteMarchaMedalTone = 'OURO' | 'PRATA' | 'BRONZE' | 'BLOQUEADA'
+
+export type MeteMarchaAchievementState = 'desbloqueada' | 'progresso' | 'bloqueada'
 
 export type MeteMarchaSetEntry = {
   serie: number
@@ -149,20 +170,37 @@ export type MeteMarchaAchievement = {
   id: string
   title: string
   description: string
-  category: 'Força' | 'Consistência'
-  tier: 'PRATA' | 'BRONZE' | 'BLOQUEADA'
+  /** Maior medalha já desbloqueada nesta conquista (BLOQUEADA = nenhuma ainda). */
+  tier: MeteMarchaMedalTone
+  state: MeteMarchaAchievementState
   progressLabel: string
   nextLabel: string
   percent: number
-  unlockedDate?: string
-  icon: 'barbell' | 'calendar' | 'checklist'
 }
 
-export type MeteMarchaShowcaseCategory = {
+export type MeteMarchaChartSession = {
   label: string
-  you: number
-  member: number
-  max: number
+  load: number
+  reps: number
+}
+
+export type MeteMarchaWeekVolume = {
+  label: string
+  volume: number
+}
+
+export type MeteMarchaSquadMember = {
+  name: string
+  initials: string
+  sessions: number
+  pro: boolean
+  you?: boolean
+}
+
+export type MeteMarchaReaction = {
+  id: string
+  label: string
+  count: number
 }
 
 export type CronKanbanColumnId = 'scheduled' | 'executing' | 'success' | 'failed'
@@ -556,10 +594,10 @@ export const projects = {
       audience:
         'Quem treina musculação e quer registrar séries, descanso e evolução no celular, com ou sem grupo de treino.',
       summary:
-        'App Android de treino que registra séries, cronometra o descanso e mostra a evolução, funcionando sem conta e com os dados no próprio aparelho.',
+        'Treino offline no Android: registra séries, cronometra o descanso e mostra a evolução de carga e volume. Desbloqueia conquistas em bronze, prata e ouro, combina com o squad, sugere ajustes a partir do histórico e tem o Pro dourado para a vitrine de conquistas — sem conta para treinar.',
       facts: [
         {
-          strong: 'Funciona sem conta.',
+          strong: 'Funciona sem conta e sem internet.',
           text: 'Treinos, séries, medidas e peso ficam no SQLite do aparelho (Drift), com backup local automático (as 3 cópias mais recentes) e exportação só quando o usuário pede.',
         },
         {
@@ -567,19 +605,36 @@ export const projects = {
           text: 'Banner integrado com ajustes rápidos (-30s/-15s/+15s/+30s), painel flutuante no Android, lembretes locais e serviço em primeiro plano mantendo a sessão viva.',
         },
         {
-          strong: 'Squads, stories e vitrine opcionais,',
-          text: 'com conta: o relatório do treino vira story visível ao squad por 24 horas e a vitrine de conquistas (com comparação local e apenas mês/ano) só aparece quando o usuário ativa.',
+          strong: 'Evolução visível, conquista por conquista.',
+          text: 'Gráfico por exercício com carga máxima, 1RM estimado, PR e linha de média, além do volume semanal. São 13 conquistas em bronze, prata e ouro, com o progresso de cada meta sempre à vista.',
         },
         {
-          strong: 'Integrações sob controle do usuário.',
-          text: 'Health Connect desligado por padrão e treino gerado por IA só quando solicitado; sem analytics, sem SDK de anúncio e sem localização.',
+          strong: 'Squad com feed de 24h e vitrine Pro opt-in.',
+          text: 'Com conta, o relatório do treino vira story de 24 horas com reações. A vitrine dourada do Pro só aparece quando o usuário ativa e mostra conquistas e sequência — sem peso, medidas nem data exata de terceiros.',
+        },
+        {
+          strong: 'IA sob demanda, sem promessa mirabolante.',
+          text: 'Insights locais de fadiga e platô no progresso e treino gerado por IA só quando solicitado, com cota por plano. É sugestão a partir do histórico: não é diagnóstico médico nem resultado garantido. Sem analytics, sem SDK de anúncio e sem localização.',
         },
       ],
-      flow: ['TREINO', 'SÉRIE', 'DESCANSO', 'CONCLUÍDO'],
-      flowLabel: 'Ciclo de uma sessão de treino no Mete Marcha',
+      flow: ['TREINO', 'OURO', 'GRÁFICO', 'SQUAD', 'CONCLUÍDO'],
+      flowLabel: 'Percurso mostrado na demonstração do Mete Marcha',
       endState: 'CONCLUÍDO',
-      externalLabel: 'Ler a política de privacidade',
+      anchorId: 'mete-marcha',
+      iconSrc: '/projects/mete-marcha-icon.png',
+      iconAlt: 'Ícone oficial do Mete Marcha',
+      proLabel: 'Pro',
+      externalLabel: 'Política de privacidade do app',
       externalHref: '/mete-marcha/privacidade',
+      externalQuiet: true,
+      highlights: [
+        'Offline · sem conta',
+        '13 conquistas',
+        'Gráfico de 1RM e PR',
+        'Squad · feed 24h',
+        'IA sob demanda',
+        'Pro dourado',
+      ],
       downloadLabel: METE_MARCHA_DOWNLOAD_LABEL,
       downloadHref: METE_MARCHA_DOWNLOAD_URL || undefined,
       downloadPendingLabel: METE_MARCHA_DOWNLOAD_PENDING_LABEL,
@@ -658,12 +713,12 @@ export const rvcPreview = {
 
 export const meteMarchaPreview = {
   ariaLabel:
-    'Réplica interativa do app Mete Marcha com sessão de treino, cronômetro de descanso ativo, resumo concluído, conquistas e squad usando dados fictícios',
+    'Réplica interativa do app Mete Marcha com sessão de treino, conquista de ouro, gráfico de evolução, insight de IA, squad e resumo concluído usando dados fictícios',
   demoNote: 'Dados fictícios',
   workoutName: 'Treino A · Peito e Tríceps',
   initialSessionSeconds: 42 * 60 + 18,
   initialRestSeconds: 85,
-  previousSessionVolume: 1850,
+  previousSessionVolume: 1420,
   exercises: [
     {
       id: 'supino-inclinado',
@@ -721,6 +776,8 @@ export const meteMarchaPreview = {
     },
   ] satisfies MeteMarchaExercise[],
   achievementsSummary: {
+    /** Depois do ouro da cena de conquista: 2 → 3 de 13, o mesmo número em todas as cenas. */
+    unlockedBefore: 2,
     unlocked: 3,
     total: 13,
     streak: '4 sem',
@@ -732,85 +789,174 @@ export const meteMarchaPreview = {
       id: 'supino',
       title: 'Monstro do Supino',
       description: 'Força máxima estimada no supino',
-      category: 'Força',
+      tier: 'OURO',
+      state: 'desbloqueada',
+      progressLabel: '140 de 140 kg',
+      nextLabel: 'META DE OURO ATINGIDA',
+      percent: 100,
+    },
+    {
+      id: 'agachamento',
+      title: 'Rei do Agachamento',
+      description: '1RM estimado no agachamento',
       tier: 'PRATA',
-      progressLabel: '105 de 140 kg',
+      state: 'desbloqueada',
+      progressLabel: '120 de 160 kg',
       nextLabel: 'PRÓX. OURO',
       percent: 75,
-      unlockedDate: '10/12/2026',
-      icon: 'barbell',
     },
     {
       id: 'ritmo',
       title: 'Ritmo constante',
-      description: 'Semana ativa com ao menos um treino concluído',
-      category: 'Consistência',
+      description: 'Semana com treino concluído',
       tier: 'PRATA',
+      state: 'desbloqueada',
       progressLabel: '6 de 12 semanas',
       nextLabel: 'PRÓX. OURO',
       percent: 50,
-      unlockedDate: '07/12/2026',
-      icon: 'calendar',
     },
     {
       id: 'consistencia',
       title: 'Consistência de Aço',
       description: 'Complete sessões de treino',
-      category: 'Consistência',
       tier: 'BLOQUEADA',
+      state: 'progresso',
       progressLabel: '7 de 10 treinos',
       nextLabel: 'PRÓX. BRONZE',
       percent: 70,
-      icon: 'checklist',
+    },
+    {
+      id: 'abdomen',
+      title: 'É pra Trincar',
+      description: 'Séries de abdômen concluídas',
+      tier: 'BLOQUEADA',
+      state: 'bloqueada',
+      progressLabel: '0 de 30 séries',
+      nextLabel: 'PRÓX. BRONZE',
+      percent: 0,
     },
   ] satisfies MeteMarchaAchievement[],
+  chart: {
+    exercise: 'Supino reto com barra',
+    sessions: [
+      { label: 'S1', load: 62.5, reps: 10 },
+      { label: 'S2', load: 65, reps: 9 },
+      { label: 'S3', load: 67.5, reps: 9 },
+      { label: 'S4', load: 67.5, reps: 8 },
+      { label: 'S5', load: 70, reps: 8 },
+      { label: 'S6', load: 72.5, reps: 8 },
+      { label: 'S7', load: 72.5, reps: 7 },
+      { label: 'S8', load: 75, reps: 6 },
+    ] satisfies MeteMarchaChartSession[],
+    weeklyVolume: [
+      { label: 'S1', volume: 7800 },
+      { label: 'S2', volume: 8450 },
+      { label: 'S3', volume: 8900 },
+      { label: 'S4', volume: 8650 },
+      { label: 'S5', volume: 9200 },
+      { label: 'S6', volume: 9750 },
+      { label: 'S7', volume: 10100 },
+      { label: 'S8', volume: 10900 },
+    ] satisfies MeteMarchaWeekVolume[],
+  },
+  insight: {
+    title: 'Sugestão da IA',
+    exercise: 'Tríceps na polia',
+    body: 'Mesma carga há 3 sessões (25 kg). Busque +1 rep na última série antes de subir — ou repita com os 60 s completos.',
+    evidence: ['25 × 12', '25 × 11', '25 × 12'],
+    source: 'A partir das suas últimas sessões deste exercício',
+    disclaimer: 'Sugestão para você avaliar — não é diagnóstico médico nem resultado garantido.',
+    applyLabel: 'Anotar meta',
+    appliedLabel: 'Meta anotada',
+    dismissLabel: 'Dispensar',
+    dismissedLabel: 'Insight dispensado nesta demonstração.',
+    fatigue: {
+      tag: 'FADIGA · LEITURA LOCAL',
+      body: 'Volume em alta sem queda nas séries. Fadiga em atenção: descanso como está.',
+      chips: ['RPE médio 7,4', 'Volume +12%'],
+      source: 'Leitura automática do progresso · exemplo',
+    },
+  },
   squad: {
     name: 'Squad Madrugada',
-    retentionNote: 'Feed 24h',
-    memberName: 'Lucas Silva',
-    memberBadge: '4/13',
-    memberStreak: '5 sem',
-    memberBest: '9 sem',
-    storyCaption: 'Treino A concluído · carga nova no supino inclinado.',
-    categories: [
-      { label: 'Total', you: 3, member: 4, max: 13 },
-      { label: 'Força e Core', you: 1, member: 2, max: 5 },
-      { label: 'Consistência e Volume', you: 1, member: 1, max: 5 },
-    ] satisfies MeteMarchaShowcaseCategory[],
-    memberHighlight: {
-      title: 'Monstro do Supino',
-      description: 'Força máxima estimada no supino',
-      tier: 'PRATA',
-      monthYear: '12/2026',
-      sharedWithYou: true,
+    podium: [
+      { name: 'Marina', initials: 'M', sessions: 5, pro: true },
+      { name: 'Você', initials: 'V', sessions: 4, pro: true, you: true },
+      { name: 'Theo', initials: 'T', sessions: 4, pro: false },
+    ] satisfies MeteMarchaSquadMember[],
+    feedPost: {
+      author: 'Marina',
+      initials: 'M',
+      when: 'há 2h',
+      pro: true,
+      caption: 'Treino A fechado · peito e tríceps.',
+      meta: 'Treino A · 5 exercícios · 38 min',
     },
-    memberSecond: {
-      title: 'Consistência de Aço',
-      description: 'Complete sessões de treino',
-      tier: 'BRONZE',
-      monthYear: '11/2026',
+    reactions: [
+      { id: 'clap', label: 'Boa série', count: 3 },
+      { id: 'fire', label: 'Força', count: 2 },
+      { id: 'heart', label: 'Foco', count: 1 },
+    ] satisfies MeteMarchaReaction[],
+    publishedNote: 'Seu relatório entrou no feed · visível por 24h · exemplo',
+    showcase: {
+      name: 'Você',
+      initials: 'V',
+      achievements: '3/13',
+      streak: '4 sem',
+      highlightTitle: 'Monstro do Supino',
+      highlightTier: 'OURO',
+      note: 'Sem peso, medidas, datas — só você ativa.',
     },
   },
   screens: [
-    { id: 'treino', label: 'Treino', status: 'Sessão em andamento', statusTone: 'accent' as const },
+    {
+      id: 'treino',
+      label: 'Treino',
+      status: 'Sessão em andamento',
+      statusTone: 'accent' as const,
+      caption: 'Salva a série, inicia o descanso e continua funcionando offline.',
+    },
+    {
+      id: 'conquista',
+      label: 'Ouro',
+      status: 'Nova conquista de ouro',
+      statusTone: 'accent' as const,
+      caption: 'Ao bater a meta, a medalha de ouro desbloqueia — bronze, prata e ouro.',
+    },
+    {
+      id: 'grafico',
+      label: 'Gráfico',
+      status: 'Evolução por exercício',
+      statusTone: 'green' as const,
+      caption: 'Carga, 1RM estimado e PR por exercício, com o volume da semana logo abaixo.',
+    },
+    {
+      id: 'ia',
+      label: 'IA',
+      status: 'Insight do histórico',
+      statusTone: 'green' as const,
+      caption: 'A IA sugere um ajuste a partir das suas sessões. Sugestão sua, não prescrição.',
+    },
+    {
+      id: 'squad',
+      label: 'Squad',
+      status: 'Feed 24h · vitrine opt-in',
+      statusTone: 'green' as const,
+      caption: 'Feed de 24h com reações e a semana do squad; a vitrine Pro dourada só para quem ativa.',
+    },
     {
       id: 'concluido',
       label: 'Concluído',
       status: 'Salvo no aparelho',
       statusTone: 'green' as const,
+      caption: 'Resumo com volume acima da sessão anterior e a conquista recém-desbloqueada.',
     },
-    {
-      id: 'conquistas',
-      label: 'Conquistas',
-      status: '3 de 13 desbloqueadas',
-      statusTone: 'accent' as const,
-    },
-    { id: 'squad', label: 'Squad', status: 'Vitrine opt-in · 24h', statusTone: 'green' as const },
   ] satisfies {
     id: MeteMarchaScreenId
     label: string
     status: string
     statusTone: 'accent' | 'green'
+    caption: string
   }[],
 }
 
@@ -1530,6 +1676,7 @@ export const footer = {
     { label: 'CronFlow', href: 'https://cronflow.thecartada.com.br/', external: true },
     { label: 'Valete', href: 'https://valete.thecartada.com.br/', external: true },
     { label: 'RVC', href: 'https://rvc.thecartada.com.br/', external: true },
+    { label: 'Mete Marcha', href: '#mete-marcha' },
   ] satisfies FooterLink[],
 }
 

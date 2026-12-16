@@ -9,11 +9,10 @@ import { EASE } from '../lib/motion'
 
 const SCREENS = meteMarchaPreview.screens
 const EXERCISES = meteMarchaPreview.exercises
-const AUTO_CYCLE_MS = 7500
+const AUTO_CYCLE_MS = 6500
 
 type FinishSubView = 'finish' | 'summary' | 'share'
-type AchievementFilter = 'Todas' | 'Desbloqueadas' | 'Força' | 'Consistência'
-type SquadSubView = 'vitrine' | 'feed'
+type InsightState = 'idle' | 'applied' | 'dismissed'
 
 function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds))
@@ -38,34 +37,124 @@ function estimateOneRM(weight: number, reps: number): number {
   return reps === 1 ? weight : weight * (1 + reps / 30)
 }
 
-function AchievementIcon({
-  icon,
-  locked,
-}: {
-  icon: MeteMarchaAchievement['icon']
-  locked: boolean
-}) {
+const MEDAL_TONES = {
+  OURO: { base: '#a98f4e', light: '#cbb877', glyph: '#17191c' },
+  PRATA: { base: '#8e9396', light: '#c9ccce', glyph: '#17191c' },
+  BRONZE: { base: '#9a6b4f', light: '#b08a67', glyph: '#17191c' },
+  BLOQUEADA: { base: '#26282c', light: '#414449', glyph: '#8f8a7d' },
+} as const
+
+function MedalGlyph({ id }: { id: string }) {
+  if (id === 'ritmo') {
+    return (
+      <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <rect x="17" y="19" width="14" height="12" rx="2" />
+        <path d="M21 16v4M27 16v4M17 23h14" />
+      </g>
+    )
+  }
+  if (id === 'consistencia') {
+    return (
+      <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M19 21.5l2 2 4-4.5M19 28.5l2 2 4-4.5M28 22h3M28 29h3" />
+      </g>
+    )
+  }
   return (
-    <span className={locked ? 'mmui-ach-icon is-locked' : 'mmui-ach-icon'} aria-hidden="true">
-      {icon === 'barbell' ? (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor">
-          <path d="M3 8v4M5.5 6.5v7M14.5 6.5v7M17 8v4M5.5 10h9" strokeWidth="1.7" strokeLinecap="round" />
-        </svg>
-      ) : null}
-      {icon === 'calendar' ? (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor">
-          <rect x="3.5" y="4.5" width="13" height="12" rx="2" strokeWidth="1.6" />
-          <path d="M7 2.8v3M13 2.8v3M3.5 8.5h13" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      ) : null}
-      {icon === 'checklist' ? (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor">
-          <path d="M4 6.5l1.5 1.5L8 5.5M4 13.5l1.5 1.5L8 12.5M10.5 7h5.5M10.5 14h5.5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ) : null}
-    </span>
+    <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+      <path d="M16 23v4M19 20.5v9M29 20.5v9M32 23v4M19 25h10" />
+    </g>
   )
 }
+
+/** Medalha desenhada (bronze/prata/ouro do app), sem ícone genérico em quadrado. */
+function Medal({
+  achievement,
+  size = 40,
+}: {
+  achievement: MeteMarchaAchievement
+  size?: number
+}) {
+  const toneKey =
+    achievement.state === 'desbloqueada' ? achievement.tier : 'BLOQUEADA'
+  const tone = MEDAL_TONES[toneKey]
+  const medalTone =
+    achievement.state === 'progresso'
+      ? MEDAL_TONES.BRONZE
+      : tone
+  return (
+    <svg
+      className="mmui-medal-svg"
+      viewBox="0 0 48 48"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M18 3l3 9h-6z" fill={medalTone.base} opacity="0.85" />
+      <path d="M30 3l-3 9h6z" fill={medalTone.base} opacity="0.85" />
+      <circle
+        cx="24"
+        cy="27"
+        r="15"
+        fill={medalTone.base}
+        stroke={medalTone.light}
+        strokeWidth="2"
+        strokeDasharray={achievement.state === 'bloqueada' ? '3 3' : undefined}
+        opacity={achievement.state === 'bloqueada' ? 0.75 : 1}
+      />
+      <circle cx="24" cy="27" r="10.5" fill="none" stroke={medalTone.light} strokeWidth="1" opacity="0.8" />
+      <g color={medalTone.glyph} opacity={achievement.state === 'bloqueada' ? 0.7 : 1}>
+        <MedalGlyph id={achievement.id} />
+      </g>
+      {achievement.state !== 'desbloqueada' ? (
+        <g>
+          <circle cx="34" cy="38" r="6" fill="#1e2023" stroke="#8f8a7d" strokeWidth="1" />
+          <path
+            d="M32 37.2c0-1.4.9-2.2 2-2.2s2 .8 2 2.2v.6h-4zM32.6 37.8h2.8v2.6h-2.8z"
+            fill="#c9c4b8"
+          />
+        </g>
+      ) : null}
+    </svg>
+  )
+}
+
+function achievementStateLabel(item: MeteMarchaAchievement): string {
+  if (item.state === 'desbloqueada') return `${item.tier.charAt(0) + item.tier.slice(1).toLowerCase()} ✓`
+  if (item.state === 'progresso') return 'Em progresso'
+  return 'Bloqueada'
+}
+
+/* Gráfico de evolução (dados fictícios de content.ts): carga, 1RM estimado,
+   média móvel de 3 sessões e PR. Um traço por série — sem repetir a mesma
+   série em área, linha e barras. */
+const CHART = (() => {
+  const sessions = meteMarchaPreview.chart.sessions
+  const oneRMS = sessions.map((s) => estimateOneRM(s.load, s.reps))
+  const moving = sessions.map((_, i) => {
+    const from = Math.max(0, i - 2)
+    const slice = sessions.slice(from, i + 1)
+    return slice.reduce((acc, s) => acc + s.load, 0) / slice.length
+  })
+  const W = 296
+  const H = 132
+  const PADX = 10
+  const PADY = 14
+  const all = [...sessions.map((s) => s.load), ...oneRMS, ...moving]
+  const min = Math.min(...all) * 0.94
+  const max = Math.max(...all) * 1.04
+  const x = (i: number) =>
+    PADX + (i * (W - PADX * 2)) / Math.max(1, sessions.length - 1)
+  const y = (v: number) => H - PADY - ((v - min) / (max - min)) * (H - PADY * 2)
+  const path = (values: number[]) =>
+    values.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const loads = sessions.map((s) => s.load)
+  const prIndex = loads.indexOf(Math.max(...loads))
+  const maxOneRM = Math.max(...oneRMS)
+  const volumeMax = Math.max(...meteMarchaPreview.chart.weeklyVolume.map((w) => w.volume))
+  return { W, H, sessions, oneRMS, moving, loads, path, x, y, prIndex, maxOneRM, volumeMax }
+})()
 
 export function MeteMarchaPreview() {
   const reducedMotion = useReducedMotion()
@@ -90,11 +179,9 @@ export function MeteMarchaPreview() {
   // Subtelas reais
   const [finishView, setFinishView] = useState<FinishSubView>('finish')
   const [shareToast, setShareToast] = useState<string | null>(null)
-  const [achFilter, setAchFilter] = useState<AchievementFilter>('Todas')
-  const [squadView, setSquadView] = useState<SquadSubView>('vitrine')
   const [reportPublished, setReportPublished] = useState(false)
-  const [aplausos, setAplausos] = useState(3)
-  const [aplaudiu, setAplaudiu] = useState(false)
+  const [myReaction, setMyReaction] = useState<string | null>(null)
+  const [insightState, setInsightState] = useState<InsightState>('idle')
 
   // Controle de viewport / aba ativa
   const [inView, setInView] = useState(true)
@@ -161,7 +248,7 @@ export function MeteMarchaPreview() {
   const selectScreen = (nextIndex: number) => {
     stopAutoCycle()
     setScreenIndex(nextIndex)
-    if (nextIndex === 1) {
+    if (nextIndex === 5) {
       setFinishView('finish')
       setShareToast(null)
     }
@@ -255,7 +342,7 @@ export function MeteMarchaPreview() {
     if (isLastExercise) {
       setFinishView('finish')
       setShareToast(null)
-      setScreenIndex(1)
+      setScreenIndex(5)
     } else {
       setExerciseIndex((idx) => idx + 1)
     }
@@ -313,14 +400,6 @@ export function MeteMarchaPreview() {
     return max
   }, [currentExercise.previousMax1RM, currentSets])
 
-  const filteredAchievements = useMemo(() => {
-    if (achFilter === 'Todas') return meteMarchaPreview.achievements
-    if (achFilter === 'Desbloqueadas') {
-      return meteMarchaPreview.achievements.filter((a) => a.tier !== 'BLOQUEADA')
-    }
-    return meteMarchaPreview.achievements.filter((a) => a.category === achFilter)
-  }, [achFilter])
-
   const restStatusLabel = paused ? 'PAUSADO' : restLeft <= 0 ? 'TERMINOU' : 'DESCANSANDO'
   const restProgressPct = restTotal > 0 ? Math.min(100, Math.max(0, (restLeft / restTotal) * 100)) : 0
 
@@ -330,7 +409,7 @@ export function MeteMarchaPreview() {
     if (event.key === ' ') {
       event.preventDefault()
       togglePause()
-    } else if (/^[1-4]$/.test(event.key)) {
+    } else if (/^[1-6]$/.test(event.key)) {
       event.preventDefault()
       selectScreen(Number(event.key) - 1)
     } else if (event.key === 'ArrowRight') {
@@ -342,8 +421,25 @@ export function MeteMarchaPreview() {
     }
   }
 
+  const handleTabListKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
+    event.preventDefault()
+    const nextIndex =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? SCREENS.length - 1
+          : (screenIndex + (event.key === 'ArrowRight' ? 1 : -1) + SCREENS.length) %
+            SCREENS.length
+    selectScreen(nextIndex)
+    containerRef.current
+      ?.querySelectorAll<HTMLButtonElement>('[data-mm-tab]')
+      [nextIndex]?.focus()
+  }
+
   return (
-    <div className="mmui-phone">
+    <div className="mmui-shell">
+      <div className="mmui-phone">
       <div
         ref={containerRef}
         className="mmui"
@@ -388,7 +484,7 @@ export function MeteMarchaPreview() {
               onClick={() => {
                 stopAutoCycle()
                 setFinishView('finish')
-                setScreenIndex(1)
+                setScreenIndex(5)
               }}
             >
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true">
@@ -410,7 +506,13 @@ export function MeteMarchaPreview() {
           </div>
         )}
 
-        <div className="mmui-viewport">
+        <div
+          className="mmui-viewport"
+          role="tabpanel"
+          id={`mm-panel-${currentScreen.id}`}
+          aria-labelledby={`mm-tab-${currentScreen.id}`}
+          aria-label={currentScreen.label}
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentScreen.id}
@@ -614,9 +716,8 @@ export function MeteMarchaPreview() {
                       </div>
                     ) : null}
 
-                    {/* WorkoutPreviousPerformance quando o banner de descanso está fechado */}
-                    {!restOpen ? (
-                      <div className="mmui-prev-box">
+                    {/* WorkoutPreviousPerformance: referência rápida logo abaixo das séries salvas */}
+                    <div className="mmui-prev-box">
                         <div className="mmui-prev-head">
                           <span className="mmui-cap">ÚLTIMO TREINO</span>
                           <span className="mmui-prev-pr">
@@ -630,19 +731,11 @@ export function MeteMarchaPreview() {
                             </span>
                           ))}
                         </div>
-                      </div>
-                    ) : null}
+                    </div>
                   </div>
 
-                  {/* WorkoutActionBar real (fiel ao golden workout_session_dark.png) */}
+                  {/* ActionBar: um único "Pular" vive no banner de descanso. */}
                   <div className="mmui-actionbar">
-                    <button
-                      type="button"
-                      className="mmui-btn-tertiary"
-                      onClick={() => goExercise(1)}
-                    >
-                      Pular
-                    </button>
                     <button
                       type="button"
                       className={isLastExercise ? 'mmui-btn-secondary' : 'mmui-btn-primary'}
@@ -680,7 +773,11 @@ export function MeteMarchaPreview() {
                           </svg>
                         </span>
                         <h4 className="mmui-finish-title">Treino concluído</h4>
-                        <p className="mmui-finish-sub">Mais um treino registrado.</p>
+                        <p className="mmui-finish-sub">
+                          {sessionStats.diffVolume >= 0
+                            ? 'Volume acima da sessão anterior.'
+                            : 'Mais um treino registrado.'}
+                        </p>
 
                         <div className="mmui-tiles">
                           <div className="mmui-tile">
@@ -704,7 +801,19 @@ export function MeteMarchaPreview() {
                               {sessionStats.diffVolume >= 0 ? '+' : ''}
                               {formatNumberPt(Math.round(sessionStats.diffVolume))} kg (
                               {sessionStats.diffPercent >= 0 ? '+' : ''}
-                              {formatNumberPt(sessionStats.diffPercent, 1)}%)
+                              {formatNumberPt(sessionStats.diffPercent, 1)}%) vs. anterior
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="mmui-unlock-strip">
+                          <Medal achievement={meteMarchaPreview.achievements[0]} size={34} />
+                          <div className="mmui-unlock-text">
+                            <strong>Nova conquista · Ouro</strong>
+                            <span>
+                              {meteMarchaPreview.achievements[0].title} ·{' '}
+                              {meteMarchaPreview.achievementsSummary.unlocked} de{' '}
+                              {meteMarchaPreview.achievementsSummary.total} desbloqueadas
                             </span>
                           </div>
                         </div>
@@ -716,8 +825,7 @@ export function MeteMarchaPreview() {
                         onClick={() => {
                           stopAutoCycle()
                           setReportPublished(true)
-                          setSquadView('feed')
-                          setScreenIndex(3)
+                          setScreenIndex(4)
                         }}
                       >
                         Publicar relatório no squad
@@ -748,9 +856,9 @@ export function MeteMarchaPreview() {
                         <button
                           type="button"
                           className="mmui-btn-secondary"
-                          onClick={() => selectScreen(2)}
+                          onClick={() => selectScreen(1)}
                         >
-                          Conquistas
+                          Conquista de ouro
                         </button>
                         <button
                           type="button"
@@ -873,274 +981,434 @@ export function MeteMarchaPreview() {
                 </div>
               ) : null}
 
-              {/* 3. CONQUISTAS (fiel ao golden achievements_page_dark.png) */}
-              {currentScreen.id === 'conquistas' ? (
+              {/* 3. CONQUISTA DE OURO (medalhas desenhadas, números únicos) */}
+              {currentScreen.id === 'conquista' ? (
                 <div className="mmui-scroll-panel">
-                  <div className="mmui-progress-card">
-                    <span className="mmui-cap">SEU PROGRESSO</span>
-                    <div className="mmui-progress-big">
-                      <strong>{meteMarchaPreview.achievementsSummary.unlocked}</strong>
-                      <span>
-                        de {meteMarchaPreview.achievementsSummary.total} conquistas desbloqueadas
-                      </span>
+                  <div className="mmui-hero-ach">
+                    <span className="mmui-cap mmui-cap-gold">CONQUISTA DESBLOQUEADA · EXEMPLO</span>
+                    <div className="mmui-hero-medal">
+                      <Medal achievement={meteMarchaPreview.achievements[0]} size={68} />
                     </div>
-                    <div className="mmui-rest-progress" aria-hidden="true">
-                      <div
-                        className="mmui-rest-progress-fill"
-                        style={{
-                          width: `${
-                            (meteMarchaPreview.achievementsSummary.unlocked /
-                              meteMarchaPreview.achievementsSummary.total) *
-                            100
-                          }%`,
-                        }}
-                      />
+                    <div className="mmui-hero-text">
+                      <h4 className="mmui-hero-title">
+                        {meteMarchaPreview.achievements[0].title}{' '}
+                        <span className="mmui-tier-chip is-ouro">◆ Ouro</span>
+                      </h4>
+                      <p className="mmui-hero-desc">1RM estimado no supino</p>
+                      <div className="mmui-hero-bar" aria-hidden="true">
+                        <div
+                          className="mmui-hero-bar-fill"
+                          style={{
+                            width: `${
+                              (meteMarchaPreview.achievementsSummary.unlocked /
+                                meteMarchaPreview.achievementsSummary.total) *
+                              100
+                            }%`,
+                          }}
+                        />
+                      </div>
+                      <p className="mmui-hero-count">
+                        {meteMarchaPreview.achievementsSummary.unlockedBefore} →{' '}
+                        {meteMarchaPreview.achievementsSummary.unlocked} de{' '}
+                        {meteMarchaPreview.achievementsSummary.total} conquistas
+                      </p>
+                      <p className="mmui-hero-meta">Bronze 60 · Prata 100 · Ouro 140</p>
                     </div>
-                    <div className="mmui-progress-stats">
-                      <div>
-                        <span className="mmui-cap">SEQUÊNCIA</span>
-                        <strong>{meteMarchaPreview.achievementsSummary.streak}</strong>
-                      </div>
-                      <div>
-                        <span className="mmui-cap">MELHOR</span>
-                        <strong>{meteMarchaPreview.achievementsSummary.bestStreak}</strong>
-                      </div>
-                      <div>
-                        <span className="mmui-cap">DIAS</span>
-                        <strong>{meteMarchaPreview.achievementsSummary.days}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mmui-filter-row" role="tablist" aria-label="Filtrar conquistas">
-                    {(['Todas', 'Desbloqueadas', 'Força', 'Consistência'] as const).map((tab) => (
-                      <button
-                        key={tab}
-                        type="button"
-                        role="tab"
-                        aria-selected={achFilter === tab}
-                        className={achFilter === tab ? 'mmui-filter is-active' : 'mmui-filter'}
-                        onClick={() => {
-                          stopAutoCycle()
-                          setAchFilter(tab)
-                        }}
-                      >
-                        {tab}
-                      </button>
-                    ))}
                   </div>
 
                   <div className="mmui-ach-list">
-                    {filteredAchievements.map((item) => {
-                      const locked = item.tier === 'BLOQUEADA'
-                      return (
-                        <div key={item.id} className="mmui-ach-card">
-                          <AchievementIcon icon={item.icon} locked={locked} />
-                          <div className="mmui-ach-content">
-                            <div className="mmui-ach-head">
-                              <strong>{item.title}</strong>
-                              <span
-                                className={
-                                  locked ? 'mmui-tier is-locked' : 'mmui-tier is-unlocked'
-                                }
-                              >
-                                {locked ? item.tier : `◆ ${item.tier}`}
-                              </span>
-                            </div>
-                            <p className="mmui-ach-desc">{item.description}</p>
-                            <div className="mmui-ach-bar" aria-hidden="true">
-                              <div
-                                className={
-                                  locked ? 'mmui-ach-bar-fill is-locked' : 'mmui-ach-bar-fill'
-                                }
-                                style={{ width: `${item.percent}%` }}
-                              />
-                            </div>
-                            <div className="mmui-ach-meta">
-                              <span>{item.progressLabel}</span>
-                              <span>{item.nextLabel}</span>
-                            </div>
+                    {meteMarchaPreview.achievements.slice(1).map((item) => (
+                      <div key={item.id} className="mmui-ach-card">
+                        <Medal achievement={item} size={36} />
+                        <div className="mmui-ach-content">
+                          <div className="mmui-ach-head">
+                            <strong>{item.title}</strong>
+                            <span
+                              className={`mmui-tier-chip ${
+                                item.state === 'desbloqueada'
+                                  ? `is-${item.tier.toLowerCase()}`
+                                  : item.state === 'progresso'
+                                    ? 'is-progresso'
+                                    : 'is-bloqueada'
+                              }`}
+                            >
+                              {item.state === 'desbloqueada' ? (
+                              <span className="mmui-visually-hidden">desbloqueada · </span>
+                            ) : null}
+                            {achievementStateLabel(item)}
+                            </span>
+                          </div>
+                          <p className="mmui-ach-desc">{item.description}</p>
+                          <div className="mmui-ach-bar" aria-hidden="true">
+                            <div
+                              className={
+                                item.state === 'bloqueada'
+                                  ? 'mmui-ach-bar-fill is-locked'
+                                  : 'mmui-ach-bar-fill'
+                              }
+                              style={{ width: `${item.percent}%` }}
+                            />
+                          </div>
+                          <div className="mmui-ach-meta">
+                            <span>{item.progressLabel}</span>
+                            <span>{item.nextLabel}</span>
                           </div>
                         </div>
-                      )
-                    })}
+                      </div>
+                    ))}
                   </div>
+
+                  <p className="mmui-panel-note">
+                    13 no total · força, consistência e cárdio
+                  </p>
                 </div>
               ) : null}
 
-              {/* 4. SQUAD — VITRINE OPT-IN & FEED 24H (fiel ao golden squad_member_showcase_dark.png) */}
-              {currentScreen.id === 'squad' ? (
+              {/* 4. GRÁFICO DE EVOLUÇÃO POR EXERCÍCIO */}
+              {currentScreen.id === 'grafico' ? (
                 <div className="mmui-scroll-panel">
-                  <div className="mmui-squad-head">
+                  <div className="mmui-panel-head">
+                    <span className="mmui-cap">EVOLUÇÃO · EXEMPLO</span>
+                    <h4 className="mmui-panel-title">{meteMarchaPreview.chart.exercise}</h4>
+                  </div>
+
+                  <div className="mmui-chart-kpis">
                     <div>
-                      <span className="mmui-cap">
-                        {squadView === 'vitrine' ? 'VITRINE NO SQUAD' : meteMarchaPreview.squad.name}
-                      </span>
-                      <h4 className="mmui-squad-title">
-                        {squadView === 'vitrine'
-                          ? meteMarchaPreview.squad.memberName
-                          : meteMarchaPreview.squad.retentionNote}
-                      </h4>
+                      <span className="mmui-cap">CARGA MÁX</span>
+                      <strong>{formatWeight(CHART.loads[CHART.prIndex])} kg · PR</strong>
                     </div>
-                    <div className="mmui-seg">
-                      <button
-                        type="button"
-                        className={squadView === 'vitrine' ? 'mmui-seg-btn is-active' : 'mmui-seg-btn'}
-                        onClick={() => {
-                          stopAutoCycle()
-                          setSquadView('vitrine')
-                        }}
-                      >
-                        Vitrine
-                      </button>
-                      <button
-                        type="button"
-                        className={squadView === 'feed' ? 'mmui-seg-btn is-active' : 'mmui-seg-btn'}
-                        onClick={() => {
-                          stopAutoCycle()
-                          setSquadView('feed')
-                        }}
-                      >
-                        Feed 24h
-                      </button>
+                    <div>
+                      <span className="mmui-cap">1RM EST.</span>
+                      <strong>{formatNumberPt(CHART.maxOneRM, 1)} kg máx.</strong>
+                    </div>
+                    <div>
+                      <span className="mmui-cap">SESSÕES</span>
+                      <strong>{CHART.sessions.length}</strong>
                     </div>
                   </div>
 
-                  {squadView === 'vitrine' ? (
-                    <>
-                      <div className="mmui-progress-stats mmui-stat-box">
-                        <div>
-                          <span className="mmui-cap">CONQUISTAS</span>
-                          <strong>{meteMarchaPreview.squad.memberBadge}</strong>
-                        </div>
-                        <div>
-                          <span className="mmui-cap">SEQUÊNCIA</span>
-                          <strong>{meteMarchaPreview.squad.memberStreak}</strong>
-                        </div>
-                        <div>
-                          <span className="mmui-cap">MELHOR</span>
-                          <strong>{meteMarchaPreview.squad.memberBest}</strong>
-                        </div>
-                      </div>
+                  <div className="mmui-chart-box">
+                    <svg
+                      className="mmui-chart-svg"
+                      viewBox={`0 0 ${CHART.W} ${CHART.H}`}
+                      role="img"
+                      aria-label={`Gráfico fictício de evolução: a carga sobe de ${formatWeight(CHART.loads[0])} kg para ${formatWeight(CHART.loads[CHART.prIndex])} kg em ${CHART.sessions.length} sessões, com PR na última`}
+                    >
+                      <line x1="0" x2={CHART.W} y1={CHART.H * 0.25} y2={CHART.H * 0.25} className="mmui-chart-grid" />
+                      <line x1="0" x2={CHART.W} y1={CHART.H * 0.5} y2={CHART.H * 0.5} className="mmui-chart-grid" />
+                      <line x1="0" x2={CHART.W} y1={CHART.H * 0.75} y2={CHART.H * 0.75} className="mmui-chart-grid" />
+                      <path d={CHART.path(CHART.moving)} className="mmui-chart-line is-media" />
+                      <path d={CHART.path(CHART.oneRMS)} className="mmui-chart-line is-onerm" />
+                      <path d={CHART.path(CHART.loads)} className="mmui-chart-line is-load" />
+                      {CHART.loads.map((v, i) => (
+                        <circle
+                          key={CHART.sessions[i].label}
+                          cx={CHART.x(i)}
+                          cy={CHART.y(v)}
+                          r="2.6"
+                          className="mmui-chart-dot"
+                        />
+                      ))}
+                      <path
+                        d={`M${CHART.x(CHART.prIndex)},${CHART.y(CHART.loads[CHART.prIndex]) - 9} L${CHART.x(CHART.prIndex) + 6},${CHART.y(CHART.loads[CHART.prIndex]) - 3} L${CHART.x(CHART.prIndex)},${CHART.y(CHART.loads[CHART.prIndex]) + 3} L${CHART.x(CHART.prIndex) - 6},${CHART.y(CHART.loads[CHART.prIndex]) - 3} Z`}
+                        className="mmui-chart-pr"
+                      />
+                      <text
+                        x={CHART.x(CHART.prIndex) - 4}
+                        y={CHART.y(CHART.loads[CHART.prIndex]) - 13}
+                        className="mmui-chart-pr-label"
+                        textAnchor="end"
+                      >
+                        PR
+                      </text>
+                    </svg>
+                    <div className="mmui-chart-legend">
+                      <span>
+                        <i className="lg-sw is-load" aria-hidden="true" />
+                        Carga máx.
+                      </span>
+                      <span>
+                        <i className="lg-sw is-onerm" aria-hidden="true" />
+                        Est. 1RM
+                      </span>
+                      <span>
+                        <i className="lg-sw is-media" aria-hidden="true" />
+                        Média móvel · 3 sessões
+                      </span>
+                    </div>
+                    <p className="mmui-chart-range">
+                      {formatWeight(CHART.loads[0])} kg → {formatWeight(CHART.loads[CHART.prIndex])}{' '}
+                      kg de carga máxima
+                    </p>
+                  </div>
 
-                      <div className="mmui-compare-card">
-                        <div className="mmui-compare-top">
-                          <span className="mmui-cap">COMPARAÇÃO POR CATEGORIA</span>
-                          <span className="mmui-compare-legend">
-                            <i className="is-you" aria-hidden="true" /> Você
-                            <i className="is-member" aria-hidden="true" /> Lucas
-                          </span>
+                  <div className="mmui-volume-box">
+                    <div className="mmui-volume-head">
+                      <span className="mmui-cap">VOLUME NA SEMANA</span>
+                      <span>
+                        {formatNumberPt(meteMarchaPreview.chart.weeklyVolume[0].volume)} →{' '}
+                        {formatNumberPt(
+                          meteMarchaPreview.chart.weeklyVolume[
+                            meteMarchaPreview.chart.weeklyVolume.length - 1
+                          ].volume,
+                        )}{' '}
+                        kg
+                      </span>
+                    </div>
+                    <div className="mmui-volume-bars" aria-hidden="true">
+                      {meteMarchaPreview.chart.weeklyVolume.map((week, i, list) => (
+                        <div key={week.label} className="mmui-volume-col">
+                          <span
+                            className={
+                              i === list.length - 1
+                                ? 'mmui-volume-bar is-last'
+                                : 'mmui-volume-bar'
+                            }
+                            style={{
+                              height: `${Math.round((week.volume / CHART.volumeMax) * 100)}%`,
+                            }}
+                          />
+                          <span className="mmui-volume-lab">{week.label}</span>
                         </div>
-                        <p className="mmui-compare-note">
-                          Resumo lado a lado com o seu histórico local.
-                        </p>
-                        {meteMarchaPreview.squad.categories.map((cat) => (
-                          <div key={cat.label} className="mmui-compare-row">
-                            <div className="mmui-compare-head">
-                              <strong>{cat.label}</strong>
-                              <span>
-                                Você {cat.you} · Lucas {cat.member}
-                              </span>
-                            </div>
-                            <div className="mmui-compare-bars" aria-hidden="true">
-                              <div className="mmui-compare-track">
-                                <div
-                                  className="mmui-compare-fill is-you"
-                                  style={{ width: `${(cat.you / cat.max) * 100}%` }}
-                                />
-                              </div>
-                              <div className="mmui-compare-track">
-                                <div
-                                  className="mmui-compare-fill is-member"
-                                  style={{ width: `${(cat.member / cat.max) * 100}%` }}
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                      ))}
+                    </div>
+                  </div>
 
-                      <div className="mmui-ach-card">
-                        <AchievementIcon icon="barbell" locked={false} />
-                        <div className="mmui-ach-content">
-                          <div className="mmui-ach-head">
-                            <strong>{meteMarchaPreview.squad.memberHighlight.title}</strong>
-                            <span className="mmui-tier is-unlocked">
-                              ◆ {meteMarchaPreview.squad.memberHighlight.tier}
+                  <p className="mmui-panel-note">
+                    Exemplo fictício · 1RM estimado pelas repetições da melhor série de cada sessão.
+                  </p>
+                </div>
+              ) : null}
+
+              {/* 5. INSIGHT DE IA A PARTIR DO HISTÓRICO */}
+              {currentScreen.id === 'ia' ? (
+                <div className="mmui-scroll-panel">
+                  <div className="mmui-panel-head">
+                    <span className="mmui-cap">PROGRESSO · EXEMPLO</span>
+                    <h4 className="mmui-panel-title">{meteMarchaPreview.insight.title}</h4>
+                  </div>
+
+                  <div className="mmui-ia-card">
+                    <div className="mmui-ia-top">
+                      <span className="mmui-ia-tag">
+                        <svg
+                          viewBox="0 0 16 16"
+                          width="13"
+                          height="13"
+                          fill="none"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 1.5a4.5 4.5 0 0 0-2.6 8.1c.4.3.6.7.6 1.2V12h4v-1.2c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5ZM6 13.5h4M6.8 15h2.4"
+                            strokeWidth="1.3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        IA · EXEMPLO
+                      </span>
+                      <span className="mmui-ia-exercise">{meteMarchaPreview.insight.exercise}</span>
+                    </div>
+
+                    {insightState === 'dismissed' ? (
+                      <p className="mmui-ia-dismissed">{meteMarchaPreview.insight.dismissedLabel}</p>
+                    ) : (
+                      <>
+                        <p className="mmui-ia-body">{meteMarchaPreview.insight.body}</p>
+                        <div className="mmui-ia-evidence" aria-label="Últimas séries deste exercício">
+                          {meteMarchaPreview.insight.evidence.map((entry) => (
+                            <span key={entry} className="mmui-ia-chip">
+                              {entry}
                             </span>
-                          </div>
-                          <p className="mmui-ach-desc">
-                            DESBLOQUEADA EM {meteMarchaPreview.squad.memberHighlight.monthYear}
-                          </p>
-                          <span className="mmui-shared-tag">◆ VOCÊ TAMBÉM TEM</span>
+                          ))}
                         </div>
-                      </div>
+                        <p className="mmui-ia-source">{meteMarchaPreview.insight.source}</p>
+                      </>
+                    )}
+                  </div>
 
-                      <div className="mmui-ach-card">
-                        <AchievementIcon icon="checklist" locked={false} />
-                        <div className="mmui-ach-content">
-                          <div className="mmui-ach-head">
-                            <strong>{meteMarchaPreview.squad.memberSecond.title}</strong>
-                            <span className="mmui-tier is-unlocked">
-                              ◆ {meteMarchaPreview.squad.memberSecond.tier}
-                            </span>
-                          </div>
-                          <p className="mmui-ach-desc">
-                            DESBLOQUEADA EM {meteMarchaPreview.squad.memberSecond.monthYear}
-                          </p>
-                        </div>
-                      </div>
-                    </>
+                  <p className="mmui-ia-disclaimer">{meteMarchaPreview.insight.disclaimer}</p>
+
+                  {insightState === 'dismissed' ? (
+                    <button
+                      type="button"
+                      className="mmui-btn-secondary mmui-btn-full"
+                      onClick={() => {
+                        stopAutoCycle()
+                        setInsightState('idle')
+                      }}
+                    >
+                      Ver o insight de novo
+                    </button>
                   ) : (
-                    <div className="mmui-story-card">
-                      <div className="mmui-story-top">
-                        <span className="mmui-cap">
-                          {reportPublished ? 'VOCÊ · AGORA' : 'EXEMPLO · HÁ 18 MIN'}
-                        </span>
-                        <span className="mmui-pill-green">Visível por 24h</span>
-                      </div>
-                      <p className="mmui-story-title">{meteMarchaPreview.workoutName}</p>
-                      <p className="mmui-story-caption">
-                        {meteMarchaPreview.squad.storyCaption}
-                      </p>
-                      <div className="mmui-story-metrics">
-                        <span>{formatClock(sessionSeconds)}</span>
-                        <span>{sessionStats.totalSets} séries</span>
-                        <span>{formatNumberPt(Math.round(sessionStats.totalVolume))} kg</span>
-                      </div>
-                      <div className="mmui-story-actions">
-                        <button
-                          type="button"
-                          className={aplaudiu ? 'mmui-react-btn is-active' : 'mmui-react-btn'}
-                          aria-pressed={aplaudiu}
-                          onClick={() => {
-                            stopAutoCycle()
-                            setAplaudiu((prev) => {
-                              setAplausos((n) => (prev ? n - 1 : n + 1))
-                              return !prev
-                            })
-                          }}
-                        >
-                          Boa série · {aplausos}
-                        </button>
-                        <button
-                          type="button"
-                          className="mmui-btn-secondary mmui-btn-compact"
-                          onClick={() => setSquadView('vitrine')}
-                        >
-                          Ver vitrine de Lucas
-                        </button>
-                      </div>
+                    <div className="mmui-ia-actions">
+                      <button
+                        type="button"
+                        className="mmui-btn-primary"
+                        aria-pressed={insightState === 'applied'}
+                        onClick={() => {
+                          stopAutoCycle()
+                          setInsightState('applied')
+                        }}
+                      >
+                        {insightState === 'applied'
+                          ? `✓ ${meteMarchaPreview.insight.appliedLabel}`
+                          : meteMarchaPreview.insight.applyLabel}
+                      </button>
+                      <button
+                        type="button"
+                        className="mmui-btn-tertiary"
+                        onClick={() => {
+                          stopAutoCycle()
+                          setInsightState('dismissed')
+                        }}
+                      >
+                        {meteMarchaPreview.insight.dismissLabel}
+                      </button>
                     </div>
                   )}
+
+                  <div className="mmui-ia-card is-secondary">
+                    <div className="mmui-ia-top">
+                      <span className="mmui-ia-tag">{meteMarchaPreview.insight.fatigue.tag}</span>
+                    </div>
+                    <p className="mmui-ia-body">{meteMarchaPreview.insight.fatigue.body}</p>
+                    <div className="mmui-ia-evidence">
+                      {meteMarchaPreview.insight.fatigue.chips.map((entry) => (
+                        <span key={entry} className="mmui-ia-chip">
+                          {entry}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="mmui-ia-source">{meteMarchaPreview.insight.fatigue.source}</p>
+                  </div>
                 </div>
               ) : null}
+
+              {/* 6. SQUAD: FEED 24H, SEMANA E VITRINE PRO OPT-IN */}
+              {currentScreen.id === 'squad' ? (
+                <div className="mmui-scroll-panel">
+                  <div className="mmui-panel-head">
+                    <span className="mmui-cap">SQUAD · EXEMPLO</span>
+                    <h4 className="mmui-panel-title">{meteMarchaPreview.squad.name}</h4>
+                  </div>
+
+                  {reportPublished ? (
+                    <p className="mmui-published-note">{meteMarchaPreview.squad.publishedNote}</p>
+                  ) : null}
+
+                  <div className="mmui-card">
+                    <div className="mmui-post-top">
+                      <span className="mmui-avatar is-pro" aria-hidden="true">
+                        {meteMarchaPreview.squad.feedPost.initials}
+                        <i className="mmui-avatar-pro">PRO</i>
+                      </span>
+                      <div className="mmui-post-who">
+                        <strong>{meteMarchaPreview.squad.feedPost.author}</strong>
+                        <span>{meteMarchaPreview.squad.feedPost.when} · some em 24h</span>
+                      </div>
+                      <span className="mmui-pro-chip">◆ Pro</span>
+                    </div>
+                    <p className="mmui-post-caption">{meteMarchaPreview.squad.feedPost.caption}</p>
+                    <p className="mmui-post-meta">{meteMarchaPreview.squad.feedPost.meta}</p>
+                    <div className="mmui-reactions" aria-label="Reações ao post">
+                      {meteMarchaPreview.squad.reactions.map((reaction) => {
+                        const active = myReaction === reaction.id
+                        return (
+                          <button
+                            key={reaction.id}
+                            type="button"
+                            className={active ? 'mmui-react-chip is-active' : 'mmui-react-chip'}
+                            aria-pressed={active}
+                            aria-label={`Reagir: ${reaction.label} (${reaction.count + (active ? 1 : 0)})`}
+                            onClick={() => {
+                              stopAutoCycle()
+                              setMyReaction(active ? null : reaction.id)
+                            }}
+                          >
+                            {reaction.label} · {reaction.count + (active ? 1 : 0)}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mmui-card">
+                    <div className="mmui-card-head">
+                      <span className="mmui-cap">SEMANA DO SQUAD</span>
+                      <span className="mmui-card-note">na semana</span>
+                    </div>
+                    <div className="mmui-podium">
+                      {meteMarchaPreview.squad.podium.map((member, i) => (
+                        <div
+                          key={member.name}
+                          className={member.you ? 'mmui-podium-col is-you' : 'mmui-podium-col'}
+                        >
+                          <span
+                            className={member.pro ? 'mmui-avatar is-pro' : 'mmui-avatar'}
+                            aria-hidden="true"
+                          >
+                            {member.initials}
+                            {member.pro ? <i className="mmui-avatar-pro">PRO</i> : null}
+                          </span>
+                          <strong>{member.name}</strong>
+                          <span className="mmui-podium-sessions">
+                            {member.sessions} {member.sessions === 1 ? 'sessão' : 'sessões'}
+                          </span>
+                          <span
+                            className="mmui-podium-bar"
+                            style={{ height: `${[36, 26, 20][i]}px` }}
+                            aria-hidden="true"
+                          >
+                            <i>{i + 1}º</i>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mmui-card-footnote mmui-podium-note">
+                      Demonstração · dados fictícios
+                    </p>
+                  </div>
+
+                  <div className="mmui-card is-pro-showcase">
+                    <div className="mmui-post-top">
+                      <span className="mmui-avatar is-pro" aria-hidden="true">
+                        {meteMarchaPreview.squad.showcase.initials}
+                        <i className="mmui-avatar-pro">PRO</i>
+                      </span>
+                      <div className="mmui-post-who">
+                        <strong>{meteMarchaPreview.squad.showcase.name}</strong>
+                        <span>vitrine opt-in · Pro</span>
+                      </div>
+                      <span className="mmui-pro-chip">◆ Pro</span>
+                    </div>
+                    <p className="mmui-showcase-stats">
+                      <span>
+                        <b>{meteMarchaPreview.squad.showcase.achievements}</b> conquistas
+                      </span>
+                      <span>
+                        <b>{meteMarchaPreview.squad.showcase.streak}</b> de sequência
+                      </span>
+                    </p>
+                    <div className="mmui-showcase-highlight">
+                      <Medal achievement={meteMarchaPreview.achievements[0]} size={28} />
+                      <div>
+                        <strong>{meteMarchaPreview.squad.showcase.highlightTitle}</strong>
+                        <span>{meteMarchaPreview.squad.showcase.highlightTier} · exemplo</span>
+                      </div>
+                    </div>
+                    <p className="mmui-card-footnote">{meteMarchaPreview.squad.showcase.note}</p>
+                  </div>
+                </div>
+              ) : null}
+
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Barra de status + rodapé com abas + pausa */}
-        <div className="mmui-statusbar" aria-live="polite">
+        {/* Barra de status + rodapé com abas */}
+        <div className="mmui-statusbar">
           <span className={`mmui-status-label is-${currentScreen.statusTone}`}>
             <i aria-hidden="true" />
             {currentScreen.id === 'treino' && isRestingActive
@@ -1151,13 +1419,22 @@ export function MeteMarchaPreview() {
         </div>
 
         <div className="mmui-footer">
-          <div className="mmui-tabs" role="tablist" aria-label="Telas do app Mete Marcha">
+          <div
+            className="mmui-tabs"
+            role="tablist"
+            aria-label="Cenas da demonstração do Mete Marcha"
+            onKeyDown={handleTabListKeyDown}
+          >
             {SCREENS.map((screen, idx) => (
               <button
                 key={screen.id}
                 type="button"
                 role="tab"
+                id={`mm-tab-${screen.id}`}
+                data-mm-tab
                 aria-selected={screenIndex === idx}
+                aria-controls={`mm-panel-${screen.id}`}
+                tabIndex={screenIndex === idx ? 0 : -1}
                 className={screenIndex === idx ? 'mmui-tab is-active' : 'mmui-tab'}
                 onClick={() => selectScreen(idx)}
               >
@@ -1165,17 +1442,25 @@ export function MeteMarchaPreview() {
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            className="mmui-step"
-            onClick={togglePause}
-            aria-label={paused ? 'Retomar simulação' : 'Pausar simulação'}
-            title={paused ? 'Retomar simulação' : 'Pausar simulação'}
-          >
-            {paused ? '▶' : '❚❚'}
-          </button>
         </div>
+      </div>
+      </div>
+
+      {/* Legenda do benefício da cena + pausa explícita (fora da moldura) */}
+      <div className="mmui-caption-bar">
+        <p className="mmui-caption" aria-live="polite">
+          <strong>{currentScreen.label}.</strong> {currentScreen.caption}
+        </p>
+        <button
+          type="button"
+          className="mmui-pause-btn"
+          onClick={togglePause}
+          aria-pressed={paused}
+          aria-label={paused ? 'Retomar simulação' : 'Pausar simulação'}
+        >
+          <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
+          {paused ? 'Retomar' : 'Pausar'}
+        </button>
       </div>
     </div>
   )
