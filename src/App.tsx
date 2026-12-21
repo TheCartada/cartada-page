@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'motion/react'
 import { ContactForm, type ContactRequest } from './components/ContactForm'
 import { Footer } from './components/Footer'
@@ -37,6 +38,7 @@ export default function App() {
 
       <Footer onOpenPrivacy={openPrivacy} />
       <PrivacyModal open={privacyOpen} onClose={closePrivacy} />
+      <Analytics />
     </MotionConfig>
   )
 }
