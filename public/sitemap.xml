@@ -2,8 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.thecartada.com.br/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.thecartada.com.br/mete-marcha/privacidade</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.thecartada.com.br/mete-marcha/excluir-conta</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

@@ -578,7 +578,7 @@ export const projects = {
       flow: ['INSTAGRAM', 'CATÁLOGO', 'TAMANHO', 'WHATSAPP'],
       flowLabel: 'Caminho do cliente na loja',
       endState: 'WHATSAPP',
-      externalLabel: 'Ver demonstração',
+      externalLabel: 'Ver demonstração da loja Alameda',
       externalHref: 'https://thecartada.github.io/loja-roupas-masculina/',
       ctaLabel: 'Quero uma loja assim',
       ctaTipo: 'Aplicativo web ou mobile',
@@ -624,7 +624,7 @@ export const projects = {
       iconSrc: '/projects/mete-marcha-icon.png',
       iconAlt: 'Ícone oficial do Mete Marcha',
       proLabel: 'Pro',
-      externalLabel: 'Política de privacidade do app',
+      externalLabel: 'Política de privacidade do Mete Marcha',
       externalHref: '/mete-marcha/privacidade',
       externalQuiet: true,
       highlights: [
@@ -1552,7 +1552,7 @@ export const valeteSequence: ValeteState[] = [
 export const process = {
   title: 'Como trabalhamos',
   description:
-    'Cada projeto passa pelas mesmas quatro etapas, com entregáveis e critérios de aceite definidos antes de qualquer linha de código.',
+    'Cada projeto da CARTADA segue quatro etapas com entregáveis e critérios de aceite definidos antes de qualquer linha de código: Diagnóstico do processo e sistemas atuais, Arquitetura e cronograma das entregas, Construção em ciclos curtos revisados e Operação com implantação, treinamento e suporte contínuo.',
   steps: [
     {
       title: 'Diagnóstico',
@@ -1581,7 +1581,7 @@ export const contact = {
   kicker: 'Pedir consultoria',
   title: 'Precisa de um sistema? Comece por uma conversa.',
   description:
-    'Conte o que sua empresa precisa resolver. Respondemos com perguntas técnicas, não com um orçamento genérico. A primeira conversa é sem compromisso.',
+    'Conte o que sua empresa precisa resolver. A CARTADA analisa o processo, os gargalos e as integrações necessárias e responde em até 2 dias úteis com perguntas técnicas — não com um orçamento genérico. A primeira conversa é sem compromisso e antecede qualquer proposta com escopo, prazo e critérios de aceite.',
   points: [
     'Retorno em até 2 dias úteis',
     'Diagnóstico inicial antes de qualquer proposta',
@@ -1677,6 +1677,7 @@ export const footer = {
     { label: 'Valete', href: 'https://valete.thecartada.com.br/', external: true },
     { label: 'RVC', href: 'https://rvc.thecartada.com.br/', external: true },
     { label: 'Mete Marcha', href: '#mete-marcha' },
+    { label: 'Privacidade — Mete Marcha', href: '/mete-marcha/privacidade' },
   ] satisfies FooterLink[],
 }
 

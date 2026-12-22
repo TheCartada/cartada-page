@@ -70,9 +70,9 @@ export function AlamedaPreview() {
             href={STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Ver demonstração (abre em nova aba)"
+            aria-label="Ver demonstração da loja Alameda (abre em nova aba)"
           >
-            Ver demonstração
+            Ver demonstração da loja Alameda
           </a>
           <button type="button" className="btn btn-line" onClick={retry}>
             Tentar de novo
@@ -127,6 +127,7 @@ export function AlamedaPreview() {
             alt={HERO_ALT}
             width={640}
             height={1149}
+            loading="lazy"
             decoding="async"
           />
           <p role="status">Carregando a loja…</p>

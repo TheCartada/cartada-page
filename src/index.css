@@ -783,6 +783,20 @@ svg {
   border-right-width: 2px;
 }
 
+.feature-preview {
+  min-width: 0;
+}
+
+.feature-preview-placeholder {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
 .feature-title-row {
   display: flex;
   flex-wrap: wrap;

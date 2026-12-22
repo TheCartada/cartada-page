@@ -3,10 +3,16 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
@@ -41,6 +47,15 @@
     },
     {
       "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
       "headers": [
         {
           "key": "Cache-Control",
@@ -103,26 +118,11 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/mete-marcha/privacidade",
-      "destination": "/mete-marcha/privacidade/index.html"
-    },
-    {
-      "source": "/mete-marcha/privacidade/",
-      "destination": "/mete-marcha/privacidade/index.html"
-    },
-    {
-      "source": "/mete-marcha/excluir-conta",
-      "destination": "/mete-marcha/excluir-conta/index.html"
-    },
-    {
-      "source": "/mete-marcha/excluir-conta/",
-      "destination": "/mete-marcha/excluir-conta/index.html"
-    },
-    {
-      "source": "/((?!mete-marcha/).*)",
-      "destination": "/index.html"
+      "source": "/mete-marcha",
+      "destination": "/#mete-marcha",
+      "permanent": false
     }
   ]
 }

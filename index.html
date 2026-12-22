@@ -6,7 +6,7 @@
     <title>CARTADA — Sistemas e Tecnologia | Software sob medida</title>
     <meta
       name="description"
-      content="A CARTADA projeta, constrói e mantém software para empresas: sistemas sob medida, plataformas, automação de processos, APIs e infraestrutura."
+      content="A CARTADA projeta, constrói e mantém software sob medida: sistemas empresariais, automação de processos, APIs e infraestrutura."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="CARTADA" />
@@ -51,8 +51,39 @@
             "legalName": "CARTADA — Sistemas e Tecnologia",
             "url": "https://www.thecartada.com.br/",
             "email": "contato@thecartada.com.br",
-            "logo": "https://www.thecartada.com.br/favicon.svg",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.thecartada.com.br/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
             "address": { "@type": "PostalAddress", "addressCountry": "BR" },
+            "areaServed": { "@type": "Country", "name": "Brazil" },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "contato@thecartada.com.br",
+              "contactType": "sales",
+              "availableLanguage": ["Portuguese"]
+            },
+            "knowsAbout": [
+              "Software sob medida",
+              "Sistemas empresariais e integração com ERP",
+              "Automação de processos e workflows",
+              "Aplicações web, desktop e mobile",
+              "APIs, infraestrutura e consultoria técnica"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Serviços de engenharia de software da CARTADA",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software sob encomenda" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas empresariais" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação de processos" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicações web, desktop e mobile" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "APIs e infraestrutura" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoria técnica" } }
+              ]
+            },
             "sameAs": ["https://github.com/TheCartada"]
           },
           {
@@ -64,14 +95,63 @@
             "publisher": { "@id": "https://www.thecartada.com.br/#org" }
           },
           {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.thecartada.com.br/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.thecartada.com.br/" }
+            ]
+          },
+          {
             "@type": "WebPage",
             "@id": "https://www.thecartada.com.br/#webpage",
             "url": "https://www.thecartada.com.br/",
             "name": "CARTADA — Sistemas e Tecnologia | Software sob medida",
-            "description": "A CARTADA projeta, constrói e mantém software para empresas: sistemas sob medida, plataformas, automação de processos, APIs e infraestrutura.",
+            "description": "A CARTADA projeta, constrói e mantém software sob medida: sistemas empresariais, automação de processos, APIs e infraestrutura.",
             "inLanguage": "pt-BR",
+            "primaryImageOfPage": "https://www.thecartada.com.br/og-image.png",
             "isPartOf": { "@id": "https://www.thecartada.com.br/#site" },
-            "about": { "@id": "https://www.thecartada.com.br/#org" }
+            "about": { "@id": "https://www.thecartada.com.br/#org" },
+            "breadcrumb": { "@id": "https://www.thecartada.com.br/#breadcrumb" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cronflow.thecartada.com.br/#app",
+            "name": "CronFlow",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://cronflow.thecartada.com.br/",
+            "description": "Plataforma de agendamento, execução e encadeamento de tarefas HTTP e webhooks com retentativas automáticas e telemetria.",
+            "author": { "@id": "https://www.thecartada.com.br/#org" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://valete.thecartada.com.br/#app",
+            "name": "Valete",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "url": "https://valete.thecartada.com.br/",
+            "description": "Orquestrador CLI de agentes de IA em dois papéis (Dev e QA) que colaboram por troca de arquivos até aprovação em testes.",
+            "author": { "@id": "https://www.thecartada.com.br/#org" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://rvc.thecartada.com.br/#app",
+            "name": "RVC",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Windows, Linux",
+            "url": "https://rvc.thecartada.com.br/",
+            "description": "Reparador offline de arquivos de vídeo MP4 e MOV corrompidos escrito em Zig puro, com CLI e interface desktop.",
+            "author": { "@id": "https://www.thecartada.com.br/#org" }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://www.thecartada.com.br/#mete-marcha",
+            "name": "Mete Marcha",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Android",
+            "url": "https://www.thecartada.com.br/#mete-marcha",
+            "description": "Aplicativo Android de treino de musculação offline com cronômetro de descanso, evolução de carga e 1RM, 13 conquistas, squad com feed de 24h e IA sob demanda.",
+            "author": { "@id": "https://www.thecartada.com.br/#org" }
           }
         ]
       }
@@ -79,9 +159,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root">
@@ -100,6 +193,12 @@
           <a href="#processo">Como trabalhamos</a>
           <a href="#contato">Contato</a>
         </nav>
+        <ul>
+          <li><strong>Sob medida:</strong> Software para o seu processo</li>
+          <li><strong>Empresarial:</strong> Sistemas de gestão e integração</li>
+          <li><strong>Produtos:</strong> Plataformas e ferramentas próprias</li>
+          <li><strong>Base:</strong> APIs, infraestrutura e baixo nível</li>
+        </ul>
         <section id="servicos">
           <h2>Engenharia de software do diagnóstico à operação.</h2>
           <p>
@@ -109,63 +208,81 @@
           <ul>
             <li>
               <h3>Software sob encomenda</h3>
-              <p>Sistemas desenhados para o seu processo, não o contrário. Do levantamento de requisitos à entrega em produção.</p>
+              <p>Quando ferramentas prontas obrigam sua equipe a adaptar a operação em vez de apoiar o processo real. Para empresas com regras próprias de negócio, levantamento de requisitos, escopo escrito, testes automatizados e entrega em produção.</p>
             </li>
             <li>
               <h3>Sistemas empresariais</h3>
-              <p>Gestão, financeiro, estoque, atendimento e integrações com o ERP que você já usa.</p>
+              <p>Unifica rotinas internas entre financeiro, estoque, compras, atendimento e integrações bidirecionais com o ERP e bancos de dados já em uso.</p>
             </li>
             <li>
               <h3>Automação de processos</h3>
-              <p>Fluxos que eliminam planilhas e retrabalho, com aprovações, registros e auditoria.</p>
+              <p>Fluxos que eliminam planilhas e retrabalho manual, com aprovações, alertas, retentativas e histórico auditável.</p>
             </li>
             <li>
               <h3>Aplicações web, desktop e mobile</h3>
-              <p>Interfaces claras para quem opera todos os dias, em qualquer dispositivo.</p>
+              <p>Interfaces em React/TypeScript, aplicativos mobile e utilitários desktop com foco em velocidade de uso diário, acessibilidade e estabilidade.</p>
             </li>
             <li>
               <h3>APIs e infraestrutura</h3>
-              <p>Backends, integrações, filas, bancos de dados e ambientes de nuvem preparados para crescer.</p>
+              <p>Backends em Go e TypeScript, filas assíncronas, bancos relacionais, cache, observabilidade e ambientes em nuvem preparados para crescer.</p>
             </li>
             <li>
               <h3>Consultoria técnica</h3>
-              <p>Arquitetura, revisão de código, ferramentas para desenvolvedores e apoio a equipes internas.</p>
+              <p>Revisão de arquitetura, código, desempenho e segurança operacional, além de ferramentas internas e apoio a equipes de tecnologia.</p>
             </li>
           </ul>
         </section>
         <section id="projetos">
           <h2>Cartada Projects</h2>
           <p>
-            Produtos que a CARTADA constrói e mantém. Eles nascem dos problemas que resolvemos no
-            dia a dia de engenharia e servem de prova do nosso jeito de construir software.
+            Produtos próprios que a CARTADA constrói e mantém para resolver problemas reais de engenharia.
+            Os painéis interativos na página usam demonstrações simuladas com dados fictícios.
           </p>
           <h3>CronFlow</h3>
           <p>
-            Plataforma de agendamento, execução e orquestração de tarefas HTTP e webhooks — do cron
-            simples à pipeline encadeada. <a href="https://cronflow.thecartada.com.br/">Testar o CronFlow</a>
+            Plataforma em Go e React para agendamento, execução e orquestração de tarefas HTTP e
+            webhooks, com Scheduler em ciclos de 30s, lock distribuído no Redis, workers Asynq,
+            retentativas crescentes (15s, 30s e 60s) e proteção contra SSRF.
+            <a href="https://cronflow.thecartada.com.br/">Testar o CronFlow</a>
           </p>
           <h3>Valete</h3>
           <p>
-            Orquestrador de agentes de IA em dois papéis, Dev e QA, que trabalham por troca de
-            arquivos até a entrega ser aprovada. <a href="https://valete.thecartada.com.br/">Conhecer o Valete</a>
+            Orquestrador CLI em Go com dois papéis separados — Dev e QA — que trabalham por troca
+            de arquivos e memória de QA até a entrega passar nos testes.
+            <a href="https://valete.thecartada.com.br/">Conhecer o Valete</a>
           </p>
           <h3>RVC</h3>
           <p>
-            Reparador de vídeos MP4 e MOV corrompidos por gravações interrompidas (moov atom not
-            found), rodando 100% offline no computador. <a href="https://rvc.thecartada.com.br/">Testar o RVC</a>
+            Reparador offline de vídeos MP4 e MOV corrompidos por gravações interrompidas (moov atom
+            not found), escrito em Zig puro com CLI, janela nativa em Raylib + FFmpeg e instalador
+            próprio para Windows e Linux (x86_64 e ARM64).
+            <a href="https://rvc.thecartada.com.br/">Testar o RVC</a> ·
+            <a href="https://rvc.thecartada.com.br/#downloads">Baixar instalador do RVC</a>
           </p>
           <h3>Alameda — Loja de Roupas Masculinas</h3>
           <p>
-            Loja demonstração, com dados fictícios, de roupas masculinas que vende pelo Instagram: link na
-            bio, catálogo com foto e pedido direto no WhatsApp.
-            <a href="https://thecartada.github.io/loja-roupas-masculina/">Ver demonstração</a>
+            Loja demonstração (dados fictícios) em HTML, CSS e JavaScript puro para comércios que
+            vendem pelo Instagram: link na bio, catálogo com foto e tabela de medidas em texto e
+            pedido montado direto no WhatsApp.
+            <a href="https://thecartada.github.io/loja-roupas-masculina/">Ver demonstração da loja Alameda</a>
+          </p>
+          <h3 id="mete-marcha">Mete Marcha</h3>
+          <p>
+            Aplicativo Android de treino de musculação em Flutter e API em Go: funciona offline sem
+            conta no SQLite do aparelho, cronometra o descanso com painel flutuante, exibe gráfico de
+            carga, 1RM e PR, traz 13 conquistas em bronze, prata e ouro, squad com feed de 24h,
+            vitrine Pro opt-in e IA sob demanda.
+            <a href="/mete-marcha/privacidade">Política de privacidade do Mete Marcha</a> ·
+            <a href="/mete-marcha/excluir-conta">Excluir conta e dados do Mete Marcha</a>
           </p>
         </section>
         <section id="processo">
           <h2>Como trabalhamos</h2>
           <p>
-            Cada projeto passa pelas mesmas quatro etapas, com entregáveis e critérios de aceite
-            definidos antes de qualquer linha de código.
+            Cada projeto da CARTADA segue quatro etapas com entregáveis e critérios de aceite
+            definidos antes de qualquer linha de código: Diagnóstico do processo e sistemas atuais,
+            Arquitetura e cronograma das entregas, Construção em ciclos curtos revisados e Operação
+            com implantação, treinamento e suporte contínuo.
           </p>
           <ol>
             <li><h3>Diagnóstico</h3><p>Entendemos o processo, as pessoas e os sistemas que já existem. O resultado é um escopo escrito.</p></li>
@@ -177,8 +294,10 @@
         <section id="contato">
           <h2>Precisa de um sistema? Comece por uma conversa.</h2>
           <p>
-            Conte o que sua empresa precisa resolver. Respondemos com perguntas técnicas, não com
-            um orçamento genérico. A primeira conversa é sem compromisso.
+            Conte o que sua empresa precisa resolver. A CARTADA analisa o processo, os gargalos e as
+            integrações necessárias e responde em até 2 dias úteis com perguntas técnicas — não com
+            um orçamento genérico. A primeira conversa é sem compromisso e antecede qualquer proposta
+            com escopo, prazo e critérios de aceite.
           </p>
           <p>
             Prefere escrever direto?
@@ -192,6 +311,8 @@
             <a href="https://cronflow.thecartada.com.br/">CronFlow</a>
             <a href="https://valete.thecartada.com.br/">Valete</a>
             <a href="https://rvc.thecartada.com.br/">RVC</a>
+            <a href="#mete-marcha">Mete Marcha</a>
+            <a href="/mete-marcha/privacidade">Privacidade — Mete Marcha</a>
           </nav>
         </footer>
       </main>

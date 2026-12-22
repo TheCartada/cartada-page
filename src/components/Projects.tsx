@@ -1,18 +1,29 @@
-import type { ComponentType } from 'react'
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react'
 import { projects, type ProjectFeature } from '../data/content'
 import { useRvcVersion } from '../lib/useRvcVersion'
-import { AlamedaPreview } from './AlamedaPreview'
-import { CronFlowPreview } from './CronFlowPreview'
 import { DiamondBullet } from './DiamondBullet'
-import { MeteMarchaPreview } from './MeteMarchaPreview'
-import { RvcPreview } from './RvcPreview'
-import { ValeteTerminal } from './ValeteTerminal'
+
+const AlamedaPreview = lazy(() =>
+  import('./AlamedaPreview').then((module) => ({ default: module.AlamedaPreview })),
+)
+const CronFlowPreview = lazy(() =>
+  import('./CronFlowPreview').then((module) => ({ default: module.CronFlowPreview })),
+)
+const MeteMarchaPreview = lazy(() =>
+  import('./MeteMarchaPreview').then((module) => ({ default: module.MeteMarchaPreview })),
+)
+const RvcPreview = lazy(() =>
+  import('./RvcPreview').then((module) => ({ default: module.RvcPreview })),
+)
+const ValeteTerminal = lazy(() =>
+  import('./ValeteTerminal').then((module) => ({ default: module.ValeteTerminal })),
+)
 
 type ProjectsProps = {
   onRequestTipo: (tipo: string) => void
 }
 
-const previews: Record<ProjectFeature['id'], ComponentType> = {
+const previews: Record<ProjectFeature['id'], LazyExoticComponent<ComponentType>> = {
   cronflow: CronFlowPreview,
   valete: ValeteTerminal,
   rvc: RvcPreview,
@@ -20,9 +31,23 @@ const previews: Record<ProjectFeature['id'], ComponentType> = {
   metemarcha: MeteMarchaPreview,
 }
 
-function FeaturePreview({ id }: { id: ProjectFeature['id'] }) {
+function FeaturePreview({ id, name }: { id: ProjectFeature['id']; name: string }) {
   const Preview = previews[id]
-  return <Preview />
+  return (
+    <Suspense
+      fallback={
+        <div
+          className="feature-preview-placeholder mono"
+          role="status"
+          aria-label={`Carregando demonstração de ${name}`}
+        >
+          Carregando demonstração…
+        </div>
+      }
+    >
+      <Preview />
+    </Suspense>
+  )
 }
 
 export function Projects({ onRequestTipo }: ProjectsProps) {
@@ -222,7 +247,7 @@ export function Projects({ onRequestTipo }: ProjectsProps) {
               </div>
 
               <div className="feature-preview">
-                <FeaturePreview id={feature.id} />
+                <FeaturePreview id={feature.id} name={feature.name} />
               </div>
             </article>
           ))}

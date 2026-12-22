@@ -1,0 +1,30 @@
+# CARTADA — Sistemas e Tecnologia
+
+> A CARTADA projeta, constrói e mantém software para empresas no Brasil: sistemas sob medida, plataformas próprias, sistemas empresariais e integrações com ERP, automação de processos, aplicações web/desktop/mobile, APIs e infraestrutura.
+
+## Páginas Principais
+- [Início e Serviços](https://www.thecartada.com.br/): Apresentação institucional, 6 frentes de serviço, 5 produtos próprios (demonstrações simuladas com dados fictícios), processo de entrega em 4 etapas e canal de consultoria.
+- [Contato e Consultoria](https://www.thecartada.com.br/#contato): Solicitação de diagnóstico técnico com retorno em até 2 dias úteis e proposta com escopo, prazo e critérios de aceite.
+
+## Serviços de Engenharia
+- Software sob encomenda: levantamento de requisitos, escopo escrito, arquitetura dedicada, testes automatizados e entrega em produção.
+- Sistemas empresariais: módulos de gestão, financeiro, estoque, atendimento e integração bidirecional com ERP.
+- Automação de processos: fluxos com aprovações, alertas, retentativas e histórico auditável para substituir planilhas manuais.
+- Aplicações web, desktop e mobile: interfaces em React/TypeScript, aplicativos mobile e utilitários desktop.
+- APIs e infraestrutura: backends em Go e TypeScript, filas assíncronas, bancos relacionais, cache e observabilidade.
+- Consultoria técnica: revisão de arquitetura, desempenho, segurança operacional e apoio a times internos.
+
+## Cartada Projects (Produtos Próprios)
+- [CronFlow](https://cronflow.thecartada.com.br/): Plataforma de agendamento, execução e encadeamento de jobs HTTP e webhooks (Go, Scheduler em ciclos de 30s com lock Redis, workers Asynq, backoff 15s/30s/60s e proteção contra SSRF).
+- [Valete](https://valete.thecartada.com.br/): Orquestrador CLI em Go com dois papéis separados — Dev e QA — que colaboram por troca de arquivos (`brief.md` e `report.md`) via adaptadores para agentes de código (URL em implantação).
+- [RVC](https://rvc.thecartada.com.br/): Reparador offline de vídeos MP4 e MOV corrompidos escrito em Zig puro, com CLI, janela nativa em Raylib + FFmpeg e instalador próprio para Windows e Linux (`x86_64` e `ARM64`).
+- [Alameda — Loja de Roupas Masculinas](https://thecartada.github.io/loja-roupas-masculina/): Demonstração estática (dados fictícios) em HTML, CSS e JavaScript puro para lojas que vendem pelo Instagram com catálogo e pedido montado para WhatsApp.
+- [Mete Marcha](https://www.thecartada.com.br/#mete-marcha): Aplicativo Android de treino de musculação em Flutter com banco local SQLite (offline e sem conta obrigatória), cronômetro de descanso, 13 conquistas, gráfico de 1RM e PR, squad com feed de 24h e IA sob demanda.
+
+## Documentação Legal — Mete Marcha
+- [Política de Privacidade do Mete Marcha](https://www.thecartada.com.br/mete-marcha/privacidade): Controlador de dados, funcionamento offline, conta opcional, Health Connect, transferência internacional na geração por IA, prazos de retenção e direitos LGPD.
+- [Exclusão de Conta e Dados — Mete Marcha](https://www.thecartada.com.br/mete-marcha/excluir-conta): Procedimento imediato pelo app e solicitação via e-mail em até 15 dias.
+
+## Contato Oficial
+- E-mail: `contato@thecartada.com.br`
+- GitHub: https://github.com/TheCartada
